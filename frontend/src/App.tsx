@@ -1,0 +1,43 @@
+import type { ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider, useAuth } from './auth'
+import Layout from './components/Layout'
+import { ToastProvider } from './components/ui'
+import { Account, Audit, Demo, Users } from './pages/Admin'
+import Apps from './pages/Apps'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Services from './pages/Services'
+import type { Role } from './types'
+
+function Protected({ children, roles }: { children: ReactNode; roles?: Role[] }) {
+  const { user, loading } = useAuth()
+  if (loading) return null
+  if (!user) return <Navigate to="/login" replace />
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />
+  return <>{children}</>
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<Protected><Layout /></Protected>}>
+              <Route index element={<Home />} />
+              <Route path="apps" element={<Apps />} />
+              <Route path="servicios" element={<Services />} />
+              <Route path="cuenta" element={<Account />} />
+              <Route path="usuarios" element={<Protected roles={['admin']}><Users /></Protected>} />
+              <Route path="demo" element={<Protected roles={['admin']}><Demo /></Protected>} />
+              <Route path="auditoria" element={<Protected roles={['admin', 'auditor']}><Audit /></Protected>} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ToastProvider>
+    </AuthProvider>
+  )
+}

@@ -1,0 +1,199 @@
+{
+ "key": "banco-austral",
+ "name": "Banco Austral (simulado)",
+ "organization": "Banco Austral S.A. (ficticio)",
+ "description": "El banco ficticio del prototipo: 4 servicios (2 esenciales), 8 apps y 9 personas con sus roles. Datos de la Entrega 3.",
+ "users": [
+  {
+   "email": "daniela.vera@bancoaustral.example",
+   "name": "Daniela Vera",
+   "title": "Delegada de ciberseguridad",
+   "role": "aprobador",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "rodrigo.pizarro@bancoaustral.example",
+   "name": "Rodrigo Pizarro",
+   "title": "CISO",
+   "role": "aprobador",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "ignacio.reyes@bancoaustral.example",
+   "name": "Ignacio Reyes",
+   "title": "Analista de vulnerabilidades",
+   "role": "analista",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "paula.contreras@auditora.example",
+   "name": "Paula Contreras",
+   "title": "Auditora externa",
+   "role": "auditor",
+   "team": "Auditoría"
+  },
+  {
+   "email": "camila.rojas@bancoaustral.example",
+   "name": "Camila Rojas",
+   "title": "Líder técnica de Pagos",
+   "role": "dueno_app",
+   "team": "Equipo Pagos"
+  },
+  {
+   "email": "diego.fuentes@bancoaustral.example",
+   "name": "Diego Fuentes",
+   "title": "Líder técnica de Tarjetas",
+   "role": "dueno_app",
+   "team": "Equipo Tarjetas"
+  },
+  {
+   "email": "valentina.soto@bancoaustral.example",
+   "name": "Valentina Soto",
+   "title": "Líder técnica de Canales",
+   "role": "dueno_app",
+   "team": "Equipo Canales"
+  },
+  {
+   "email": "matias.herrera@bancoaustral.example",
+   "name": "Matías Herrera",
+   "title": "Líder técnica de Crédito",
+   "role": "dueno_app",
+   "team": "Equipo Crédito"
+  },
+  {
+   "email": "javiera.munoz@bancoaustral.example",
+   "name": "Javiera Muñoz",
+   "title": "Líder técnica de Onboarding",
+   "role": "dueno_app",
+   "team": "Equipo Onboarding"
+  }
+ ],
+ "services": [
+  {
+   "name": "Pagos",
+   "essential": true,
+   "description": "Pagos y transferencias de clientes. Servicio esencial del banco."
+  },
+  {
+   "name": "Canal digital",
+   "essential": true,
+   "description": "Sitio web y app móvil de clientes."
+  },
+  {
+   "name": "Crédito",
+   "essential": false,
+   "description": "Evaluación y curse de créditos de consumo."
+  },
+  {
+   "name": "Onboarding digital",
+   "essential": false,
+   "description": "Apertura de cuentas en línea."
+  }
+ ],
+ "apps": [
+  {
+   "name": "pagos-api",
+   "service": "Pagos",
+   "owner_email": "camila.rojas@bancoaustral.example",
+   "team": "Equipo Pagos",
+   "environment": "produccion",
+   "language": "java",
+   "version": "3.4.1",
+   "k8s_namespace": "pagos",
+   "internet_facing": true,
+   "description": "API de pagos (JVM, Spring).",
+   "repository": null
+  },
+  {
+   "name": "transferencias-worker",
+   "service": "Pagos",
+   "owner_email": "camila.rojas@bancoaustral.example",
+   "team": "Equipo Pagos",
+   "environment": "produccion",
+   "language": "java",
+   "version": "2.11.0",
+   "k8s_namespace": "pagos",
+   "internet_facing": false,
+   "description": "Procesa transferencias en segundo plano.",
+   "repository": null
+  },
+  {
+   "name": "tarjetas-gateway",
+   "service": "Pagos",
+   "owner_email": "diego.fuentes@bancoaustral.example",
+   "team": "Equipo Tarjetas",
+   "environment": "produccion",
+   "language": "go",
+   "version": "1.8.3",
+   "k8s_namespace": "pagos",
+   "internet_facing": false,
+   "description": "Gateway de autorización de tarjetas (binario Go estático).",
+   "repository": null
+  },
+  {
+   "name": "portal-clientes",
+   "service": "Canal digital",
+   "owner_email": "valentina.soto@bancoaustral.example",
+   "team": "Equipo Canales",
+   "environment": "produccion",
+   "language": "node",
+   "version": "5.2.0",
+   "k8s_namespace": "canales",
+   "internet_facing": true,
+   "description": "Portal web de clientes.",
+   "repository": null
+  },
+  {
+   "name": "api-bff",
+   "service": "Canal digital",
+   "owner_email": "valentina.soto@bancoaustral.example",
+   "team": "Equipo Canales",
+   "environment": "produccion",
+   "language": "node",
+   "version": "1.19.4",
+   "k8s_namespace": "canales",
+   "internet_facing": true,
+   "description": "Backend for frontend del portal y la app móvil.",
+   "repository": null
+  },
+  {
+   "name": "credito-core",
+   "service": "Crédito",
+   "owner_email": "matias.herrera@bancoaustral.example",
+   "team": "Equipo Crédito",
+   "environment": "produccion",
+   "language": "java",
+   "version": "4.0.2",
+   "k8s_namespace": "credito",
+   "internet_facing": false,
+   "description": "Núcleo de créditos.",
+   "repository": null
+  },
+  {
+   "name": "credito-scoring",
+   "service": "Crédito",
+   "owner_email": "matias.herrera@bancoaustral.example",
+   "team": "Equipo Crédito",
+   "environment": "produccion",
+   "language": "python",
+   "version": "0.9.7",
+   "k8s_namespace": "credito",
+   "internet_facing": false,
+   "description": "Batch nocturno de scoring crediticio.",
+   "repository": null
+  },
+  {
+   "name": "onboarding-app",
+   "service": "Onboarding digital",
+   "owner_email": "javiera.munoz@bancoaustral.example",
+   "team": "Equipo Onboarding",
+   "environment": "produccion",
+   "language": "python",
+   "version": "2.3.0",
+   "k8s_namespace": "onboarding",
+   "internet_facing": true,
+   "description": "App de apertura de cuentas.",
+   "repository": null
+  }
+ ]
+}

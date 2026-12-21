@@ -1,0 +1,90 @@
+{
+ "key": "laboratorio-owasp",
+ "name": "Laboratorio OWASP (datos reales)",
+ "organization": "Laboratorio BOSS",
+ "description": "Dos apps vulnerables a propósito, OWASP Juice Shop y OWASP PyGoat, con los exports reales de npm audit y pip-audit de la Entrega 4 (los hallazgos llegan en el paso 2).",
+ "users": [
+  {
+   "email": "daniela.vera@lab.example",
+   "name": "Daniela Vera",
+   "title": "Delegada de ciberseguridad",
+   "role": "aprobador",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "rodrigo.pizarro@lab.example",
+   "name": "Rodrigo Pizarro",
+   "title": "CISO",
+   "role": "aprobador",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "ignacio.reyes@lab.example",
+   "name": "Ignacio Reyes",
+   "title": "Analista de vulnerabilidades",
+   "role": "analista",
+   "team": "Ciberseguridad"
+  },
+  {
+   "email": "paula.contreras@auditora.example",
+   "name": "Paula Contreras",
+   "title": "Auditora externa",
+   "role": "auditor",
+   "team": "Auditoría"
+  },
+  {
+   "email": "tomas.alarcon@lab.example",
+   "name": "Tomás Alarcón",
+   "title": "Líder técnico web",
+   "role": "dueno_app",
+   "team": "Equipo Web"
+  },
+  {
+   "email": "fernanda.lagos@lab.example",
+   "name": "Fernanda Lagos",
+   "title": "Líder técnica Python",
+   "role": "dueno_app",
+   "team": "Equipo Python"
+  }
+ ],
+ "services": [
+  {
+   "name": "Tienda en línea",
+   "essential": true,
+   "description": "Tienda web de laboratorio expuesta a internet."
+  },
+  {
+   "name": "Capacitación interna",
+   "essential": false,
+   "description": "Plataforma de entrenamiento en seguridad."
+  }
+ ],
+ "apps": [
+  {
+   "name": "juice-shop",
+   "service": "Tienda en línea",
+   "owner_email": "tomas.alarcon@lab.example",
+   "team": "Equipo Web",
+   "environment": "produccion",
+   "language": "node",
+   "version": "20.4.0-SNAPSHOT",
+   "k8s_namespace": "tienda",
+   "internet_facing": true,
+   "description": "OWASP Juice Shop: tienda web vulnerable a propósito.",
+   "repository": "https://github.com/juice-shop/juice-shop"
+  },
+  {
+   "name": "pygoat",
+   "service": "Capacitación interna",
+   "owner_email": "fernanda.lagos@lab.example",
+   "team": "Equipo Python",
+   "environment": "staging",
+   "language": "python",
+   "version": null,
+   "k8s_namespace": "capacitacion",
+   "internet_facing": false,
+   "description": "OWASP PyGoat: app Django vulnerable a propósito.",
+   "repository": "https://github.com/adeyosemanputra/pygoat"
+  }
+ ]
+}
