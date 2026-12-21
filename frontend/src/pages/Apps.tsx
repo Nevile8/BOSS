@@ -9,13 +9,15 @@ import {
 
 const blank = (serviceId: number): AppInput => ({
   name: '', description: null, service_id: serviceId, owner_id: null, team: null, environment: 'produccion',
-  language: null, version: null, repository: null, k8s_namespace: null, internet_facing: false,
+  language: null, version: null, repository: null, k8s_namespace: null, k8s_workload: null, image_repository: null,
+  internet_facing: false,
 })
 
 const toInput = (a: App): AppInput => ({
   name: a.name, description: a.description, service_id: a.service.id, owner_id: a.owner?.id ?? null, team: a.team,
   environment: a.environment, language: a.language, version: a.version, repository: a.repository,
-  k8s_namespace: a.k8s_namespace, internet_facing: a.internet_facing,
+  k8s_namespace: a.k8s_namespace, k8s_workload: a.k8s_workload, image_repository: a.image_repository,
+  internet_facing: a.internet_facing,
 })
 
 export default function Apps() {
@@ -207,6 +209,12 @@ function AppForm({ app, services, owners, readOnly, onClose, onSaved }: {
           <Field label="Namespace de Kubernetes" hint="Para cruzar con los eventos eBPF">
             <input {...text('k8s_namespace')} />
           </Field>
+          <Field label="Workload de Kubernetes" hint="Si difiere del nombre (Deployment, CronJob…)">
+            <input {...text('k8s_workload')} />
+          </Field>
+          <Field label="Imagen de contenedor" hint="Sin etiqueta, p. ej. registry/org/app">
+            <input {...text('image_repository')} />
+          </Field>
           <Field label="Lenguaje"><input {...text('language')} placeholder="java, node, python, go…" /></Field>
           <Field label="Versión"><input {...text('version')} /></Field>
         </div>
@@ -254,7 +262,7 @@ function ImportCsv({ onClose, onDone }: { onClose: () => void; onDone: (msg: str
       <p>
         Columnas obligatorias: <code>nombre</code> y <code>servicio</code>. Opcionales: <code>servicio_esencial</code>,{' '}
         <code>dueno_correo</code>, <code>equipo</code>, <code>ambiente</code>, <code>lenguaje</code>, <code>version</code>,{' '}
-        <code>repositorio</code>, <code>namespace</code>, <code>expuesta_internet</code>, <code>descripcion</code>.
+        <code>repositorio</code>, <code>namespace</code>, <code>workload</code>, <code>imagen</code>, <code>expuesta_internet</code>, <code>descripcion</code>.
       </p>
       <p className="hint">
         Separador coma o punto y coma (Excel en español). Si la app ya existe se actualiza; si el servicio no existe se

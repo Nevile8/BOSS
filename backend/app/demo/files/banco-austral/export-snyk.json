@@ -1,0 +1,290 @@
+[
+ {
+  "projectName": "banco-austral/pagos-api",
+  "packageManager": "java",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-MAVEN-53DC48F0",
+    "title": "Log4Shell: ejecución remota de código vía JNDI",
+    "packageName": "log4j-core",
+    "version": "2.14.1",
+    "severity": "critical",
+    "cvssScore": 10.0,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-44228"
+     ]
+    },
+    "fixedIn": [
+     "2.17.1"
+    ]
+   },
+   {
+    "id": "SNYK-MAVEN-B5097E2A",
+    "title": "Spring4Shell: ejecución remota por data binding",
+    "packageName": "spring-beans",
+    "version": "5.3.17",
+    "severity": "critical",
+    "cvssScore": 9.8,
+    "identifiers": {
+     "CVE": [
+      "CVE-2022-22965"
+     ]
+    },
+    "fixedIn": [
+     "5.3.18"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/transferencias-worker",
+  "packageManager": "java",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-MAVEN-DFA13742",
+    "title": "Log4Shell: ejecución remota de código vía JNDI",
+    "packageName": "log4j-core",
+    "version": "2.14.1",
+    "severity": "critical",
+    "cvssScore": 10.0,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-44228"
+     ]
+    },
+    "fixedIn": [
+     "2.17.1"
+    ]
+   },
+   {
+    "id": "SNYK-MAVEN-C1F0F13E",
+    "title": "Denegación de servicio por objetos muy anidados",
+    "packageName": "jackson-databind",
+    "version": "2.9.10.1",
+    "severity": "high",
+    "cvssScore": 7.5,
+    "identifiers": {
+     "CVE": [
+      "CVE-2020-36518"
+     ]
+    },
+    "fixedIn": [
+     "2.12.6.1"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/tarjetas-gateway",
+  "packageManager": "go",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-GOLANG-C8A955AF",
+    "title": "HTTP/2 Rapid Reset (denegación de servicio)",
+    "packageName": "golang.org/x/net",
+    "version": "0.7.0",
+    "severity": "high",
+    "cvssScore": 7.5,
+    "identifiers": {
+     "CVE": [
+      "CVE-2023-44487"
+     ]
+    },
+    "fixedIn": [
+     "0.17.0"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/portal-clientes",
+  "packageManager": "node",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-NPM-5D4A27DC",
+    "title": "Inyección de comandos en template()",
+    "packageName": "lodash",
+    "version": "4.17.15",
+    "severity": "high",
+    "cvssScore": 7.2,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-23337"
+     ]
+    },
+    "fixedIn": [
+     "4.17.21"
+    ]
+   },
+   {
+    "id": "SNYK-NPM-E591D5F4",
+    "title": "Prototype pollution",
+    "packageName": "minimist",
+    "version": "1.2.5",
+    "severity": "critical",
+    "cvssScore": 9.8,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-44906"
+     ]
+    },
+    "fixedIn": [
+     "1.2.6"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/api-bff",
+  "packageManager": "node",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-NPM-E39947BB",
+    "title": "Inyección de comandos en template()",
+    "packageName": "lodash",
+    "version": "4.17.15",
+    "severity": "high",
+    "cvssScore": 7.2,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-23337"
+     ]
+    },
+    "fixedIn": [
+     "4.17.21"
+    ]
+   },
+   {
+    "id": "SNYK-NPM-59DA6D37",
+    "title": "ReDoS en la función trim",
+    "packageName": "axios",
+    "version": "0.21.1",
+    "severity": "high",
+    "cvssScore": 7.5,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-3749"
+     ]
+    },
+    "fixedIn": [
+     "0.21.2"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/credito-core",
+  "packageManager": "java",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-MAVEN-DA85BF57",
+    "title": "Log4Shell: ejecución remota de código vía JNDI",
+    "packageName": "log4j-core",
+    "version": "2.14.1",
+    "severity": "critical",
+    "cvssScore": 10.0,
+    "identifiers": {
+     "CVE": [
+      "CVE-2021-44228"
+     ]
+    },
+    "fixedIn": [
+     "2.17.1"
+    ]
+   },
+   {
+    "id": "SNYK-MAVEN-84F943EF",
+    "title": "Denegación de servicio por objetos muy anidados",
+    "packageName": "jackson-databind",
+    "version": "2.9.10.1",
+    "severity": "high",
+    "cvssScore": 7.5,
+    "identifiers": {
+     "CVE": [
+      "CVE-2020-36518"
+     ]
+    },
+    "fixedIn": [
+     "2.12.6.1"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/credito-scoring",
+  "packageManager": "python",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-PYPI-645AE3DB",
+    "title": "Fuga del header Cookie en redirecciones",
+    "packageName": "urllib3",
+    "version": "1.26.4",
+    "severity": "high",
+    "cvssScore": 8.1,
+    "identifiers": {
+     "CVE": [
+      "CVE-2023-43804"
+     ]
+    },
+    "fixedIn": [
+     "1.26.17"
+    ]
+   },
+   {
+    "id": "SNYK-PYPI-42CD2E15",
+    "title": "Fuga de Proxy-Authorization",
+    "packageName": "requests",
+    "version": "2.25.1",
+    "severity": "medium",
+    "cvssScore": 6.1,
+    "identifiers": {
+     "CVE": [
+      "CVE-2023-32681"
+     ]
+    },
+    "fixedIn": [
+     "2.31.0"
+    ]
+   }
+  ]
+ },
+ {
+  "projectName": "banco-austral/onboarding-app",
+  "packageManager": "python",
+  "vulnerabilities": [
+   {
+    "id": "SNYK-PYPI-09C0B4F1",
+    "title": "Fuga del header Cookie en redirecciones",
+    "packageName": "urllib3",
+    "version": "1.26.4",
+    "severity": "high",
+    "cvssScore": 8.1,
+    "identifiers": {
+     "CVE": [
+      "CVE-2023-43804"
+     ]
+    },
+    "fixedIn": [
+     "1.26.17"
+    ]
+   },
+   {
+    "id": "SNYK-PYPI-522B1CE2",
+    "title": "Ejecución de código con full_load",
+    "packageName": "pyyaml",
+    "version": "5.3.1",
+    "severity": "critical",
+    "cvssScore": 9.8,
+    "identifiers": {
+     "CVE": [
+      "CVE-2020-14343"
+     ]
+    },
+    "fixedIn": [
+     "5.4"
+    ]
+   }
+  ]
+ }
+]

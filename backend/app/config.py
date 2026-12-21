@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     admin_email: str = "admin@boss.local"
     admin_password: str = "boss-admin-2026"
     admin_name: str = "Administración BOSS"
+    # Consultar OSV.dev en internet para completar severidad y CVSS (además de la caché incluida).
+    enrich_online: bool = True
     # Intentos de login fallidos permitidos por IP y correo en la ventana.
     login_max_attempts: int = 5
     login_window_seconds: int = 300

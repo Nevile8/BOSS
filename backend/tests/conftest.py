@@ -6,6 +6,7 @@ import tempfile
 _tmp = tempfile.mkdtemp()
 os.environ["BOSS_DATABASE_URL"] = os.environ.get("BOSS_TEST_DATABASE_URL", f"sqlite:///{_tmp}/test.db")
 os.environ["BOSS_DEMO_MODE"] = "true"
+os.environ["BOSS_ENRICH_ONLINE"] = "false"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

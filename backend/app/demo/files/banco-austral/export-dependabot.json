@@ -1,0 +1,254 @@
+[
+ {
+  "number": 101,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/pagos-api"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "maven",
+    "name": "log4j-core"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2021-44228",
+   "severity": "critical",
+   "summary": "Log4Shell: ejecución remota de código vía JNDI",
+   "cvss": {
+    "score": 10.0
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 2.14.1",
+   "first_patched_version": {
+    "identifier": "2.17.1"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 102,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/pagos-api"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "maven",
+    "name": "spring-beans"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2022-22965",
+   "severity": "critical",
+   "summary": "Spring4Shell: ejecución remota por data binding",
+   "cvss": {
+    "score": 9.8
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 5.3.17",
+   "first_patched_version": {
+    "identifier": "5.3.18"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 103,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/tarjetas-gateway"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "golang",
+    "name": "golang.org/x/net"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2023-44487",
+   "severity": "high",
+   "summary": "HTTP/2 Rapid Reset (denegación de servicio)",
+   "cvss": {
+    "score": 7.5
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 0.7.0",
+   "first_patched_version": {
+    "identifier": "0.17.0"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 104,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/portal-clientes"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "npm",
+    "name": "lodash"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2021-23337",
+   "severity": "high",
+   "summary": "Inyección de comandos en template()",
+   "cvss": {
+    "score": 7.2
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 4.17.15",
+   "first_patched_version": {
+    "identifier": "4.17.21"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 105,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/portal-clientes"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "npm",
+    "name": "minimist"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2021-44906",
+   "severity": "critical",
+   "summary": "Prototype pollution",
+   "cvss": {
+    "score": 9.8
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 1.2.5",
+   "first_patched_version": {
+    "identifier": "1.2.6"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 106,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/api-bff"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "npm",
+    "name": "lodash"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2021-23337",
+   "severity": "high",
+   "summary": "Inyección de comandos en template()",
+   "cvss": {
+    "score": 7.2
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 4.17.15",
+   "first_patched_version": {
+    "identifier": "4.17.21"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 107,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/api-bff"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "npm",
+    "name": "axios"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2021-3749",
+   "severity": "high",
+   "summary": "ReDoS en la función trim",
+   "cvss": {
+    "score": 7.5
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 0.21.1",
+   "first_patched_version": {
+    "identifier": "0.21.2"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 108,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/onboarding-app"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "pypi",
+    "name": "urllib3"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2023-43804",
+   "severity": "high",
+   "summary": "Fuga del header Cookie en redirecciones",
+   "cvss": {
+    "score": 8.1
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 1.26.4",
+   "first_patched_version": {
+    "identifier": "1.26.17"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ },
+ {
+  "number": 109,
+  "state": "open",
+  "repository": {
+   "full_name": "banco-austral/onboarding-app"
+  },
+  "dependency": {
+   "package": {
+    "ecosystem": "pypi",
+    "name": "pyyaml"
+   }
+  },
+  "security_advisory": {
+   "cve_id": "CVE-2020-14343",
+   "severity": "critical",
+   "summary": "Ejecución de código con full_load",
+   "cvss": {
+    "score": 9.8
+   }
+  },
+  "security_vulnerability": {
+   "vulnerable_version_range": "<= 5.3.1",
+   "first_patched_version": {
+    "identifier": "5.4"
+   }
+  },
+  "created_at": "2026-10-12T14:00:00Z"
+ }
+]

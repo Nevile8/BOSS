@@ -1,3 +1,5 @@
+import type { RuntimeStatus, Severity } from '../types'
+import { RT_LABEL, SEV_LABEL } from '../types'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 export function Modal({ title, onClose, children, footer }: {
@@ -110,3 +112,13 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {
   }, [...deps, tick])
   return { data, error, reload: () => setTick((t) => t + 1) }
 }
+
+export function SevBadge({ s, cvss }: { s: Severity; cvss?: number | null }) {
+  return <span className={`sev ${s}`}>{SEV_LABEL[s]}{cvss ? ` ${cvss.toFixed(1)}` : ''}</span>
+}
+
+export function RtBadge({ s }: { s: RuntimeStatus }) {
+  return <span className={`rt ${s}`}>{RT_LABEL[s]}</span>
+}
+
+export const fmtBytes = (n: number) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`)

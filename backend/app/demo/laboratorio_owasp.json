@@ -2,7 +2,7 @@
  "key": "laboratorio-owasp",
  "name": "Laboratorio OWASP (datos reales)",
  "organization": "Laboratorio BOSS",
- "description": "Dos apps vulnerables a propósito, OWASP Juice Shop y OWASP PyGoat, con los exports reales de npm audit y pip-audit de la Entrega 4 (los hallazgos llegan en el paso 2).",
+ "description": "Dos apps vulnerables a propósito, OWASP Juice Shop y OWASP PyGoat, con los exports reales de npm audit y pip-audit de la Entrega 4 y un día de log eBPF simulado (15-12-2026).",
  "users": [
   {
    "email": "daniela.vera@lab.example",
@@ -67,11 +67,13 @@
    "team": "Equipo Web",
    "environment": "produccion",
    "language": "node",
-   "version": "20.4.0-SNAPSHOT",
+   "version": "v20.4.0",
    "k8s_namespace": "tienda",
    "internet_facing": true,
    "description": "OWASP Juice Shop: tienda web vulnerable a propósito.",
-   "repository": "https://github.com/juice-shop/juice-shop"
+   "repository": "https://github.com/juice-shop/juice-shop",
+   "image_repository": "docker.io/bkimminich/juice-shop",
+   "k8s_workload": "juice-shop"
   },
   {
    "name": "pygoat",
@@ -80,11 +82,30 @@
    "team": "Equipo Python",
    "environment": "staging",
    "language": "python",
-   "version": null,
+   "version": "2.0",
    "k8s_namespace": "capacitacion",
    "internet_facing": false,
    "description": "OWASP PyGoat: app Django vulnerable a propósito.",
-   "repository": "https://github.com/adeyosemanputra/pygoat"
+   "repository": "https://github.com/adeyosemanputra/pygoat",
+   "image_repository": "docker.io/pygoat/pygoat",
+   "k8s_workload": "pygoat"
+  }
+ ],
+ "imports": [
+  {
+   "file": "npm-audit-juiceshop.json",
+   "source": "npm-audit",
+   "app": "juice-shop",
+   "lockfile": "juiceshop-package-lock.json"
+  },
+  {
+   "file": "pip-audit-pygoat.json",
+   "source": "pip-audit",
+   "app": "pygoat"
+  },
+  {
+   "file": "ebpf-tetragon.jsonl",
+   "source": "tetragon"
   }
  ]
 }

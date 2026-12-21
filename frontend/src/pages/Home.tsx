@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import { Stat, useLoad } from '../components/ui'
-import type { Summary } from '../types'
+import type { FindingStats, Summary } from '../types'
 
 const STEPS = [
   ['Paso 1 · Base', 'Usuarios, roles, inventario de apps y servicios, datos demo', true],
-  ['Paso 2 · Datos', 'Importar escáneres y logs eBPF, normalizar y agrupar', false],
+  ['Paso 2 · Datos', 'Importar escáneres y logs eBPF, normalizar y agrupar', true],
   ['Paso 3 · Ciclo', 'Hallazgos, prioridad, plazos y cierre por re-escaneo', false],
   ['Paso 4 · Evidencia', 'Decisiones, aprobación, cadena de hashes y exportes', false],
   ['Paso 5 · Incidentes', 'Eventos sospechosos, plazos Ley 21.663, alerta temprana', false],
@@ -15,6 +15,7 @@ const STEPS = [
 export default function Home() {
   const { user } = useAuth()
   const { data: s, error } = useLoad(() => api.get<Summary>('/api/summary'), [])
+  const { data: fs } = useLoad(() => api.get<FindingStats>('/api/findings/stats'), [])
   return (
     <>
       <div className="pagehead">
@@ -44,6 +45,15 @@ export default function Home() {
               tone={s.apps_without_owner ? 'warn' : undefined} />
             <Stat label="Usuarios activos" value={s.users} />
           </div>
+          {fs && fs.findings > 0 && (
+            <div className="cards">
+              <Stat label="Hallazgos únicos" value={fs.findings} note={`de ${fs.alerts} alertas de escáneres`} />
+              <Stat label="Críticos" value={fs.by_severity.critical} note={`${fs.by_severity.high} altos`} />
+              <Stat label="Cargados en memoria" value={fs.by_runtime.cargado} note="según eBPF" />
+              <Stat label="Cargados en servicio esencial" value={fs.loaded_in_essential} note="atender primero" tone="warn" />
+              <div className="stat" style={{ alignContent: 'center' }}><Link className="btn primary" to="/hallazgos">Ver hallazgos</Link></div>
+            </div>
+          )}
         </>
       )}
       <section className="panel stack">

@@ -1,0 +1,2809 @@
+{
+"GHSA-22hg-r758-rrw9": {
+"aliases": [
+"BIT-pillow-2026-112390",
+"CVE-2026-112390"
+],
+"cvss": null,
+"id": "GHSA-22hg-r758-rrw9",
+"published": "2026-10-21T20:39:49Z",
+"severity": "high",
+"summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-23hp-3jrh-7fpw": {
+"aliases": [
+"CVE-2026-59873"
+],
+"cvss": 7.5,
+"id": "GHSA-23hp-3jrh-7fpw",
+"published": "2026-07-20T21:52:03Z",
+"severity": "critical",
+"summary": "node-tar: Decompression/parse DoS via unlimited input",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-248v-346w-9cwc": {
+"aliases": [
+"CVE-2024-39689",
+"PYSEC-2024-230"
+],
+"cvss": null,
+"id": "GHSA-248v-346w-9cwc",
+"published": "2024-07-05T20:06:40Z",
+"severity": "low",
+"summary": "Certifi removes GLOBALTRUST root certificate",
+"vector": null
+},
+"GHSA-24rc-8hj2-v98c": {
+"aliases": [
+"BIT-pillow-2026-96638",
+"CVE-2026-96638"
+],
+"cvss": 6.5,
+"id": "GHSA-24rc-8hj2-v98c",
+"published": "2026-10-22T15:59:35Z",
+"severity": "medium",
+"summary": "Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-254f-3936-288h": {
+"aliases": [
+"BIT-pillow-2026-112391",
+"CVE-2026-112391"
+],
+"cvss": null,
+"id": "GHSA-254f-3936-288h",
+"published": "2026-10-21T21:11:07Z",
+"severity": "medium",
+"summary": "Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-27h8-gf7j-v5hc": {
+"aliases": [
+"BIT-pillow-2026-112392",
+"CVE-2026-112392",
+"PYSEC-2026-4326"
+],
+"cvss": null,
+"id": "GHSA-27h8-gf7j-v5hc",
+"published": "2026-10-21T20:32:37Z",
+"severity": "high",
+"summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-27jp-wm6q-gp25": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-27jp-wm6q-gp25",
+"published": "2026-02-13T16:16:11Z",
+"severity": "medium",
+"summary": "sqlparse: formatting list of tuples leads to denial of service",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-29vq-49wr-vm6x": {
+"aliases": [
+"CVE-2026-27199",
+"PYSEC-2026-2320"
+],
+"cvss": null,
+"id": "GHSA-29vq-49wr-vm6x",
+"published": "2026-02-19T20:32:45Z",
+"severity": "medium",
+"summary": " Werkzeug safe_join() allows Windows special device names",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-2g68-c3qc-8985": {
+"aliases": [
+"CVE-2024-34069",
+"PYSEC-2026-2043"
+],
+"cvss": 7.5,
+"id": "GHSA-2g68-c3qc-8985",
+"published": "2024-05-06T14:21:27Z",
+"severity": "high",
+"summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+},
+"GHSA-2gx3-rcp4-g85q": {
+"aliases": [
+"CVE-2026-101917",
+"PYSEC-2026-4140"
+],
+"cvss": 5.3,
+"id": "GHSA-2gx3-rcp4-g85q",
+"published": "2026-09-29T23:11:51Z",
+"severity": "medium",
+"summary": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-2jpr-83rg-v67j": {
+"aliases": [
+"CVE-2026-27982",
+"PYSEC-2026-56"
+],
+"cvss": 4.3,
+"id": "GHSA-2jpr-83rg-v67j",
+"published": "2026-03-05T06:30:27Z",
+"severity": "medium",
+"summary": "django-allauth has an open redirect vulnerability",
+"vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+},
+"GHSA-2m57-hf25-phgg": {
+"aliases": [
+"CVE-2024-4340",
+"PYSEC-2026-1940"
+],
+"cvss": 7.5,
+"id": "GHSA-2m57-hf25-phgg",
+"published": "2024-04-15T20:21:25Z",
+"severity": "high",
+"summary": "sqlparse parsing heavily nested list leads to Denial of Service",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-2mcm-79hx-8fxw": {
+"aliases": [
+"BIT-django-2025-13473",
+"CVE-2025-13473",
+"PYSEC-2026-42"
+],
+"cvss": null,
+"id": "GHSA-2mcm-79hx-8fxw",
+"published": "2026-02-03T15:30:23Z",
+"severity": "low",
+"summary": "Django has Observable Timing Discrepancy",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U"
+},
+"GHSA-2xpw-w6gg-jr37": {
+"aliases": [
+"CVE-2025-66471",
+"PYSEC-2026-1994"
+],
+"cvss": null,
+"id": "GHSA-2xpw-w6gg-jr37",
+"published": "2025-12-05T18:15:54Z",
+"severity": "high",
+"summary": "urllib3 streaming API improperly handles highly compressed data",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+},
+"GHSA-332p-7hrc-92wf": {
+"aliases": [
+"BIT-pillow-2026-112393",
+"CVE-2026-112393"
+],
+"cvss": null,
+"id": "GHSA-332p-7hrc-92wf",
+"published": "2026-10-21T21:28:09Z",
+"severity": "critical",
+"summary": "Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-33mw-q7rj-mjwj": {
+"aliases": [
+"BIT-django-2025-14550",
+"CVE-2025-14550",
+"PYSEC-2026-43"
+],
+"cvss": null,
+"id": "GHSA-33mw-q7rj-mjwj",
+"published": "2026-02-03T15:30:23Z",
+"severity": "low",
+"summary": "Django has Inefficient Algorithmic Complexity",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+},
+"GHSA-3496-9g83-7v6x": {
+"aliases": [
+"CVE-2026-59894",
+"PYSEC-2026-3696"
+],
+"cvss": null,
+"id": "GHSA-3496-9g83-7v6x",
+"published": "2026-08-17T17:20:11Z",
+"severity": "medium",
+"summary": "sqlparse: Generated Python and PHP snippets allow SQL string breakout through unescaped backslashes",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:L"
+},
+"GHSA-34jh-p97f-mpxf": {
+"aliases": [
+"CVE-2024-37891",
+"PYSEC-2026-1995"
+],
+"cvss": 4.4,
+"id": "GHSA-34jh-p97f-mpxf",
+"published": "2024-06-17T21:37:20Z",
+"severity": "medium",
+"summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+},
+"GHSA-34x7-hfp2-rc4v": {
+"aliases": [
+"CVE-2026-24842"
+],
+"cvss": 8.2,
+"id": "GHSA-34x7-hfp2-rc4v",
+"published": "2026-01-28T16:35:31Z",
+"severity": "high",
+"summary": "node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
+},
+"GHSA-35jh-r3h4-6jhm": {
+"aliases": [
+"CVE-2021-23337"
+],
+"cvss": 7.2,
+"id": "GHSA-35jh-r3h4-6jhm",
+"published": "2021-05-06T16:05:51Z",
+"severity": "high",
+"summary": "Command Injection in lodash",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-38jv-5279-wg99": {
+"aliases": [
+"CVE-2026-21441",
+"PYSEC-2026-1996"
+],
+"cvss": 7.5,
+"id": "GHSA-38jv-5279-wg99",
+"published": "2026-01-07T19:18:14Z",
+"severity": "high",
+"summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-3936-cmfr-pm3m": {
+"aliases": [
+"CVE-2026-32274",
+"PYSEC-2026-2121"
+],
+"cvss": 7.5,
+"id": "GHSA-3936-cmfr-pm3m",
+"published": "2026-03-12T18:33:10Z",
+"severity": "high",
+"summary": "Black: Arbitrary file writes from unsanitized user input in cache file name",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-3g3m-2fjr-6pw4": {
+"aliases": [
+"CVE-2026-118773"
+],
+"cvss": null,
+"id": "GHSA-3g3m-2fjr-6pw4",
+"published": "2026-10-30T23:09:11Z",
+"severity": "medium",
+"summary": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-3h9f-r86x-qvjx": {
+"aliases": [
+"BIT-django-2026-48588",
+"CVE-2026-48588",
+"PYSEC-2026-2090"
+],
+"cvss": 3.1,
+"id": "GHSA-3h9f-r86x-qvjx",
+"published": "2026-07-07T15:32:57Z",
+"severity": "low",
+"summary": "Django: cache middleware may expose private responses when unrelated request cookies are present",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+},
+"GHSA-3j72-p6qg-6xp7": {
+"aliases": [
+"BIT-pillow-2026-96642",
+"CVE-2026-96642",
+"PYSEC-2026-4341"
+],
+"cvss": null,
+"id": "GHSA-3j72-p6qg-6xp7",
+"published": "2026-10-22T16:01:46Z",
+"severity": "high",
+"summary": "Pillow: TarIO negative size field causes infinite CPU-spin loop",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-3j7m-hmh3-9jmp": {
+"aliases": [
+"CVE-2016-1000237"
+],
+"cvss": 6.1,
+"id": "GHSA-3j7m-hmh3-9jmp",
+"published": "2020-04-16T03:14:47Z",
+"severity": "medium",
+"summary": "Cross-Site Scripting in sanitize-html",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+},
+"GHSA-3pqx-4fqf-j49f": {
+"aliases": [
+"CVE-2019-20477",
+"PYSEC-2020-176"
+],
+"cvss": 9.8,
+"id": "GHSA-3pqx-4fqf-j49f",
+"published": "2021-04-20T16:40:42Z",
+"severity": "critical",
+"summary": "Deserialization of Untrusted Data in PyYAML",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-3ww4-gg4f-jr7f": {
+"aliases": [
+"CVE-2023-50782",
+"PYSEC-2026-1283"
+],
+"cvss": 7.5,
+"id": "GHSA-3ww4-gg4f-jr7f",
+"published": "2024-02-05T21:30:31Z",
+"severity": "high",
+"summary": "Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+},
+"GHSA-42vr-xj54-vc7v": {
+"aliases": [
+"CVE-2026-101918",
+"PYSEC-2026-4141"
+],
+"cvss": 5.3,
+"id": "GHSA-42vr-xj54-vc7v",
+"published": "2026-09-30T15:41:05Z",
+"severity": "medium",
+"summary": "PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / verify_signature=False)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-446m-mv8f-q348": {
+"aliases": [
+"CVE-2017-18214"
+],
+"cvss": 7.5,
+"id": "GHSA-446m-mv8f-q348",
+"published": "2018-03-05T18:35:09Z",
+"severity": "high",
+"summary": "Regular Expression Denial of Service in moment",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-4558-3h8r-v8xp": {
+"aliases": [
+"BIT-pillow-2026-112394",
+"CVE-2026-112394",
+"PYSEC-2026-4327"
+],
+"cvss": null,
+"id": "GHSA-4558-3h8r-v8xp",
+"published": "2026-10-21T20:00:32Z",
+"severity": "medium",
+"summary": "Pillow: P;2L and P;4L decoders may read 1 to 3 bytes past the passed buffer size",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-45hq-cxwh-f6vc": {
+"aliases": [
+"BIT-pillow-2026-55379",
+"CVE-2026-55379",
+"PYSEC-2026-2255"
+],
+"cvss": 7.5,
+"id": "GHSA-45hq-cxwh-f6vc",
+"published": "2026-07-20T21:13:18Z",
+"severity": "high",
+"summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-462x-pgg6-55fp": {
+"aliases": [
+"BIT-pillow-2026-112395",
+"CVE-2026-112395"
+],
+"cvss": 6.5,
+"id": "GHSA-462x-pgg6-55fp",
+"published": "2026-10-20T20:49:26Z",
+"severity": "medium",
+"summary": "Pillow tiled-TIFF decoder reads past tile buffer in copy4 (Unpack.c:1290)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L"
+},
+"GHSA-4rm8-3hmm-39fg": {
+"aliases": [
+"BIT-pillow-2026-96641",
+"CVE-2026-96641",
+"PYSEC-2026-4340"
+],
+"cvss": 6.5,
+"id": "GHSA-4rm8-3hmm-39fg",
+"published": "2026-10-22T16:01:14Z",
+"severity": "medium",
+"summary": "Pillow: Reachable undefined behavior in native integer operations, potentially leading to denial of service or logic integrity compromise",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-4rr5-89j8-mwwm": {
+"aliases": [
+"BIT-pillow-2026-112396",
+"CVE-2026-112396",
+"PYSEC-2026-4328"
+],
+"cvss": 5.9,
+"id": "GHSA-4rr5-89j8-mwwm",
+"published": "2026-10-21T21:24:19Z",
+"severity": "medium",
+"summary": "Pillow: Heap use-after-free when encoding TIFF to an in-memory buffer",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-4rrr-2h4v-f3j9": {
+"aliases": [
+"BIT-django-2026-1285",
+"CVE-2026-1285",
+"PYSEC-2026-45"
+],
+"cvss": null,
+"id": "GHSA-4rrr-2h4v-f3j9",
+"published": "2026-02-03T15:30:23Z",
+"severity": "low",
+"summary": "Django has Inefficient Algorithmic Complexity",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+},
+"GHSA-4x4j-2g7c-83w6": {
+"aliases": [
+"BIT-pillow-2026-55798",
+"CVE-2026-55798",
+"PYSEC-2026-2257"
+],
+"cvss": 4.5,
+"id": "GHSA-4x4j-2g7c-83w6",
+"published": "2026-07-20T21:14:14Z",
+"severity": "medium",
+"summary": "Pillow: WindowsViewer.get_command() OS command injection via unescaped shell path",
+"vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+},
+"GHSA-4xc9-xhrj-v574": {
+"aliases": [
+"CVE-2018-16487"
+],
+"cvss": null,
+"id": "GHSA-4xc9-xhrj-v574",
+"published": "2019-02-07T18:16:48Z",
+"severity": "high",
+"summary": "Prototype Pollution in lodash",
+"vector": null
+},
+"GHSA-537c-gmf6-5ccf": {
+"aliases": [],
+"cvss": 7.5,
+"id": "GHSA-537c-gmf6-5ccf",
+"published": "2026-06-15T20:12:27Z",
+"severity": "high",
+"summary": "Vulnerable OpenSSL included in cryptography wheels",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-58r4-6rv3-gfh8": {
+"aliases": [
+"BIT-pillow-2026-112397",
+"CVE-2026-112397",
+"PYSEC-2026-4329"
+],
+"cvss": null,
+"id": "GHSA-58r4-6rv3-gfh8",
+"published": "2026-10-20T20:56:22Z",
+"severity": "high",
+"summary": "Pillow: Out-of-bounds access in _imagingmorph on a zero-width image",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-5cpq-8wj7-hf2v": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-5cpq-8wj7-hf2v",
+"published": "2023-06-02T17:13:10Z",
+"severity": "low",
+"summary": "Vulnerable OpenSSL included in cryptography wheels",
+"vector": null
+},
+"GHSA-5hgc-2vfp-mqvc": {
+"aliases": [
+"BIT-django-2024-45230",
+"CVE-2024-45230",
+"PYSEC-2024-102"
+],
+"cvss": 5.3,
+"id": "GHSA-5hgc-2vfp-mqvc",
+"published": "2024-10-08T18:33:13Z",
+"severity": "medium",
+"summary": "Django vulnerable to denial-of-service attack via the urlize() and urlizetrunc() template filters",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-5mf9-h53q-7mhq": {
+"aliases": [
+"BIT-django-2026-33033",
+"CVE-2026-33033",
+"PYSEC-2026-48"
+],
+"cvss": 6.5,
+"id": "GHSA-5mf9-h53q-7mhq",
+"published": "2026-04-07T15:30:51Z",
+"severity": "medium",
+"summary": "Django has potential DoS via MultiPartParser through crafted multipart uploads",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-5mrr-rgp6-x4gr": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-5mrr-rgp6-x4gr",
+"published": "2020-09-03T19:39:05Z",
+"severity": "critical",
+"summary": "Command Injection in marsdb",
+"vector": null
+},
+"GHSA-5v7r-6r5c-r473": {
+"aliases": [
+"CVE-2026-31808"
+],
+"cvss": 5.3,
+"id": "GHSA-5v7r-6r5c-r473",
+"published": "2026-03-10T23:57:09Z",
+"severity": "medium",
+"summary": "file-type affected by infinite loop in ASF parser on malformed input with zero-size sub-header",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-5x8w-8jj5-q52h": {
+"aliases": [
+"BIT-pillow-2026-112398",
+"CVE-2026-112398",
+"PYSEC-2026-4330"
+],
+"cvss": null,
+"id": "GHSA-5x8w-8jj5-q52h",
+"published": "2026-10-23T21:55:21Z",
+"severity": "critical",
+"summary": "Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-5x94-69rx-g8h2": {
+"aliases": [
+"BIT-pillow-2026-54060",
+"CVE-2026-54060",
+"PYSEC-2026-2254"
+],
+"cvss": 7.5,
+"id": "GHSA-5x94-69rx-g8h2",
+"published": "2026-07-20T21:08:40Z",
+"severity": "high",
+"summary": "Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-5xm2-6676-qcp9": {
+"aliases": [
+"BIT-pillow-2026-112399",
+"CVE-2026-112399"
+],
+"cvss": null,
+"id": "GHSA-5xm2-6676-qcp9",
+"published": "2026-10-21T21:17:56Z",
+"severity": "high",
+"summary": "Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-5xmw-vc9v-4wf2": {
+"aliases": [
+"BIT-pillow-2026-42309",
+"CVE-2026-42309",
+"PYSEC-2026-2251"
+],
+"cvss": 5.5,
+"id": "GHSA-5xmw-vc9v-4wf2",
+"published": "2026-05-04T20:18:27Z",
+"severity": "medium",
+"summary": "Pillow has a heap buffer overflow with nested list coordinates",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-62p4-gmf7-7g93": {
+"aliases": [
+"BIT-pillow-2026-54058",
+"CVE-2026-54058",
+"PYSEC-2026-3493"
+],
+"cvss": null,
+"id": "GHSA-62p4-gmf7-7g93",
+"published": "2026-07-20T21:08:13Z",
+"severity": "high",
+"summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-6426-9fv3-65x8": {
+"aliases": [
+"BIT-django-2026-1312",
+"CVE-2026-1312",
+"PYSEC-2026-47"
+],
+"cvss": 5.4,
+"id": "GHSA-6426-9fv3-65x8",
+"published": "2026-02-03T15:30:24Z",
+"severity": "medium",
+"summary": "Django has an SQL Injection issue",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+},
+"GHSA-654x-cwwv-5j9c": {
+"aliases": [
+"BIT-pillow-2026-114501",
+"CVE-2026-114501",
+"PYSEC-2026-4336"
+],
+"cvss": null,
+"id": "GHSA-654x-cwwv-5j9c",
+"published": "2026-10-23T21:53:21Z",
+"severity": "medium",
+"summary": "Pillow: Arrow export leaks stale heap memory when PILLOW_ALIGNMENT > 1",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-65pc-fj4g-8rjx": {
+"aliases": [
+"CVE-2026-45409",
+"PYSEC-2026-215"
+],
+"cvss": 5.3,
+"id": "GHSA-65pc-fj4g-8rjx",
+"published": "2026-05-19T14:34:32Z",
+"severity": "medium",
+"summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-65qm-jvmh-6pqg": {
+"aliases": [
+"BIT-pillow-2026-112400",
+"CVE-2026-112400"
+],
+"cvss": null,
+"id": "GHSA-65qm-jvmh-6pqg",
+"published": "2026-10-20T20:53:36Z",
+"severity": "high",
+"summary": "Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-6757-jp84-gxfx": {
+"aliases": [
+"CVE-2020-1747",
+"PYSEC-2020-96"
+],
+"cvss": 9.8,
+"id": "GHSA-6757-jp84-gxfx",
+"published": "2021-04-20T16:14:24Z",
+"severity": "critical",
+"summary": "Improper Input Validation in PyYAML",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-6g6m-m6h5-w9gf": {
+"aliases": [
+"CVE-2020-15084"
+],
+"cvss": 7.7,
+"id": "GHSA-6g6m-m6h5-w9gf",
+"published": "2020-06-30T16:05:24Z",
+"severity": "high",
+"summary": "Authorization bypass in express-jwt",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N"
+},
+"GHSA-6q48-6c7w-9gw2": {
+"aliases": [
+"CVE-2026-144304",
+"PYSEC-2026-4320"
+],
+"cvss": null,
+"id": "GHSA-6q48-6c7w-9gw2",
+"published": "2026-10-20T19:35:05Z",
+"severity": "critical",
+"summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-6r8x-57c9-28j4": {
+"aliases": [
+"BIT-pillow-2026-59199",
+"CVE-2026-59199",
+"PYSEC-2026-3451"
+],
+"cvss": 7.5,
+"id": "GHSA-6r8x-57c9-28j4",
+"published": "2026-07-20T23:09:53Z",
+"severity": "high",
+"summary": "Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-6vqw-3v5j-54x4": {
+"aliases": [
+"CVE-2024-26130",
+"PYSEC-2024-225"
+],
+"cvss": 7.5,
+"id": "GHSA-6vqw-3v5j-54x4",
+"published": "2024-02-21T18:04:40Z",
+"severity": "high",
+"summary": "cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-6w2r-r2m5-xq5w": {
+"aliases": [
+"BIT-django-2025-57833",
+"CVE-2025-57833",
+"PYSEC-2025-105"
+],
+"cvss": 7.1,
+"id": "GHSA-6w2r-r2m5-xq5w",
+"published": "2025-09-08T18:31:31Z",
+"severity": "high",
+"summary": "Django is subject to SQL injection through its column aliases",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N"
+},
+"GHSA-74r2-7ff9-mjj2": {
+"aliases": [
+"BIT-pillow-2026-112401",
+"CVE-2026-112401"
+],
+"cvss": null,
+"id": "GHSA-74r2-7ff9-mjj2",
+"published": "2026-10-21T20:42:11Z",
+"severity": "medium",
+"summary": "Pillow: Quadratic GIF comment concatenation allows DoS in Image.open()",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-752w-5fwx-jx9f": {
+"aliases": [
+"CVE-2026-32597",
+"PYSEC-2026-120"
+],
+"cvss": 7.5,
+"id": "GHSA-752w-5fwx-jx9f",
+"published": "2026-03-13T20:05:04Z",
+"severity": "high",
+"summary": "PyJWT accepts unknown `crit` header extensions",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-78g4-xqwv-q3g8": {
+"aliases": [],
+"cvss": 8.1,
+"id": "GHSA-78g4-xqwv-q3g8",
+"published": "2026-10-22T17:01:08Z",
+"severity": "high",
+"summary": "Pillow: Bundled libopenjp2 2.5.4 in all wheels since 11.1.0 carries OSV-2025-219 heap-buffer-overflow write reachable from Image.open().load()",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-795c-9xpc-xw6g": {
+"aliases": [
+"BIT-django-2024-41990",
+"CVE-2024-41990",
+"PYSEC-2024-68"
+],
+"cvss": 5.3,
+"id": "GHSA-795c-9xpc-xw6g",
+"published": "2024-08-07T15:30:42Z",
+"severity": "medium",
+"summary": "Django vulnerable to a denial-of-service attack",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-7f5c-rpf4-86p8": {
+"aliases": [
+"CVE-2021-32822"
+],
+"cvss": 4.0,
+"id": "GHSA-7f5c-rpf4-86p8",
+"published": "2021-09-02T17:16:46Z",
+"severity": "medium",
+"summary": "hbs: Insertion of Sensitive Information into Externally-Accessible File or Directory and Exposure of Sensitive Information to an Unauthorized Actor",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N"
+},
+"GHSA-7h4p-27mh-hmrw": {
+"aliases": [
+"BIT-django-2023-41164",
+"CVE-2023-41164",
+"PYSEC-2023-225"
+],
+"cvss": 5.3,
+"id": "GHSA-7h4p-27mh-hmrw",
+"published": "2023-11-03T06:36:29Z",
+"severity": "medium",
+"summary": "Django Denial of service vulnerability in django.utils.encoding.uri_to_iri",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-7mwm-ghpf-9vrm": {
+"aliases": [
+"BIT-pillow-2026-112402",
+"CVE-2026-112402",
+"PYSEC-2026-4331"
+],
+"cvss": null,
+"id": "GHSA-7mwm-ghpf-9vrm",
+"published": "2026-10-21T20:03:56Z",
+"severity": "high",
+"summary": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-7xr5-9hcq-chf9": {
+"aliases": [
+"BIT-django-2025-48432",
+"CVE-2025-48432",
+"PYSEC-2025-47"
+],
+"cvss": 4.0,
+"id": "GHSA-7xr5-9hcq-chf9",
+"published": "2025-06-05T03:30:58Z",
+"severity": "medium",
+"summary": "Django Improper Output Neutralization for Logs vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N"
+},
+"GHSA-83g3-92jg-28cx": {
+"aliases": [
+"CVE-2026-26960"
+],
+"cvss": 7.1,
+"id": "GHSA-83g3-92jg-28cx",
+"published": "2026-02-18T00:57:13Z",
+"severity": "high",
+"summary": "Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+},
+"GHSA-8498-2h75-472j": {
+"aliases": [
+"BIT-django-2024-53907",
+"CVE-2024-53907",
+"PYSEC-2024-156"
+],
+"cvss": 7.5,
+"id": "GHSA-8498-2h75-472j",
+"published": "2024-12-06T12:30:47Z",
+"severity": "medium",
+"summary": "Django denial-of-service in django.utils.html.strip_tags()",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-869p-cjfg-cm3x": {
+"aliases": [
+"CVE-2025-65945"
+],
+"cvss": 7.5,
+"id": "GHSA-869p-cjfg-cm3x",
+"published": "2025-12-04T16:54:15Z",
+"severity": "high",
+"summary": "auth0/node-jws Improperly Verifies HMAC Signature",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-87hc-h4r5-73f7": {
+"aliases": [
+"CVE-2026-21860",
+"PYSEC-2026-2044"
+],
+"cvss": 5.3,
+"id": "GHSA-87hc-h4r5-73f7",
+"published": "2026-01-08T19:51:21Z",
+"severity": "medium",
+"summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-87vv-r9j6-g5qv": {
+"aliases": [
+"CVE-2016-4055"
+],
+"cvss": 6.5,
+"id": "GHSA-87vv-r9j6-g5qv",
+"published": "2017-10-24T18:33:35Z",
+"severity": "medium",
+"summary": "Regular Expression Denial of Service in moment",
+"vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-8988-9cw3-xx77": {
+"aliases": [
+"CVE-2026-97687",
+"PYSEC-2026-4175"
+],
+"cvss": null,
+"id": "GHSA-8988-9cw3-xx77",
+"published": "2026-09-30T14:46:04Z",
+"severity": "high",
+"summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-8cf7-32gw-wr33": {
+"aliases": [
+"CVE-2022-23539"
+],
+"cvss": 8.1,
+"id": "GHSA-8cf7-32gw-wr33",
+"published": "2022-12-22T03:32:22Z",
+"severity": "high",
+"summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage ",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-8cjm-8mp7-r2xf": {
+"aliases": [
+"BIT-django-2026-8404",
+"CVE-2026-8404",
+"PYSEC-2026-201"
+],
+"cvss": 3.1,
+"id": "GHSA-8cjm-8mp7-r2xf",
+"published": "2026-06-03T15:30:43Z",
+"severity": "low",
+"summary": "Django: UpdateCacheMiddleware may disclose cached responses due to case-sensitive Cache-Control handling",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+},
+"GHSA-8g4m-cjm2-96wq": {
+"aliases": [
+"CVE-2021-23771"
+],
+"cvss": 6.5,
+"id": "GHSA-8g4m-cjm2-96wq",
+"published": "2022-03-18T00:01:11Z",
+"severity": "medium",
+"summary": "Sandbox escape in notevil and argencoders-notevil",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+},
+"GHSA-8g5g-8vmr-9782": {
+"aliases": [
+"BIT-pillow-2026-112403",
+"CVE-2026-112403",
+"PYSEC-2026-4332"
+],
+"cvss": null,
+"id": "GHSA-8g5g-8vmr-9782",
+"published": "2026-10-20T20:40:07Z",
+"severity": "critical",
+"summary": "Pillow: Heap buffer overflow in ImagingJpegDecode",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-8hfj-j24r-96c4": {
+"aliases": [
+"CVE-2022-24785"
+],
+"cvss": 7.5,
+"id": "GHSA-8hfj-j24r-96c4",
+"published": "2022-04-04T21:25:48Z",
+"severity": "high",
+"summary": "Path Traversal: 'dir/../../filename' in moment.locale",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-8j24-cjrq-gr2m": {
+"aliases": [
+"BIT-django-2025-32873",
+"CVE-2025-32873",
+"PYSEC-2025-37"
+],
+"cvss": 5.3,
+"id": "GHSA-8j24-cjrq-gr2m",
+"published": "2025-05-08T06:30:33Z",
+"severity": "medium",
+"summary": "Django has a denial-of-service possibility in strip_tags()",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-8m3c-c723-h4p4": {
+"aliases": [
+"CVE-2025-65431",
+"PYSEC-2025-111"
+],
+"cvss": 5.4,
+"id": "GHSA-8m3c-c723-h4p4",
+"published": "2025-12-15T15:30:31Z",
+"severity": "medium",
+"summary": "django-allauth's Okta and NetIQ implementations used a mutable identifier for authorization decisions",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+},
+"GHSA-8p8v-wh79-9r56": {
+"aliases": [
+"BIT-django-2026-25673",
+"CVE-2026-25673",
+"PYSEC-2026-2448"
+],
+"cvss": 7.5,
+"id": "GHSA-8p8v-wh79-9r56",
+"published": "2026-03-03T15:31:41Z",
+"severity": "high",
+"summary": "Django vulnerable to Uncontrolled Resource Consumption",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-8q59-q68h-6hv4": {
+"aliases": [
+"CVE-2020-14343",
+"PYSEC-2021-142"
+],
+"cvss": 9.8,
+"id": "GHSA-8q59-q68h-6hv4",
+"published": "2021-03-25T21:26:26Z",
+"severity": "critical",
+"summary": "Improper Input Validation in PyYAML",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-8qcx-xf44-272x": {
+"aliases": [
+"BIT-django-2026-53878",
+"CVE-2026-53878",
+"PYSEC-2026-2092"
+],
+"cvss": 6.1,
+"id": "GHSA-8qcx-xf44-272x",
+"published": "2026-07-07T15:32:57Z",
+"severity": "medium",
+"summary": "Django: DomainNameValidator permits newline characters that may enable HTTP header injection",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+},
+"GHSA-8qq5-rm4j-mr97": {
+"aliases": [
+"CVE-2026-23745"
+],
+"cvss": null,
+"id": "GHSA-8qq5-rm4j-mr97",
+"published": "2026-01-16T21:16:20Z",
+"severity": "high",
+"summary": "node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:L/VA:N/SC:H/SI:L/SA:N"
+},
+"GHSA-8v84-f9pq-wr9x": {
+"aliases": [
+"BIT-pillow-2026-54059",
+"CVE-2026-54059",
+"PYSEC-2026-2253"
+],
+"cvss": 7.5,
+"id": "GHSA-8v84-f9pq-wr9x",
+"published": "2026-07-20T21:08:27Z",
+"severity": "high",
+"summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-8x88-c5mf-7j5w": {
+"aliases": [
+"CVE-2026-59874"
+],
+"cvss": 7.5,
+"id": "GHSA-8x88-c5mf-7j5w",
+"published": "2026-07-20T21:51:39Z",
+"severity": "high",
+"summary": "node-tar: Negative tar entry size causes infinite loop in archive replace",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-923m-gv2p-w5qp": {
+"aliases": [
+"BIT-django-2026-48587",
+"CVE-2026-48587",
+"PYSEC-2026-198"
+],
+"cvss": 3.1,
+"id": "GHSA-923m-gv2p-w5qp",
+"published": "2026-06-03T15:30:43Z",
+"severity": "low",
+"summary": "Django: has_vary_header may expose cached responses when Vary values contain whitespace",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+},
+"GHSA-933h-hp56-hf7m": {
+"aliases": [
+"BIT-django-2026-33034",
+"CVE-2026-33034",
+"PYSEC-2026-49"
+],
+"cvss": 7.5,
+"id": "GHSA-933h-hp56-hf7m",
+"published": "2026-04-07T15:30:51Z",
+"severity": "high",
+"summary": "Django: SGI requests with a missing or understated `Content-Length` header could bypass the `DATA_UPLOAD_MAX_MEMORY_SIZE` limit",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-993g-76c3-p5m4": {
+"aliases": [
+"CVE-2026-48522",
+"PYSEC-2026-175"
+],
+"cvss": 4.2,
+"id": "GHSA-993g-76c3-p5m4",
+"published": "2026-06-15T19:28:41Z",
+"severity": "medium",
+"summary": "PyJWKClient: missing scheme allowlist enables CVE-2024-21643-class SSRF + token forgery via file://, ftp://, data: schemes",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
+},
+"GHSA-9hjg-9r4m-mvj7": {
+"aliases": [
+"CVE-2024-47081",
+"PYSEC-2026-1872"
+],
+"cvss": 5.3,
+"id": "GHSA-9hjg-9r4m-mvj7",
+"published": "2025-06-09T19:06:08Z",
+"severity": "medium",
+"summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+},
+"GHSA-9hw9-ch79-4vh6": {
+"aliases": [
+"BIT-pillow-2026-59205",
+"CVE-2026-59205",
+"PYSEC-2026-3453"
+],
+"cvss": 7.5,
+"id": "GHSA-9hw9-ch79-4vh6",
+"published": "2026-07-20T23:19:00Z",
+"severity": "high",
+"summary": "Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-9jmf-237g-qf46": {
+"aliases": [
+"BIT-django-2024-39330",
+"CVE-2024-39330",
+"PYSEC-2024-58"
+],
+"cvss": 7.5,
+"id": "GHSA-9jmf-237g-qf46",
+"published": "2024-07-10T06:33:52Z",
+"severity": "high",
+"summary": "Django Path Traversal vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+},
+"GHSA-9ppj-qmqm-q256": {
+"aliases": [
+"CVE-2026-31802"
+],
+"cvss": null,
+"id": "GHSA-9ppj-qmqm-q256",
+"published": "2026-03-10T23:44:58Z",
+"severity": "high",
+"summary": "node-tar Symlink Path Traversal via Drive-Relative Linkpath",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N"
+},
+"GHSA-9v7f-9g4p-ffgj": {
+"aliases": [
+"CVE-2026-102267",
+"PYSEC-2026-4144"
+],
+"cvss": 7.4,
+"id": "GHSA-9v7f-9g4p-ffgj",
+"published": "2026-09-29T23:15:00Z",
+"severity": "high",
+"summary": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-9v9h-cgj8-h64p": {
+"aliases": [
+"CVE-2024-0727",
+"PYSEC-2026-1285"
+],
+"cvss": 5.5,
+"id": "GHSA-9v9h-cgj8-h64p",
+"published": "2024-01-26T09:30:23Z",
+"severity": "medium",
+"summary": "Null pointer dereference in PKCS12 parsing",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-9v9v-9qvf-h2hj": {
+"aliases": [
+"BIT-pillow-2026-96644",
+"CVE-2026-96644",
+"PYSEC-2026-4343"
+],
+"cvss": null,
+"id": "GHSA-9v9v-9qvf-h2hj",
+"published": "2026-10-22T16:03:14Z",
+"severity": "high",
+"summary": "Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-9wx4-h78v-vm56": {
+"aliases": [
+"CVE-2024-35195",
+"PYSEC-2026-1873"
+],
+"cvss": 5.6,
+"id": "GHSA-9wx4-h78v-vm56",
+"published": "2024-05-20T20:15:00Z",
+"severity": "medium",
+"summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+"vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N"
+},
+"GHSA-c475-qrg2-pj4r": {
+"aliases": [
+"CVE-2026-102990"
+],
+"cvss": null,
+"id": "GHSA-c475-qrg2-pj4r",
+"published": "2026-10-01T14:42:42Z",
+"severity": "high",
+"summary": "basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory-listing parser (RE_LINE backtracking)",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-c6hw-5grf-ff96": {
+"aliases": [
+"BIT-pillow-2026-112404",
+"CVE-2026-112404"
+],
+"cvss": null,
+"id": "GHSA-c6hw-5grf-ff96",
+"published": "2026-10-20T20:42:00Z",
+"severity": "high",
+"summary": "Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-c7hr-j4mj-j2w6": {
+"aliases": [
+"CVE-2015-9235"
+],
+"cvss": null,
+"id": "GHSA-c7hr-j4mj-j2w6",
+"published": "2018-10-09T00:38:30Z",
+"severity": "critical",
+"summary": "Verification Bypass in jsonwebtoken",
+"vector": null
+},
+"GHSA-cfh3-3jmp-rvhc": {
+"aliases": [
+"BIT-pillow-2026-25990",
+"CVE-2026-25990",
+"PYSEC-2026-2249"
+],
+"cvss": null,
+"id": "GHSA-cfh3-3jmp-rvhc",
+"published": "2026-02-11T14:22:50Z",
+"severity": "high",
+"summary": "Pillow affected by out-of-bounds write when loading PSD images",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-cfqr-cjx5-5jcm": {
+"aliases": [
+"CVE-2026-84305",
+"PYSEC-2026-3923"
+],
+"cvss": null,
+"id": "GHSA-cfqr-cjx5-5jcm",
+"published": "2026-09-01T21:20:11Z",
+"severity": "medium",
+"summary": "sqlparse: Reindentation of tuple lists causes near-cap quadratic CPU consumption",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-cg8m-r9f2-5wm2": {
+"aliases": [
+"CVE-2026-114134"
+],
+"cvss": null,
+"id": "GHSA-cg8m-r9f2-5wm2",
+"published": "2026-10-22T16:18:57Z",
+"severity": "high",
+"summary": "Black: GitHub Action installs unvalidated required-version from pyproject.toml",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-cgfm-xwp7-2cvr": {
+"aliases": [
+"CVE-2022-25887"
+],
+"cvss": 7.5,
+"id": "GHSA-cgfm-xwp7-2cvr",
+"published": "2022-08-31T00:00:24Z",
+"severity": "high",
+"summary": "Sanitize-html Vulnerable To REDoS Attacks",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-cp9v-662q-vvx9": {
+"aliases": [
+"BIT-pillow-2026-112405",
+"CVE-2026-112405",
+"PYSEC-2026-4333"
+],
+"cvss": null,
+"id": "GHSA-cp9v-662q-vvx9",
+"published": "2026-10-21T20:30:25Z",
+"severity": "high",
+"summary": "Pillow: NULL pointer dereference in Image.merge via an unvalidated band 0",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-crhf-3pfg-w68w": {
+"aliases": [
+"BIT-django-2026-53877",
+"CVE-2026-53877",
+"PYSEC-2026-2091"
+],
+"cvss": 4.8,
+"id": "GHSA-crhf-3pfg-w68w",
+"published": "2026-07-07T15:32:57Z",
+"severity": "medium",
+"summary": " Django: GDALRaster may over-read heap memory when constructed from bytes",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L"
+},
+"GHSA-cv27-6wvh-8x7j": {
+"aliases": [
+"CVE-2026-113661"
+],
+"cvss": 5.4,
+"id": "GHSA-cv27-6wvh-8x7j",
+"published": "2026-10-20T18:15:33Z",
+"severity": "medium",
+"summary": "ApostropheCMS: Incomplete CVE-2026-53606: `meta http-equiv=refresh` `content` still ships `javascript:` / `data:` URLs",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+},
+"GHSA-f2ff-p2ww-7p4p": {
+"aliases": [
+"CVE-2026-71491",
+"PYSEC-2026-3697"
+],
+"cvss": null,
+"id": "GHSA-f2ff-p2ww-7p4p",
+"published": "2026-08-17T17:21:00Z",
+"severity": "high",
+"summary": "sqlparse: Quadratic O(n²) DoS in group_comments",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-f2g6-542v-9j58": {
+"aliases": [
+"BIT-pillow-2026-112406",
+"CVE-2026-112406"
+],
+"cvss": null,
+"id": "GHSA-f2g6-542v-9j58",
+"published": "2026-10-21T21:21:07Z",
+"severity": "high",
+"summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-f6f8-9mx6-9mx2": {
+"aliases": [
+"BIT-django-2024-39614",
+"CVE-2024-39614",
+"PYSEC-2024-59"
+],
+"cvss": 7.5,
+"id": "GHSA-f6f8-9mx6-9mx2",
+"published": "2024-07-10T06:33:52Z",
+"severity": "high",
+"summary": "Django vulnerable to Denial of Service",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-f9vj-2wh5-fj8j": {
+"aliases": [
+"CVE-2024-49766",
+"PYSEC-2026-2045"
+],
+"cvss": null,
+"id": "GHSA-f9vj-2wh5-fj8j",
+"published": "2024-10-25T19:43:41Z",
+"severity": "medium",
+"summary": "Werkzeug safe_join not safe on Windows",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-fc9g-5qg7-mf45": {
+"aliases": [
+"BIT-pillow-2026-112891",
+"CVE-2026-112891"
+],
+"cvss": null,
+"id": "GHSA-fc9g-5qg7-mf45",
+"published": "2026-10-21T20:38:43Z",
+"severity": "medium",
+"summary": "Pillow: Quadratic GIF comment copying during save",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-ffc3-869f-jxw9": {
+"aliases": [
+"CVE-2026-102268",
+"PYSEC-2026-4145"
+],
+"cvss": 9.1,
+"id": "GHSA-ffc3-869f-jxw9",
+"published": "2026-09-29T23:17:33Z",
+"severity": "critical",
+"summary": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-fhv5-28vv-h8m8": {
+"aliases": [
+"CVE-2026-48524",
+"PYSEC-2026-177"
+],
+"cvss": 3.7,
+"id": "GHSA-fhv5-28vv-h8m8",
+"published": "2026-06-15T17:28:46Z",
+"severity": "low",
+"summary": "PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-fj7v-r99m-22gq": {
+"aliases": [
+"BIT-pillow-2026-59198",
+"CVE-2026-59198",
+"PYSEC-2026-3494"
+],
+"cvss": 6.5,
+"id": "GHSA-fj7v-r99m-22gq",
+"published": "2026-07-20T23:09:36Z",
+"severity": "medium",
+"summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:L"
+},
+"GHSA-frmv-pr5f-9mcr": {
+"aliases": [
+"BIT-django-2025-64459",
+"CVE-2025-64459",
+"PYSEC-2025-108"
+],
+"cvss": 9.1,
+"id": "GHSA-frmv-pr5f-9mcr",
+"published": "2025-11-05T15:31:07Z",
+"severity": "critical",
+"summary": "Django vulnerable to SQL injection via _connector keyword argument in QuerySet and Q objects.",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-fvqr-27wr-82fm": {
+"aliases": [
+"CVE-2018-3721"
+],
+"cvss": 6.5,
+"id": "GHSA-fvqr-27wr-82fm",
+"published": "2018-07-26T15:14:52Z",
+"severity": "medium",
+"summary": "Prototype Pollution in lodash",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-g3hv-75wg-m249": {
+"aliases": [
+"CVE-2026-118764"
+],
+"cvss": null,
+"id": "GHSA-g3hv-75wg-m249",
+"published": "2026-10-30T23:09:55Z",
+"severity": "medium",
+"summary": "minimatch has potential denial of service via globparts amplification",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-g4mx-q9vg-27p4": {
+"aliases": [
+"CVE-2023-45803",
+"PYSEC-2023-212"
+],
+"cvss": 4.2,
+"id": "GHSA-g4mx-q9vg-27p4",
+"published": "2023-10-17T20:15:25Z",
+"severity": "medium",
+"summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET",
+"vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+},
+"GHSA-g4qv-2jxx-769h": {
+"aliases": [
+"BIT-pillow-2026-96643",
+"CVE-2026-96643",
+"PYSEC-2026-4342"
+],
+"cvss": null,
+"id": "GHSA-g4qv-2jxx-769h",
+"published": "2026-10-22T16:02:39Z",
+"severity": "high",
+"summary": "Pillow: PNG eXIf chunk makes EXIF parsing run in quadratic time",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-g6x2-hccm-hh4m": {
+"aliases": [
+"CVE-2026-102598",
+"PYSEC-2026-4312"
+],
+"cvss": null,
+"id": "GHSA-g6x2-hccm-hh4m",
+"published": "2026-10-05T23:48:39Z",
+"severity": "medium",
+"summary": "Werkzeug safe_join() allows Windows special device names",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-g7cr-3p24-7wf7": {
+"aliases": [
+"BIT-pillow-2026-96778",
+"CVE-2026-96778"
+],
+"cvss": null,
+"id": "GHSA-g7cr-3p24-7wf7",
+"published": "2026-10-22T16:05:39Z",
+"severity": "high",
+"summary": "Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-g842-9rc4-69pw": {
+"aliases": [
+"BIT-pillow-2026-96637",
+"CVE-2026-96637",
+"PYSEC-2026-4338"
+],
+"cvss": null,
+"id": "GHSA-g842-9rc4-69pw",
+"published": "2026-10-22T15:57:17Z",
+"severity": "high",
+"summary": "Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-gc5v-m9x4-r6x2": {
+"aliases": [
+"CVE-2026-25645",
+"PYSEC-2026-2275"
+],
+"cvss": 4.4,
+"id": "GHSA-gc5v-m9x4-r6x2",
+"published": "2026-03-25T16:56:28Z",
+"severity": "medium",
+"summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+"vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+},
+"GHSA-gg2r-wvfm-q9rx": {
+"aliases": [
+"BIT-pillow-2026-112892",
+"CVE-2026-112892"
+],
+"cvss": null,
+"id": "GHSA-gg2r-wvfm-q9rx",
+"published": "2026-10-21T21:12:56Z",
+"severity": "high",
+"summary": "Pillow: MSP RLE decoder expands a tiny file into unbounded memory",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-gjcw-v447-2w7q": {
+"aliases": [
+"CVE-2016-1000223"
+],
+"cvss": 8.7,
+"id": "GHSA-gjcw-v447-2w7q",
+"published": "2020-09-01T15:23:18Z",
+"severity": "high",
+"summary": "Forgeable Public/Private Tokens in jws",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N"
+},
+"GHSA-gm62-xv2j-4w53": {
+"aliases": [
+"CVE-2025-66418",
+"PYSEC-2026-1998"
+],
+"cvss": null,
+"id": "GHSA-gm62-xv2j-4w53",
+"published": "2025-12-05T18:15:19Z",
+"severity": "high",
+"summary": "urllib3 allows an unbounded number of links in the decompression chain",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+},
+"GHSA-gvg8-93h5-g6qq": {
+"aliases": [
+"BIT-django-2026-1287",
+"CVE-2026-1287",
+"PYSEC-2026-46"
+],
+"cvss": null,
+"id": "GHSA-gvg8-93h5-g6qq",
+"published": "2026-02-03T15:30:24Z",
+"severity": "high",
+"summary": "Django has an SQL Injection issue",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"
+},
+"GHSA-gvwx-54wh-qm9j": {
+"aliases": [
+"CVE-2026-59875"
+],
+"cvss": 5.3,
+"id": "GHSA-gvwx-54wh-qm9j",
+"published": "2026-07-20T21:51:12Z",
+"severity": "medium",
+"summary": "node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-h4gh-qq45-vh27": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-h4gh-qq45-vh27",
+"published": "2024-09-03T21:59:48Z",
+"severity": "medium",
+"summary": "pyca/cryptography has a vulnerable OpenSSL included in cryptography wheels",
+"vector": null
+},
+"GHSA-h7pc-vwp9-298g": {
+"aliases": [
+"BIT-django-2026-6873",
+"CVE-2026-6873",
+"PYSEC-2026-199"
+],
+"cvss": 3.1,
+"id": "GHSA-h7pc-vwp9-298g",
+"published": "2026-06-03T15:30:43Z",
+"severity": "low",
+"summary": "Django: signed cookies are vulnerable to salt namespace collisions",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-h8gc-pgj2-vjm3": {
+"aliases": [
+"BIT-django-2023-43665",
+"CVE-2023-43665",
+"PYSEC-2023-226"
+],
+"cvss": 5.9,
+"id": "GHSA-h8gc-pgj2-vjm3",
+"published": "2023-11-03T06:36:30Z",
+"severity": "high",
+"summary": "Django Denial-of-service in django.utils.text.Truncator",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-hgf8-39gv-g3f2": {
+"aliases": [
+"CVE-2025-66221",
+"PYSEC-2026-2046"
+],
+"cvss": null,
+"id": "GHSA-hgf8-39gv-g3f2",
+"published": "2025-12-02T00:27:38Z",
+"severity": "medium",
+"summary": "Werkzeug safe_join() allows Windows special device names",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-hjrf-2m68-5959": {
+"aliases": [
+"CVE-2022-23541"
+],
+"cvss": 5.0,
+"id": "GHSA-hjrf-2m68-5959",
+"published": "2022-12-22T03:33:19Z",
+"severity": "medium",
+"summary": "jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L"
+},
+"GHSA-hpr9-3m2g-3j9p": {
+"aliases": [
+"BIT-django-2025-59681",
+"CVE-2025-59681",
+"PYSEC-2025-106"
+],
+"cvss": 7.1,
+"id": "GHSA-hpr9-3m2g-3j9p",
+"published": "2025-10-01T21:31:21Z",
+"severity": "high",
+"summary": "Django vulnerable to SQL injection in column aliases",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N"
+},
+"GHSA-hrfv-mqp8-q5rw": {
+"aliases": [
+"CVE-2023-46136",
+"PYSEC-2023-221"
+],
+"cvss": 5.7,
+"id": "GHSA-hrfv-mqp8-q5rw",
+"published": "2023-10-25T14:22:59Z",
+"severity": "medium",
+"summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+"vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-hxm8-2xgr-2p9m": {
+"aliases": [
+"CVE-2026-102269",
+"PYSEC-2026-4147"
+],
+"cvss": 4.8,
+"id": "GHSA-hxm8-2xgr-2p9m",
+"published": "2026-09-29T23:17:55Z",
+"severity": "medium",
+"summary": "PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+},
+"GHSA-j4m9-6w36-pw47": {
+"aliases": [
+"BIT-pillow-2026-112893",
+"CVE-2026-112893"
+],
+"cvss": null,
+"id": "GHSA-j4m9-6w36-pw47",
+"published": "2026-10-21T20:06:34Z",
+"severity": "high",
+"summary": "Pillow: Invalid free in FreeType glyph rendering when a stroker is active",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-j8r2-6x86-q33q": {
+"aliases": [
+"CVE-2023-32681",
+"PYSEC-2023-74"
+],
+"cvss": 6.1,
+"id": "GHSA-j8r2-6x86-q33q",
+"published": "2023-05-22T20:36:32Z",
+"severity": "medium",
+"summary": "Unintended leak of Proxy-Authorization header in requests",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+},
+"GHSA-jf85-cpcp-j695": {
+"aliases": [
+"CVE-2019-10744",
+"SNYK-JS-LODASH-450202"
+],
+"cvss": 9.1,
+"id": "GHSA-jf85-cpcp-j695",
+"published": "2019-07-10T19:45:23Z",
+"severity": "critical",
+"summary": "Prototype Pollution in lodash",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+},
+"GHSA-jfhm-5ghh-2f97": {
+"aliases": [
+"CVE-2023-49083",
+"PYSEC-2023-254"
+],
+"cvss": 5.9,
+"id": "GHSA-jfhm-5ghh-2f97",
+"published": "2023-11-28T20:46:46Z",
+"severity": "medium",
+"summary": "cryptography vulnerable to NULL-dereference when loading PKCS7 certificates",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jfmj-5v4g-7637": {
+"aliases": [
+"CVE-2024-5569",
+"PYSEC-2026-2074"
+],
+"cvss": 6.2,
+"id": "GHSA-jfmj-5v4g-7637",
+"published": "2024-07-09T00:31:40Z",
+"severity": "medium",
+"summary": "zipp Denial of Service vulnerability",
+"vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jg86-v3jv-hrpm": {
+"aliases": [
+"BIT-pillow-2026-112894",
+"CVE-2026-112894"
+],
+"cvss": null,
+"id": "GHSA-jg86-v3jv-hrpm",
+"published": "2026-10-21T21:11:44Z",
+"severity": "high",
+"summary": "Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-jh3w-4vvf-mjgr": {
+"aliases": [
+"BIT-django-2023-36053",
+"CVE-2023-36053",
+"PYSEC-2023-100"
+],
+"cvss": 7.5,
+"id": "GHSA-jh3w-4vvf-mjgr",
+"published": "2023-07-03T15:30:45Z",
+"severity": "high",
+"summary": "Django has regular expression denial of service vulnerability in EmailValidator/URLValidator",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jh75-99hh-qvx9": {
+"aliases": [
+"BIT-django-2024-41989",
+"CVE-2024-41989",
+"PYSEC-2024-67"
+],
+"cvss": 5.3,
+"id": "GHSA-jh75-99hh-qvx9",
+"published": "2024-08-07T15:30:42Z",
+"severity": "medium",
+"summary": "Django memory consumption vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-jjg7-2v4v-x38h": {
+"aliases": [
+"CVE-2024-3651",
+"PYSEC-2024-60"
+],
+"cvss": 6.2,
+"id": "GHSA-jjg7-2v4v-x38h",
+"published": "2024-04-11T21:32:40Z",
+"severity": "medium",
+"summary": "Internationalized Domain Names in Applications (IDNA) vulnerable to denial of service from specially crafted inputs to idna.encode",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jjj6-mw9f-p565": {
+"aliases": [
+"BIT-pillow-2026-59200",
+"CVE-2026-59200",
+"PYSEC-2026-3495"
+],
+"cvss": 7.5,
+"id": "GHSA-jjj6-mw9f-p565",
+"published": "2026-07-20T23:11:29Z",
+"severity": "high",
+"summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jm77-qphf-c4w8": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-jm77-qphf-c4w8",
+"published": "2023-08-01T22:34:41Z",
+"severity": "low",
+"summary": "pyca/cryptography's wheels include vulnerable OpenSSL",
+"vector": null
+},
+"GHSA-jwrc-g2q2-pq5p": {
+"aliases": [
+"CVE-2026-102270",
+"PYSEC-2026-4148"
+],
+"cvss": 4.4,
+"id": "GHSA-jwrc-g2q2-pq5p",
+"published": "2026-09-30T14:40:25Z",
+"severity": "medium",
+"summary": "PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-jwv3-5hgf-82ww": {
+"aliases": [
+"CVE-2026-69249",
+"PYSEC-2026-3553"
+],
+"cvss": null,
+"id": "GHSA-jwv3-5hgf-82ww",
+"published": "2026-08-03T21:26:50Z",
+"severity": "high",
+"summary": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-jxwj-j7wr-gfrw": {
+"aliases": [
+"CVE-2026-63670"
+],
+"cvss": 6.1,
+"id": "GHSA-jxwj-j7wr-gfrw",
+"published": "2026-09-03T20:07:16Z",
+"severity": "medium",
+"summary": "ApostropheCMS: Mutation-XSS / allowedTags bypass via literal `</textarea/>` solidus close",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+},
+"GHSA-m2h6-j472-rp4c": {
+"aliases": [
+"CVE-2026-69248",
+"PYSEC-2026-3554"
+],
+"cvss": null,
+"id": "GHSA-m2h6-j472-rp4c",
+"published": "2026-08-03T21:26:57Z",
+"severity": "medium",
+"summary": "python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N/E:P"
+},
+"GHSA-m959-cc7f-wv43": {
+"aliases": [
+"CVE-2026-34073",
+"PYSEC-2026-35"
+],
+"cvss": 5.3,
+"id": "GHSA-m959-cc7f-wv43",
+"published": "2026-03-27T19:56:21Z",
+"severity": "low",
+"summary": "cryptography has incomplete DNS name constraint enforcement on peer names",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"GHSA-m9g8-fxxm-xg86": {
+"aliases": [
+"BIT-django-2024-53908",
+"CVE-2024-53908",
+"PYSEC-2024-157"
+],
+"cvss": 9.8,
+"id": "GHSA-m9g8-fxxm-xg86",
+"published": "2024-12-06T12:30:47Z",
+"severity": "high",
+"summary": "Django SQL injection in HasKey(lhs, rhs) on Oracle",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-mjgh-79qc-68w3": {
+"aliases": [
+"BIT-django-2026-25674",
+"CVE-2026-25674",
+"PYSEC-2026-2449"
+],
+"cvss": 3.7,
+"id": "GHSA-mjgh-79qc-68w3",
+"published": "2026-03-03T15:31:41Z",
+"severity": "low",
+"summary": "Django has a Race Condition vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-mjxr-4v3x-q3m4": {
+"aliases": [
+"CVE-2021-26540"
+],
+"cvss": 5.3,
+"id": "GHSA-mjxr-4v3x-q3m4",
+"published": "2021-05-06T16:10:19Z",
+"severity": "medium",
+"summary": "Improper Input Validation in sanitize-html",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"GHSA-mmwr-2jhp-mc7j": {
+"aliases": [
+"BIT-django-2026-4292",
+"CVE-2026-4292",
+"PYSEC-2026-53"
+],
+"cvss": 2.7,
+"id": "GHSA-mmwr-2jhp-mc7j",
+"published": "2026-04-07T15:30:52Z",
+"severity": "low",
+"summary": "Django vulnerable to privilege abuse in ModelAdmin.list_editable",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N"
+},
+"GHSA-mrfp-p49p-3hf2": {
+"aliases": [
+"BIT-pillow-2026-96640",
+"CVE-2026-96640"
+],
+"cvss": null,
+"id": "GHSA-mrfp-p49p-3hf2",
+"published": "2026-10-22T16:00:47Z",
+"severity": "high",
+"summary": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-mvfq-ggxm-9mc5": {
+"aliases": [
+"BIT-django-2026-3902",
+"CVE-2026-3902",
+"PYSEC-2026-51"
+],
+"cvss": 7.5,
+"id": "GHSA-mvfq-ggxm-9mc5",
+"published": "2026-04-07T15:30:52Z",
+"severity": "high",
+"summary": "Django vulnerable to ASGI header spoofing via underscore/hyphen conflation",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-mwm9-4648-f68q": {
+"aliases": [
+"BIT-django-2026-1207",
+"CVE-2026-1207",
+"PYSEC-2026-44"
+],
+"cvss": null,
+"id": "GHSA-mwm9-4648-f68q",
+"published": "2026-02-03T15:30:23Z",
+"severity": "high",
+"summary": "Django has an SQL Injection issue",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U"
+},
+"GHSA-p3fp-8748-vqfq": {
+"aliases": [
+"BIT-django-2025-26699",
+"CVE-2025-26699",
+"PYSEC-2025-13"
+],
+"cvss": 5.0,
+"id": "GHSA-p3fp-8748-vqfq",
+"published": "2025-03-06T21:31:26Z",
+"severity": "medium",
+"summary": "Django Vulnerable to Allocation of Resources Without Limits or Throttling",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:L"
+},
+"GHSA-p4g4-x82p-q773": {
+"aliases": [
+"CVE-2026-102271",
+"PYSEC-2026-4149"
+],
+"cvss": 7.4,
+"id": "GHSA-p4g4-x82p-q773",
+"published": "2026-09-29T23:14:33Z",
+"severity": "high",
+"summary": "PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-p4wg-p73j-c528": {
+"aliases": [
+"BIT-pillow-2026-112895",
+"CVE-2026-112895"
+],
+"cvss": null,
+"id": "GHSA-p4wg-p73j-c528",
+"published": "2026-10-20T20:50:49Z",
+"severity": "high",
+"summary": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-p8hx-v2p6-rp84": {
+"aliases": [
+"BIT-pillow-2026-96636",
+"CVE-2026-96636",
+"PYSEC-2026-4337"
+],
+"cvss": 6.5,
+"id": "GHSA-p8hx-v2p6-rp84",
+"published": "2026-10-22T15:56:37Z",
+"severity": "medium",
+"summary": "Pillow: Decompression-bomb protection bypass via multi-frame seek() in MPO and DCX (MpoImageFile.seek / DcxImageFile.seek)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-pchr-8j38-3x4p": {
+"aliases": [
+"BIT-pillow-2026-112896",
+"CVE-2026-112896",
+"PYSEC-2026-4334"
+],
+"cvss": null,
+"id": "GHSA-pchr-8j38-3x4p",
+"published": "2026-10-20T20:51:40Z",
+"severity": "high",
+"summary": "Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-pg7v-jwj7-p798": {
+"aliases": [
+"BIT-pillow-2026-59203",
+"CVE-2026-59203",
+"PYSEC-2026-3452"
+],
+"cvss": 5.3,
+"id": "GHSA-pg7v-jwj7-p798",
+"published": "2026-07-20T23:11:51Z",
+"severity": "medium",
+"summary": "Pillow EpsImagePlugin negative %%BeginBinary byte count causes infinite loop denial of service",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-phj9-mv4w-65pm": {
+"aliases": [
+"BIT-pillow-2026-55380",
+"CVE-2026-55380",
+"PYSEC-2026-2256"
+],
+"cvss": 7.5,
+"id": "GHSA-phj9-mv4w-65pm",
+"published": "2026-07-20T21:13:35Z",
+"severity": "high",
+"summary": "Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-pq67-6m6q-mj2v": {
+"aliases": [
+"CVE-2025-50181",
+"PYSEC-2026-1999"
+],
+"cvss": 5.3,
+"id": "GHSA-pq67-6m6q-mj2v",
+"published": "2025-06-18T17:50:00Z",
+"severity": "medium",
+"summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+},
+"GHSA-prg7-hcfm-mfcr": {
+"aliases": [
+"CVE-2026-59893",
+"PYSEC-2026-3698"
+],
+"cvss": 7.5,
+"id": "GHSA-prg7-hcfm-mfcr",
+"published": "2026-08-17T17:49:55Z",
+"severity": "high",
+"summary": "sqlparse: Inefficient Regex Handling of Dollar-Quoted SQL Literals Leads to ReDoS (Denial of Service)",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-pv4p-cwwg-4rph": {
+"aliases": [
+"BIT-django-2024-42005",
+"CVE-2024-42005",
+"PYSEC-2024-70"
+],
+"cvss": 9.1,
+"id": "GHSA-pv4p-cwwg-4rph",
+"published": "2024-08-07T15:30:42Z",
+"severity": "critical",
+"summary": "Django SQL injection vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-pwgv-4x5q-6m9f": {
+"aliases": [
+"CVE-2026-54284",
+"PYSEC-2026-3699"
+],
+"cvss": null,
+"id": "GHSA-pwgv-4x5q-6m9f",
+"published": "2026-08-17T17:49:47Z",
+"severity": "high",
+"summary": "sqlparse: TokenList.__init__ materializes O(subtree) value per group, causing CPU DoS before depth/token caps trigger",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-pwjp-ccjc-ghwg": {
+"aliases": [
+"BIT-django-2026-4277",
+"CVE-2026-4277",
+"PYSEC-2026-52"
+],
+"cvss": null,
+"id": "GHSA-pwjp-ccjc-ghwg",
+"published": "2026-04-07T15:30:52Z",
+"severity": "low",
+"summary": "Django vulnerable to privilege abuse in GenericInlineModelAdmin",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-pwv6-vv43-88gr": {
+"aliases": [
+"BIT-pillow-2026-42311",
+"CVE-2026-42311",
+"PYSEC-2026-2252"
+],
+"cvss": null,
+"id": "GHSA-pwv6-vv43-88gr",
+"published": "2026-05-04T20:20:31Z",
+"severity": "high",
+"summary": "Pillow has an OOB Write with Invalid PSD Tile Extents (Integer Overflow)",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-px8h-6qxv-m22q": {
+"aliases": [
+"CVE-2023-23934",
+"PYSEC-2023-57"
+],
+"cvss": 2.6,
+"id": "GHSA-px8h-6qxv-m22q",
+"published": "2023-02-15T15:37:03Z",
+"severity": "low",
+"summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+"vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+},
+"GHSA-pxh4-856f-4h89": {
+"aliases": [],
+"cvss": 7.4,
+"id": "GHSA-pxh4-856f-4h89",
+"published": "2026-10-22T15:48:04Z",
+"severity": "high",
+"summary": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-q238-5cxm-5c9h": {
+"aliases": [
+"BIT-django-2026-15830",
+"CVE-2026-15830",
+"PYSEC-2026-3717"
+],
+"cvss": 5.3,
+"id": "GHSA-q238-5cxm-5c9h",
+"published": "2026-08-04T18:31:27Z",
+"severity": "medium",
+"summary": "Django GeoDjango vulnerable to denial of service through deeply nested geometry collections",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-q34m-jh98-gwm2": {
+"aliases": [
+"CVE-2024-49767",
+"PYSEC-2026-1860",
+"PYSEC-2026-3417"
+],
+"cvss": 7.5,
+"id": "GHSA-q34m-jh98-gwm2",
+"published": "2024-10-25T19:44:43Z",
+"severity": "medium",
+"summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-q45j-58j2-45rg": {
+"aliases": [
+"BIT-pillow-2026-112897",
+"CVE-2026-112897"
+],
+"cvss": null,
+"id": "GHSA-q45j-58j2-45rg",
+"published": "2026-10-20T20:52:43Z",
+"severity": "high",
+"summary": "Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-q69g-4hcv-6jg4": {
+"aliases": [
+"CVE-2026-71538"
+],
+"cvss": null,
+"id": "GHSA-q69g-4hcv-6jg4",
+"published": "2026-09-17T14:50:40Z",
+"severity": "high",
+"summary": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-q95w-c7qg-hrff": {
+"aliases": [
+"BIT-django-2025-59682",
+"CVE-2025-59682",
+"PYSEC-2026-1296"
+],
+"cvss": 3.1,
+"id": "GHSA-q95w-c7qg-hrff",
+"published": "2025-10-01T21:31:22Z",
+"severity": "low",
+"summary": "Django vulnerable to partial directory traversal via archives",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+},
+"GHSA-qccp-gfcp-xxvc": {
+"aliases": [
+"CVE-2026-44431",
+"PYSEC-2026-141"
+],
+"cvss": 5.3,
+"id": "GHSA-qccp-gfcp-xxvc",
+"published": "2026-05-11T14:51:20Z",
+"severity": "high",
+"summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-qcgg-j2x8-h9g8": {
+"aliases": [
+"BIT-django-2024-56374",
+"CVE-2024-56374",
+"PYSEC-2025-1"
+],
+"cvss": 5.8,
+"id": "GHSA-qcgg-j2x8-h9g8",
+"published": "2025-01-14T21:31:47Z",
+"severity": "medium",
+"summary": "Django has a potential denial-of-service vulnerability in IPv6 validation",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:L"
+},
+"GHSA-qffp-2rhf-9h96": {
+"aliases": [
+"CVE-2026-29786"
+],
+"cvss": null,
+"id": "GHSA-qffp-2rhf-9h96",
+"published": "2026-03-05T00:52:32Z",
+"severity": "high",
+"summary": "tar has Hardlink Path Traversal via Drive-Relative Linkpath",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:L/SC:N/SI:H/SA:L"
+},
+"GHSA-qg2p-9jwr-mmqf": {
+"aliases": [
+"BIT-django-2024-38875",
+"CVE-2024-38875",
+"PYSEC-2024-56"
+],
+"cvss": 7.5,
+"id": "GHSA-qg2p-9jwr-mmqf",
+"published": "2024-07-10T06:33:52Z",
+"severity": "high",
+"summary": "Django vulnerable to Denial of Service",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-qhmc-3mvr-f2j4": {
+"aliases": [
+"CVE-2025-65430",
+"PYSEC-2025-110"
+],
+"cvss": 5.4,
+"id": "GHSA-qhmc-3mvr-f2j4",
+"published": "2025-12-15T15:30:31Z",
+"severity": "medium",
+"summary": "django-allauth does not reject access tokens for inactive users",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+},
+"GHSA-qhxp-v273-g94h": {
+"aliases": [
+"CVE-2019-25225"
+],
+"cvss": 6.1,
+"id": "GHSA-qhxp-v273-g94h",
+"published": "2025-09-08T12:30:33Z",
+"severity": "medium",
+"summary": "sanitize-html is vulnerable to XSS through incomprehensive sanitization",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+},
+"GHSA-qmf9-6jqf-j8fq": {
+"aliases": [
+"BIT-django-2023-46695",
+"CVE-2023-46695",
+"PYSEC-2023-222"
+],
+"cvss": 7.5,
+"id": "GHSA-qmf9-6jqf-j8fq",
+"published": "2023-11-02T06:30:25Z",
+"severity": "high",
+"summary": "Django potential denial of service vulnerability in UsernameField on Windows",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-qw25-v68c-qjf3": {
+"aliases": [
+"BIT-django-2025-64458",
+"CVE-2025-64458",
+"PYSEC-2025-107"
+],
+"cvss": 7.5,
+"id": "GHSA-qw25-v68c-qjf3",
+"published": "2025-11-05T15:31:07Z",
+"severity": "high",
+"summary": "Django has a denial-of-service vulnerability in HttpResponseRedirect and HttpResponsePermanentRedirect on Windows",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-qwph-4952-7xr6": {
+"aliases": [
+"CVE-2022-23540"
+],
+"cvss": 6.4,
+"id": "GHSA-qwph-4952-7xr6",
+"published": "2022-12-22T03:32:59Z",
+"severity": "medium",
+"summary": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:L"
+},
+"GHSA-r292-9mhp-454m": {
+"aliases": [
+"CVE-2026-73566"
+],
+"cvss": 7.5,
+"id": "GHSA-r292-9mhp-454m",
+"published": "2026-07-24T16:26:16Z",
+"severity": "high",
+"summary": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-r3xc-prgr-mg9p": {
+"aliases": [
+"BIT-django-2023-31047",
+"CVE-2023-31047",
+"PYSEC-2023-61"
+],
+"cvss": 9.8,
+"id": "GHSA-r3xc-prgr-mg9p",
+"published": "2023-05-07T03:30:17Z",
+"severity": "critical",
+"summary": "Django bypasses validation when using one form field to upload multiple files",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-r6ph-v2qm-q3c2": {
+"aliases": [
+"CVE-2026-26007",
+"PYSEC-2026-2141"
+],
+"cvss": null,
+"id": "GHSA-r6ph-v2qm-q3c2",
+"published": "2026-02-10T21:27:06Z",
+"severity": "high",
+"summary": "cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+"vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+},
+"GHSA-r6q2-hw4h-h46w": {
+"aliases": [
+"CVE-2026-23950"
+],
+"cvss": 8.8,
+"id": "GHSA-r6q2-hw4h-h46w",
+"published": "2026-01-21T01:05:49Z",
+"severity": "high",
+"summary": "Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:H/A:L"
+},
+"GHSA-r73j-pqj5-w3x7": {
+"aliases": [
+"BIT-pillow-2026-42310",
+"CVE-2026-42310",
+"PYSEC-2026-2874"
+],
+"cvss": 5.5,
+"id": "GHSA-r73j-pqj5-w3x7",
+"published": "2026-05-04T20:19:30Z",
+"severity": "medium",
+"summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-r836-hh6v-rg5g": {
+"aliases": [
+"BIT-django-2024-41991",
+"CVE-2024-41991",
+"PYSEC-2024-69"
+],
+"cvss": 5.3,
+"id": "GHSA-r836-hh6v-rg5g",
+"published": "2024-08-07T15:30:42Z",
+"severity": "medium",
+"summary": "Django vulnerable to denial-of-service attack",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-rg76-677x-56q9": {
+"aliases": [
+"CVE-2026-71851"
+],
+"cvss": 9.0,
+"id": "GHSA-rg76-677x-56q9",
+"published": "2026-08-07T18:48:59Z",
+"severity": "critical",
+"summary": "crypto-js: Insufficient Entropy in Cryptographic Secret Generation via Vulnerable CryptoJS Dependency Chain",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+},
+"GHSA-rjqq-98f6-6j3r": {
+"aliases": [
+"CVE-2021-26539"
+],
+"cvss": 5.3,
+"id": "GHSA-rjqq-98f6-6j3r",
+"published": "2021-05-06T16:10:05Z",
+"severity": "medium",
+"summary": "Improper Input Validation in sanitize-html",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"GHSA-rm97-x556-q36h": {
+"aliases": [
+"CVE-2024-21501"
+],
+"cvss": 5.3,
+"id": "GHSA-rm97-x556-q36h",
+"published": "2024-02-24T06:30:17Z",
+"severity": "medium",
+"summary": "sanitize-html Information Exposure vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-rqw2-ghq9-44m7": {
+"aliases": [
+"BIT-django-2025-13372",
+"CVE-2025-13372",
+"PYSEC-2025-104"
+],
+"cvss": 4.3,
+"id": "GHSA-rqw2-ghq9-44m7",
+"published": "2025-12-02T18:30:35Z",
+"severity": "medium",
+"summary": "Django is vulnerable to SQL injection in column aliases",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+},
+"GHSA-rrm6-wvj7-cwh2": {
+"aliases": [
+"CVE-2023-30608",
+"PYSEC-2023-87"
+],
+"cvss": 5.5,
+"id": "GHSA-rrm6-wvj7-cwh2",
+"published": "2023-04-21T20:24:21Z",
+"severity": "medium",
+"summary": "sqlparse contains a regular expression that is vulnerable to Regular Expression Denial of Service",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-rrqc-c2jx-6jgv": {
+"aliases": [
+"BIT-django-2024-45231",
+"CVE-2024-45231",
+"PYSEC-2026-1297"
+],
+"cvss": 3.7,
+"id": "GHSA-rrqc-c2jx-6jgv",
+"published": "2024-10-08T18:33:13Z",
+"severity": "medium",
+"summary": "Django allows enumeration of user e-mail addresses",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-rvg8-pwq2-xj7q": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-rvg8-pwq2-xj7q",
+"published": "2020-09-01T20:42:44Z",
+"severity": "medium",
+"summary": "Out-of-bounds Read in base64url",
+"vector": null
+},
+"GHSA-v75r-vx73-82pj": {
+"aliases": [
+"CVE-2026-55849"
+],
+"cvss": null,
+"id": "GHSA-v75r-vx73-82pj",
+"published": "2026-06-19T20:47:48Z",
+"severity": "high",
+"summary": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-v845-jxx5-vc9f": {
+"aliases": [
+"CVE-2023-43804",
+"PYSEC-2023-192"
+],
+"cvss": 5.9,
+"id": "GHSA-v845-jxx5-vc9f",
+"published": "2023-10-02T23:27:05Z",
+"severity": "high",
+"summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-v8gr-m533-ghj9": {
+"aliases": [],
+"cvss": null,
+"id": "GHSA-v8gr-m533-ghj9",
+"published": "2023-09-21T17:07:01Z",
+"severity": "low",
+"summary": "Vulnerable OpenSSL included in cryptography wheels",
+"vector": null
+},
+"GHSA-v9pv-5gc8-w2m6": {
+"aliases": [
+"BIT-pillow-2026-96639",
+"CVE-2026-96639",
+"PYSEC-2026-4339"
+],
+"cvss": 9.8,
+"id": "GHSA-v9pv-5gc8-w2m6",
+"published": "2026-10-22T16:00:15Z",
+"severity": "critical",
+"summary": "Pillow multi-frame loaders can reuse stale native image storage after mode transitions",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-vjc4-5qp5-m44j": {
+"aliases": [
+"BIT-pillow-2026-59204",
+"CVE-2026-59204",
+"PYSEC-2026-3496"
+],
+"cvss": null,
+"id": "GHSA-vjc4-5qp5-m44j",
+"published": "2026-07-20T23:18:32Z",
+"severity": "high",
+"summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-vm8q-m57g-pff3": {
+"aliases": [
+"BIT-django-2024-27351",
+"CVE-2024-27351",
+"PYSEC-2024-47"
+],
+"cvss": 5.3,
+"id": "GHSA-vm8q-m57g-pff3",
+"published": "2024-03-15T21:30:43Z",
+"severity": "medium",
+"summary": "Regular expression denial-of-service in Django",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H"
+},
+"GHSA-vmf3-w455-68vh": {
+"aliases": [
+"CVE-2026-53655"
+],
+"cvss": null,
+"id": "GHSA-vmf3-w455-68vh",
+"published": "2026-06-15T17:19:42Z",
+"severity": "medium",
+"summary": "node-tar applies PAX size override to intermediary GNU long-name/long-link headers, causing tar parser interpretation differential (file smuggling)",
+"vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+},
+"GHSA-vpq2-c234-7xj6": {
+"aliases": [
+"CVE-2026-3449"
+],
+"cvss": 3.3,
+"id": "GHSA-vpq2-c234-7xj6",
+"published": "2026-03-03T06:31:14Z",
+"severity": "low",
+"summary": "@tootallnate/once vulnerable to Incorrect Control Flow Scoping",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-vrcr-9hj9-jcg6": {
+"aliases": [
+"BIT-django-2025-64460",
+"CVE-2025-64460",
+"PYSEC-2025-109"
+],
+"cvss": null,
+"id": "GHSA-vrcr-9hj9-jcg6",
+"published": "2025-12-02T18:30:35Z",
+"severity": "medium",
+"summary": "Django is vulnerable to DoS via XML serializer text extraction",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-vx6w-vv9f-6gvg": {
+"aliases": [
+"BIT-pillow-2026-112899",
+"CVE-2026-112899"
+],
+"cvss": null,
+"id": "GHSA-vx6w-vv9f-6gvg",
+"published": "2026-10-20T20:53:21Z",
+"severity": "medium",
+"summary": "Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-vxq7-64xx-v4gw": {
+"aliases": [
+"CVE-2026-97689",
+"PYSEC-2026-4177"
+],
+"cvss": null,
+"id": "GHSA-vxq7-64xx-v4gw",
+"published": "2026-09-30T14:46:18Z",
+"severity": "high",
+"summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+},
+"GHSA-w5hq-g745-h8pq": {
+"aliases": [
+"CVE-2026-41907",
+"CVE-2026-41988"
+],
+"cvss": 7.5,
+"id": "GHSA-w5hq-g745-h8pq",
+"published": "2026-04-22T20:53:24Z",
+"severity": "medium",
+"summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-w889-685w-c8fh": {
+"aliases": [
+"BIT-pillow-2026-112900",
+"CVE-2026-112900"
+],
+"cvss": null,
+"id": "GHSA-w889-685w-c8fh",
+"published": "2026-10-21T19:58:44Z",
+"severity": "critical",
+"summary": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+},
+"GHSA-w8wr-v893-vjvp": {
+"aliases": [
+"CVE-2026-59871"
+],
+"cvss": 5.3,
+"id": "GHSA-w8wr-v893-vjvp",
+"published": "2026-07-20T21:53:14Z",
+"severity": "medium",
+"summary": "node-tar: Process crash via PAX numeric path type confusion",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"GHSA-whj4-6x5x-4v2j": {
+"aliases": [
+"BIT-pillow-2026-40192",
+"CVE-2026-40192",
+"PYSEC-2026-2250"
+],
+"cvss": 7.5,
+"id": "GHSA-whj4-6x5x-4v2j",
+"published": "2026-04-13T19:22:35Z",
+"severity": "high",
+"summary": "FITS GZIP decompression bomb in Pillow",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-wjx4-4jcj-g98j": {
+"aliases": [
+"BIT-pillow-2026-42308",
+"CVE-2026-42308",
+"PYSEC-2026-165"
+],
+"cvss": 5.5,
+"id": "GHSA-wjx4-4jcj-g98j",
+"published": "2026-05-04T20:18:45Z",
+"severity": "medium",
+"summary": "Pillow has an integer overflow when processing fonts",
+"vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-wvqv-fj8w-qmhm": {
+"aliases": [
+"BIT-django-2026-15307",
+"CVE-2026-15307",
+"PYSEC-2026-4035"
+],
+"cvss": 8.8,
+"id": "GHSA-wvqv-fj8w-qmhm",
+"published": "2026-08-04T18:31:27Z",
+"severity": "high",
+"summary": "Django GeoDjango spatial lookups allow file writes and outbound requests through GDAL raster parsing",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+},
+"GHSA-x33g-cr3x-6449": {
+"aliases": [
+"CVE-2026-102275",
+"PYSEC-2026-4183"
+],
+"cvss": 6.5,
+"id": "GHSA-x33g-cr3x-6449",
+"published": "2026-10-05T23:44:03Z",
+"severity": "medium",
+"summary": "PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N"
+},
+"GHSA-x3q4-9hxx-gx8m": {
+"aliases": [
+"CVE-2026-113654"
+],
+"cvss": null,
+"id": "GHSA-x3q4-9hxx-gx8m",
+"published": "2026-10-20T18:03:22Z",
+"severity": "medium",
+"summary": "ApostropheCMS sanitize-html: nonTextTags discard region ends early on an implied close, letting <noscript> content render",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-x7q2-wr7g-xqmf": {
+"aliases": [
+"BIT-django-2024-39329",
+"CVE-2024-39329",
+"PYSEC-2024-57"
+],
+"cvss": 5.3,
+"id": "GHSA-x7q2-wr7g-xqmf",
+"published": "2024-07-10T06:33:52Z",
+"severity": "medium",
+"summary": "Django vulnerable to user enumeration attack",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+},
+"GHSA-xc6g-ggrc-qq4r": {
+"aliases": [
+"CVE-2017-16016"
+],
+"cvss": null,
+"id": "GHSA-xc6g-ggrc-qq4r",
+"published": "2018-11-09T17:47:23Z",
+"severity": "medium",
+"summary": "Cross-Site Scripting in sanitize-html",
+"vector": null
+},
+"GHSA-xg9f-g7g7-2323": {
+"aliases": [
+"CVE-2023-25577",
+"PYSEC-2023-58"
+],
+"cvss": 7.5,
+"id": "GHSA-xg9f-g7g7-2323",
+"published": "2023-02-15T15:36:26Z",
+"severity": "high",
+"summary": "High resource usage when parsing multipart form data with many fields",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"GHSA-xgh8-jp6q-p5x8": {
+"aliases": [
+"BIT-pillow-2026-112901",
+"CVE-2026-112901",
+"PYSEC-2026-4335"
+],
+"cvss": null,
+"id": "GHSA-xgh8-jp6q-p5x8",
+"published": "2026-10-21T20:45:06Z",
+"severity": "medium",
+"summary": "Pillow: ReDoS in XbmImagePlugin: 512-byte file stalls Image.open() for minutes",
+"vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+},
+"GHSA-xgmm-8j9v-c9wx": {
+"aliases": [
+"CVE-2026-48526",
+"PYSEC-2026-179"
+],
+"cvss": 7.4,
+"id": "GHSA-xgmm-8j9v-c9wx",
+"published": "2026-06-15T19:28:06Z",
+"severity": "high",
+"summary": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-xj96-63gp-2gmr": {
+"aliases": [
+"BIT-pillow-2026-59197",
+"CVE-2026-59197",
+"PYSEC-2026-3454"
+],
+"cvss": 8.2,
+"id": "GHSA-xj96-63gp-2gmr",
+"published": "2026-07-20T23:08:58Z",
+"severity": "high",
+"summary": "Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+},
+"GHSA-xpv3-w29h-x7cv": {
+"aliases": [
+"CVE-2026-49265",
+"PYSEC-2026-4114"
+],
+"cvss": 6.8,
+"id": "GHSA-xpv3-w29h-x7cv",
+"published": "2026-09-29T17:56:31Z",
+"severity": "medium",
+"summary": "Oauthlib: Timing Attack Vulnerability in PKCE code_verifier Comparison (CWE-208)",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+},
+"GHSA-xqr8-7jwr-rhp7": {
+"aliases": [
+"CVE-2023-37920",
+"PYSEC-2023-135"
+],
+"cvss": 7.5,
+"id": "GHSA-xqr8-7jwr-rhp7",
+"published": "2023-07-25T14:43:53Z",
+"severity": "high",
+"summary": "Removal of e-Tugra root certificate",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"GHSA-xwcq-pm8m-c4vf": {
+"aliases": [
+"CVE-2023-46233"
+],
+"cvss": 9.1,
+"id": "GHSA-xwcq-pm8m-c4vf",
+"published": "2023-10-25T21:15:52Z",
+"severity": "critical",
+"summary": "crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+},
+"GHSA-xxj9-f6rv-m3x4": {
+"aliases": [
+"BIT-django-2024-24680",
+"CVE-2024-24680",
+"PYSEC-2024-28"
+],
+"cvss": 5.9,
+"id": "GHSA-xxj9-f6rv-m3x4",
+"published": "2024-02-07T00:30:25Z",
+"severity": "high",
+"summary": "Django denial-of-service attack in the intcomma template filter",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"PYSEC-2025-183": {
+"aliases": [
+"CVE-2025-45768"
+],
+"cvss": 7.0,
+"id": "PYSEC-2025-183",
+"published": "2025-07-31T21:15:27.320Z",
+"severity": "high",
+"summary": null,
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H"
+}
+}

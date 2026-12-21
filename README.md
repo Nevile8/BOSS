@@ -11,7 +11,7 @@ Este repositorio es la versión de software real del prototipo HTML de la Entreg
 | Paso | Contenido | Estado |
 | --- | --- | --- |
 | 1 · Base | Usuarios, login y roles; inventario de apps y servicios con CSV; registro de auditoría; datos de demostración | Listo |
-| 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar y agrupar | Pendiente |
+| 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar, agrupar y cruzar con ejecución | Listo |
 | 3 · Ciclo | Hallazgos, prioridad, plazos y cierre por re-escaneo | Pendiente |
 | 4 · Evidencia | Decisiones con aprobación, cadena de hashes en el servidor, exportes PDF y JSON | Pendiente |
 | 5 · Incidentes | Eventos sospechosos, plazos Ley 21.663, alerta temprana | Pendiente |
@@ -31,17 +31,52 @@ Abre <http://localhost:8080> y entra con el administrador inicial:
 Luego, en **Datos de demostración**, carga uno de los conjuntos:
 
 - **Banco Austral (simulado)**: el banco ficticio del prototipo, con 4 servicios (2 esenciales), 8 apps y 9 personas.
-- **Laboratorio OWASP (datos reales)**: OWASP Juice Shop y OWASP PyGoat, cuyos exports reales se importan en el paso 2.
+  Importa exports simulados de Trivy, Snyk y Dependabot (46 alertas, 22 hallazgos) y un día de log eBPF con un ataque
+  tipo Log4Shell a `pagos-api`.
+- **Laboratorio OWASP (datos reales)**: OWASP Juice Shop y OWASP PyGoat con los exports reales de npm audit y
+  pip-audit (240 alertas, 239 hallazgos) y un día de log eBPF con una explotación de deserialización YAML en PyGoat.
 
 Con datos demo cargados, la pantalla de login lista a las personas de demostración (contraseña `boss-demo-2026`) para
 entrar con cada rol en un clic.
+
+## Importar datos (paso 2)
+
+En **Importar datos** se sube un archivo y BOSS detecta el formato:
+
+| Formato | Cómo generarlo | Notas |
+| --- | --- | --- |
+| Trivy | `trivy image -f json -o trivy.json <imagen>` | La imagen identifica la app |
+| Snyk | `snyk test --json > snyk.json` | `projectName` identifica la app |
+| Dependabot | `gh api repos/<org>/<repo>/dependabot/alerts > dependabot.json` | El repositorio identifica la app |
+| npm audit | `npm audit --json > npm-audit.json` | Elegir la app; adjuntar `package-lock.json` para conocer versiones |
+| pip-audit | `pip-audit -r requirements.txt -f json > pip-audit.json` | Elegir la app |
+| Log eBPF | Tetragon con política de `security_file_open` y `tcp_connect`, salida JSONL | Pods se asocian a apps por etiqueta `app`, workload, imagen o namespace |
+
+Cada alerta se normaliza a CVE (o GHSA) y PURL; la misma vulnerabilidad en el mismo paquete y app es un solo
+hallazgo aunque la reporten varios escáneres. La severidad y el CVSS que faltan se completan con OSV.dev (hay una caché
+incluida para usar la demo sin internet; `BOSS_ENRICH_ONLINE=false` desactiva la consulta en línea). Cada archivo se
+guarda comprimido con su SHA-256 y se puede descargar desde el historial.
+
+Con un log eBPF, cada hallazgo queda **cargado en memoria** (algún proceso abrió el archivo del componente),
+**no cargado** o **sin dato** (binario Go estático o app sin log).
+
+### Archivos de demostración
+
+Están en `backend/app/demo/files/` y sirven para mostrar la importación en vivo:
+
+- `banco-austral/`: `export-trivy.json`, `export-snyk.json`, `export-dependabot.json`, `ebpf-tetragon.jsonl`
+- `laboratorio-owasp/`: `npm-audit-juiceshop.json` (+ `juiceshop-package-lock.json`), `pip-audit-pygoat.json`,
+  `ebpf-tetragon.jsonl`
+
+Los logs eBPF son simulados con el formato real de Tetragon y se regeneran igual con
+`cd backend && python -m app.demo.generate_ebpf`.
 
 ## Roles
 
 | Rol | Puede |
 | --- | --- |
 | Administración | Todo, incluidos usuarios, datos demo y registro de auditoría |
-| Analista de seguridad | Editar el inventario (apps, servicios, CSV) |
+| Analista de seguridad | Editar el inventario (apps, servicios, CSV) e importar datos |
 | Dueño de aplicación | Ver el inventario; en pasos siguientes, responder por los hallazgos de sus apps |
 | Aprobador | Ver el inventario; en el paso 4, aprobar o rechazar decisiones |
 | Auditor | Solo lectura, incluido el registro de auditoría |
@@ -106,6 +141,7 @@ La CI de GitHub Actions corre lo mismo contra PostgreSQL y verifica que las migr
 | `BOSS_DEMO_MODE` | `true` | Habilita la carga de datos demo y muestra los usuarios demo en el login |
 | `BOSS_COOKIE_SECURE` | `false` | `true` cuando BOSS se sirve por HTTPS |
 | `BOSS_TOKEN_MINUTES` | `480` | Duración de la sesión |
+| `BOSS_ENRICH_ONLINE` | `true` | Consultar OSV.dev para completar severidad y CVSS |
 
 Todos los datos de demostración son ficticios (personas, banco y apps). Los dominios `.example` están reservados y no
 envían correo.
