@@ -1,7 +1,23 @@
 import enum
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint
+from sqlalchemy import (
+    DDL,
+    JSON,
+    Boolean,
+    Column,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Table,
+    Text,
+    UniqueConstraint,
+    event,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -318,3 +334,116 @@ class RuntimeFileOpen(Base):
     count: Mapped[int] = mapped_column(Integer)
     pods: Mapped[list] = mapped_column(JSON, default=list)
     sample_event: Mapped[dict] = mapped_column(JSON)
+
+
+# ---------------------------------------------------------------- paso 4: decisiones, bitácora y avisos
+class DecisionKind(enum.StrEnum):
+    investigar = "investigar"
+    parchar = "parchar"
+    mitigar = "mitigar"
+    aceptar_riesgo = "aceptar_riesgo"
+
+
+# Decisiones que dejan la vulnerabilidad presente: necesitan aprobación y vencen en la fecha de revisión.
+NEEDS_APPROVAL = {DecisionKind.mitigar.value, DecisionKind.aceptar_riesgo.value}
+DECISION_STATUS_FOR = {"investigar": "investigando", "parchar": "parchado", "mitigar": "mitigado",
+                       "aceptar_riesgo": "riesgo_aceptado"}
+
+
+class DecisionStatus(enum.StrEnum):
+    pendiente = "pendiente"
+    aprobada = "aprobada"
+    rechazada = "rechazada"
+    aplicada = "aplicada"  # no necesitaba aprobación
+    vencida = "vencida"
+
+
+decision_findings = Table(
+    "decision_findings",
+    Base.metadata,
+    Column("decision_id", ForeignKey("decisions.id", ondelete="CASCADE"), primary_key=True),
+    Column("finding_id", ForeignKey("findings.id", ondelete="CASCADE"), primary_key=True),
+)
+
+
+class Decision(Base):
+    """Decisión sobre una vulnerabilidad en una o varias apps. Su historia inmutable vive en la bitácora."""
+
+    __tablename__ = "decisions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    advisory_id: Mapped[str] = mapped_column(ForeignKey("advisories.id", ondelete="CASCADE"), index=True)
+    reason: Mapped[str] = mapped_column(Text)
+    review_date: Mapped[date | None] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(12), index=True)
+    proposed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    proposed_by_name: Mapped[str] = mapped_column(String(120))
+    responsible_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    approver_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_by_name: Mapped[str | None] = mapped_column(String(120))
+    decision_note: Mapped[str | None] = mapped_column(Text)
+    # Copia de la evidencia (eBPF, prioridad, escáneres) al momento de proponer.
+    evidence: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    findings: Mapped[list["Finding"]] = relationship(secondary=decision_findings)
+    responsible: Mapped["User | None"] = relationship(foreign_keys=[responsible_id])
+    approver: Mapped["User | None"] = relationship(foreign_keys=[approver_id])
+    advisory: Mapped[Advisory] = relationship()
+
+
+class LedgerEntry(Base):
+    """Bitácora de solo agregar: cada entrada guarda el hash de la anterior (cadena SHA-256).
+
+    La base rechaza UPDATE y DELETE sobre esta tabla (trigger), y el hash se calcula en el servidor.
+    """
+
+    __tablename__ = "ledger_entries"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    ts: Mapped[str] = mapped_column(String(32))  # ISO 8601 UTC, tal cual entra al hash
+    kind: Mapped[str] = mapped_column(String(40), index=True)
+    actor: Mapped[str] = mapped_column(String(120))
+    actor_id: Mapped[int | None] = mapped_column(Integer)
+    decision_id: Mapped[int | None] = mapped_column(Integer, index=True)
+    subject: Mapped[str | None] = mapped_column(String(120), index=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    prev_hash: Mapped[str] = mapped_column(String(64))
+    hash: Mapped[str] = mapped_column(String(64), unique=True)
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    kind: Mapped[str] = mapped_column(String(30))
+    text: Mapped[str] = mapped_column(String(500))
+    link: Mapped[str | None] = mapped_column(String(200))
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# La bitácora no admite cambios ni borrados, ni siquiera desde SQL directo.
+_LEDGER_GUARD_PG = DDL("""
+CREATE OR REPLACE FUNCTION boss_ledger_inmutable() RETURNS trigger AS $$
+BEGIN
+  RAISE EXCEPTION 'La bitácora es de solo agregar: no se permite %% en ledger_entries', TG_OP;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER ledger_no_update BEFORE UPDATE OR DELETE ON ledger_entries
+  FOR EACH ROW EXECUTE FUNCTION boss_ledger_inmutable();
+""")
+_LEDGER_GUARD_SQLITE_U = DDL("""
+CREATE TRIGGER ledger_no_update BEFORE UPDATE ON ledger_entries
+BEGIN SELECT RAISE(ABORT, 'La bitácora es de solo agregar: no se permite UPDATE en ledger_entries'); END
+""")
+_LEDGER_GUARD_SQLITE_D = DDL("""
+CREATE TRIGGER ledger_no_delete BEFORE DELETE ON ledger_entries
+BEGIN SELECT RAISE(ABORT, 'La bitácora es de solo agregar: no se permite DELETE en ledger_entries'); END
+""")
+event.listen(LedgerEntry.__table__, "after_create", _LEDGER_GUARD_PG.execute_if(dialect="postgresql"))
+event.listen(LedgerEntry.__table__, "after_create", _LEDGER_GUARD_SQLITE_U.execute_if(dialect="sqlite"))
+event.listen(LedgerEntry.__table__, "after_create", _LEDGER_GUARD_SQLITE_D.execute_if(dialect="sqlite"))

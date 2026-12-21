@@ -1,5 +1,5 @@
-import type { Action, FindingStatus, RuntimeStatus, Severity, SlaState } from '../types'
-import { ACTION_LABEL, RT_LABEL, SEV_LABEL, SLA_LABEL, STATUS_LABEL } from '../types'
+import type { Action, DecisionStatus, FindingStatus, RuntimeStatus, Severity, SlaState } from '../types'
+import { ACTION_LABEL, DSTATUS_LABEL, RT_LABEL, SEV_LABEL, SLA_LABEL, STATUS_LABEL } from '../types'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 export function Modal({ title, onClose, children, footer }: {
@@ -153,3 +153,9 @@ export function StatusBadge({ s }: { s: FindingStatus }) {
 export function KevBadge() {
   return <span className="badge red" title="En el catálogo CISA KEV: explotación confirmada">KEV</span>
 }
+
+export function DecisionBadge({ s }: { s: DecisionStatus }) {
+  return <span className={`dst ${s}`}>{DSTATUS_LABEL[s]}</span>
+}
+
+export const shortHash = (h: string | null | undefined) => (h ? `${h.slice(0, 10)}…${h.slice(-6)}` : '—')

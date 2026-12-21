@@ -6,7 +6,9 @@ import { ToastProvider } from './components/ui'
 import { Account, Audit, Demo, Users } from './pages/Admin'
 import Apps from './pages/Apps'
 import Findings from './pages/Findings'
+import Exposure from './pages/Exposure'
 import Imports from './pages/Imports'
+import Ledger from './pages/Ledger'
 import Priority from './pages/Priority'
 import Runtime from './pages/Runtime'
 import Home from './pages/Home'
@@ -36,6 +38,8 @@ export default function App() {
               <Route path="hallazgos" element={<Findings />} />
               <Route path="ejecucion" element={<Runtime />} />
               <Route path="priorizacion" element={<Priority />} />
+              <Route path="bitacora" element={<Ledger />} />
+              <Route path="expuestos" element={<Exposure />} />
               <Route path="importar" element={<Imports />} />
               <Route path="cuenta" element={<Account />} />
               <Route path="usuarios" element={<Protected roles={['admin']}><Users /></Protected>} />

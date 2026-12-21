@@ -268,3 +268,49 @@ details summary { cursor: pointer; color: var(--acento); font-size: 0.88rem; fon
 .ssvc td, .ssvc th { padding: 5px 8px; font-size: 0.8rem; }
 .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: start; }
 .reasons { margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--tenue); display: grid; gap: 2px; }
+
+/* ---------- paso 4: decisiones, bitácora y exposición ---------- */
+.dst { display: inline-flex; font-size: 0.74rem; font-weight: 650; border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+.dst.pendiente { background: var(--ambar-fondo); color: var(--ambar); }
+.dst.aprobada, .dst.aplicada { background: var(--verde-fondo); color: #137148; }
+.dst.rechazada { background: var(--rojo-fondo); color: var(--rojo); }
+.dst.vencida { background: var(--fondo); color: var(--tenue); border: 1px solid var(--borde); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: inherit; font-size: 0.78rem; border: 1px solid var(--borde); background: #fff; border-radius: 99px;
+  padding: 3px 10px; cursor: pointer; color: var(--texto-2); }
+.chips button:hover { border-color: var(--acento-claro); color: var(--acento); }
+.kindpick { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.kindpick label { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px;
+  font-size: 0.86rem; font-weight: 600; background: #fff; }
+.kindpick label small { font-weight: 400; color: var(--muy-tenue); font-size: 0.74rem; }
+.kindpick label.on { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento); }
+.kindpick input { position: absolute; opacity: 0; pointer-events: none; }
+.decision-card { border: 1px solid var(--borde); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; background: #fff; }
+.decision-card .meta { font-size: 0.8rem; color: var(--tenue); }
+.chain { display: grid; gap: 0; }
+.chain .entry { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--borde);
+  align-items: start; background: #fff; }
+.chain .entry.broken { background: var(--rojo-fondo); }
+.chain .entry.after { background: #fff8f7; }
+.chain .seq { font-weight: 700; color: var(--acento); font-variant-numeric: tabular-nums; }
+.chain .hashes { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muy-tenue); text-align: right; }
+.verify { border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
+.verify.ok { background: var(--verde-fondo); color: #0f5c39; }
+.verify.bad { background: var(--rojo-fondo); color: var(--rojo); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--borde); }
+.tabs button { font: inherit; background: none; border: 0; padding: 8px 14px; cursor: pointer; color: var(--tenue); font-weight: 600;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button.on { color: var(--acento); border-bottom-color: var(--acento); }
+.answer { font-size: 1.15rem; font-weight: 650; padding: 16px 18px; border-radius: 8px; }
+.answer.yes { background: var(--rojo-fondo); color: var(--rojo); }
+.answer.no { background: var(--verde-fondo); color: #0f5c39; }
+.bell { position: relative; }
+.bell .count { background: var(--rojo); color: #fff; border-radius: 99px; font-size: 0.7rem; padding: 1px 6px; margin-left: 6px; }
+.notif-panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: #fff; color: var(--texto); border-radius: 8px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%); max-height: 420px; overflow: auto; margin-top: 6px; width: 320px; }
+.notif-panel a, .notif-panel div.item { display: grid; gap: 2px; padding: 10px 12px; border-bottom: 1px solid var(--borde);
+  font-size: 0.84rem; color: var(--texto); text-decoration: none; }
+.notif-panel .unread { background: var(--acento-fondo); }
+.notif-panel time { font-size: 0.72rem; color: var(--muy-tenue); }
+.bell > button.btn { background: transparent; color: #dfe7ef; border-color: rgb(255 255 255 / 18%); }
+.bell > button.btn:hover { background: rgb(255 255 255 / 8%); }
