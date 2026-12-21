@@ -12,7 +12,7 @@ Este repositorio es la versión de software real del prototipo HTML de la Entreg
 | --- | --- | --- |
 | 1 · Base | Usuarios, login y roles; inventario de apps y servicios con CSV; registro de auditoría; datos de demostración | Listo |
 | 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar, agrupar y cruzar con ejecución | Listo |
-| 3 · Ciclo | Hallazgos, prioridad, plazos y cierre por re-escaneo | Pendiente |
+| 3 · Ciclo | Prioridad SSVC con CISA KEV, EPSS, CVSS y eBPF; plazos editables; ciclo de vida; cierre por re-escaneo | Listo |
 | 4 · Evidencia | Decisiones con aprobación, cadena de hashes en el servidor, exportes PDF y JSON | Pendiente |
 | 5 · Incidentes | Eventos sospechosos, plazos Ley 21.663, alerta temprana | Pendiente |
 
@@ -70,6 +70,43 @@ Están en `backend/app/demo/files/` y sirven para mostrar la importación en viv
 
 Los logs eBPF son simulados con el formato real de Tetragon y se regeneran igual con
 `cd backend && python -m app.demo.generate_ebpf`.
+
+`banco-austral/export-trivy-reescaneo.json` es el Trivy del día siguiente, para mostrar el re-escaneo en vivo: ya no
+trae libssl3 en `pagos-api` ni en `transferencias-worker` (se cierran solos), ya no trae lodash en `portal-clientes`
+(sigue abierto porque Snyk y Dependabot aún lo reportan) y aparece Text4Shell (CVE-2022-42889) en `credito-core`.
+Si antes marcas Log4Shell de `pagos-api` como parchado, el re-escaneo lo reabre porque sigue ahí.
+
+## Priorización y plazos (paso 3)
+
+BOSS combina métodos conocidos en capas, cada uno para lo que hace bien. Todo se ve en **Priorización** y en el
+detalle de cada hallazgo ("Por qué esta prioridad").
+
+1. **Acción con el árbol SSVC de CISA** (Track, Track*, Attend, Act). La tabla es la oficial de CERT/CC y CISA
+   (`backend/app/ingest/ssvc_cisa_2_0_3.csv`). Sus entradas:
+   - *Explotación*: activa si la CVE está en **CISA KEV**; exploit probable si **EPSS** ≥ umbral (10 % por defecto).
+   - *Automatizable*: vector **CVSS** AV:N/AC:L/PR:N/UI:N.
+   - *Impacto técnico*: total si CVSS tiene C:H e I:H.
+   - *Misión y bienestar*: alto si es servicio esencial (Ley 21.663) en producción; medio si es esencial fuera de
+     producción o está expuesta a internet; bajo en el resto.
+2. **Ajuste por eBPF** (aporte de BOSS): si el componente nunca se cargó en memoria, la acción baja un nivel. Lo que
+   está en KEV no baja de Attend.
+3. **Puntaje 0–100** para ordenar dentro de cada acción (Riesgo = probabilidad × impacto, como OWASP Risk Rating y
+   NIST SP 800-30): `100 × severidad CVSS × amenaza (KEV/EPSS) × alcanzabilidad (eBPF) × activo`.
+4. **Plazo** según la acción (Act 1 día, Attend 7, Track* 30, Track 60, Track nunca cargado 90), contado desde la
+   detección real o desde la reapertura. Estados: a tiempo, por vencer, vencido, atendido, cerrado a tiempo o fuera
+   de plazo. Administración edita plazos, umbrales y pesos; cada cambio queda en la auditoría.
+
+Fuentes: el catálogo KEV viene incluido (CISA, versión 2026.12.18) y se actualiza desde el espejo oficial de CISA en
+GitHub; EPSS viene en caché para las CVE de la demo (FIRST, 21-12-2026) y se consulta en `api.first.org`. El botón
+**Actualizar KEV y EPSS** y cada importación las refrescan si `BOSS_ENRICH_ONLINE=true`.
+
+**Ciclo de vida**: nuevo, en investigación, mitigado, riesgo aceptado, parchado, cerrado, reabierto. Analistas y
+administración pueden mover cualquier hallazgo; el dueño de una app puede marcar los suyos en investigación, mitigado
+o parchado. Aceptar riesgo, cerrar y reabrir piden motivo. Cada cambio queda en la historia del hallazgo.
+
+**Re-escaneo**: al importar un export, lo que ese escáner reportaba antes en esas apps y ya no aparece deja de estar
+activo; si ningún escáner lo sigue reportando, se cierra con el motivo. Lo cerrado que vuelve a aparecer se reabre y
+su plazo vuelve a correr.
 
 ## Roles
 
@@ -141,7 +178,7 @@ La CI de GitHub Actions corre lo mismo contra PostgreSQL y verifica que las migr
 | `BOSS_DEMO_MODE` | `true` | Habilita la carga de datos demo y muestra los usuarios demo en el login |
 | `BOSS_COOKIE_SECURE` | `false` | `true` cuando BOSS se sirve por HTTPS |
 | `BOSS_TOKEN_MINUTES` | `480` | Duración de la sesión |
-| `BOSS_ENRICH_ONLINE` | `true` | Consultar OSV.dev para completar severidad y CVSS |
+| `BOSS_ENRICH_ONLINE` | `true` | Consultar OSV.dev (severidad y CVSS), CISA KEV y FIRST EPSS en internet |
 
 Todos los datos de demostración son ficticios (personas, banco y apps). Los dominios `.example` están reservados y no
 envían correo.

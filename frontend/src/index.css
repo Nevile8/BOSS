@@ -224,3 +224,47 @@ details summary { cursor: pointer; color: var(--acento); font-size: 0.88rem; fon
 .bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--fondo); min-width: 120px; }
 .bar span { display: block; }
 .bar .c { background: var(--rojo); } .bar .n { background: var(--verde); } .bar .s { background: var(--borde-fuerte); }
+
+/* ---------- paso 3: prioridad, plazos y estados ---------- */
+.actb { display: inline-flex; align-items: baseline; gap: 6px; font-size: 0.78rem; font-weight: 750; border-radius: 4px;
+  padding: 3px 8px; white-space: nowrap; letter-spacing: 0.01em; }
+.actb small { font-weight: 600; font-size: 0.72rem; opacity: 0.85; }
+.actb.act { background: #7a1a12; color: #fff; }
+.actb.attend { background: #fbe3d6; color: #a1360b; }
+.actb.track_star { background: var(--ambar-fondo); color: var(--ambar); }
+.actb.track { background: var(--fondo); color: var(--tenue); border: 1px solid var(--borde); }
+.sla { display: inline-grid; gap: 1px; font-size: 0.78rem; font-weight: 650; white-space: nowrap; }
+.sla small { font-weight: 500; color: var(--muy-tenue); font-size: 0.72rem; }
+.sla.vencido, .sla.fuera_de_plazo { color: var(--rojo); }
+.sla.por_vencer { color: var(--ambar); }
+.sla.a_tiempo, .sla.cumplido { color: #137148; }
+.sla.atendido { color: var(--acento); }
+.st { display: inline-flex; font-size: 0.74rem; font-weight: 600; border-radius: 99px; padding: 2px 9px; white-space: nowrap;
+  background: var(--fondo); color: var(--tenue); border: 1px solid var(--borde); }
+.st.nuevo { background: var(--acento-fondo); color: var(--acento); border-color: transparent; }
+.st.reabierto { background: var(--rojo-fondo); color: var(--rojo); border-color: transparent; }
+.st.investigando { background: var(--ambar-fondo); color: var(--ambar); border-color: transparent; }
+.st.mitigado, .st.riesgo_aceptado { background: #eef0ff; color: #3b3f9e; border-color: transparent; }
+.st.parchado, .st.cerrado { background: var(--verde-fondo); color: #137148; border-color: transparent; }
+.actions-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.actions-strip button { text-align: left; background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 12px 14px;
+  display: grid; gap: 4px; cursor: pointer; font: inherit; color: inherit; }
+.actions-strip button:hover { border-color: var(--acento-claro, #7FB0EA); }
+.actions-strip button.on { outline: 2px solid var(--acento); outline-offset: -1px; }
+.actions-strip button > :first-child { justify-self: start; }
+.actions-strip strong { font-size: 1.6rem; line-height: 1.1; }
+.actions-strip small { color: var(--muy-tenue); font-size: 0.76rem; }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.why > div { border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; background: #fff; }
+.why .label { font-size: 0.74rem; color: var(--tenue); font-weight: 550; }
+.why b { font-size: 0.95rem; }
+.why small { color: var(--muy-tenue); font-size: 0.74rem; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; background: var(--fondo);
+  border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: 0.86rem; }
+.timeline time { color: var(--muy-tenue); font-size: 0.78rem; }
+.timeline .note { color: var(--tenue); }
+.ssvc td, .ssvc th { padding: 5px 8px; font-size: 0.8rem; }
+.policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: start; }
+.reasons { margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--tenue); display: grid; gap: 2px; }

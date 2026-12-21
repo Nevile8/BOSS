@@ -1,4 +1,186 @@
 {
+"CVE-2020-14343": {
+"aliases": [
+"CVE-2020-14343",
+"PYSEC-2021-142"
+],
+"cvss": 9.8,
+"id": "GHSA-8q59-q68h-6hv4",
+"published": "2021-03-25T21:26:26Z",
+"severity": "critical",
+"summary": "Improper Input Validation in PyYAML",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"CVE-2020-36518": {
+"aliases": [
+"CVE-2020-36518"
+],
+"cvss": 7.5,
+"id": "GHSA-57j2-w4cx-62h2",
+"published": "2022-03-12T00:00:36Z",
+"severity": "high",
+"summary": "Deeply nested json in jackson-databind",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"CVE-2021-23337": {
+"aliases": [
+"CVE-2021-23337"
+],
+"cvss": 7.2,
+"id": "GHSA-35jh-r3h4-6jhm",
+"published": "2021-05-06T16:05:51Z",
+"severity": "high",
+"summary": "Command Injection in lodash",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+},
+"CVE-2021-3749": {
+"aliases": [
+"CVE-2021-3749"
+],
+"cvss": 7.5,
+"id": "GHSA-cph5-m8f7-6c5x",
+"published": "2021-09-01T18:23:02Z",
+"severity": "high",
+"summary": "axios Inefficient Regular Expression Complexity vulnerability",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"CVE-2021-44228": {
+"aliases": [
+"CVE-2021-44228"
+],
+"cvss": 10.0,
+"id": "GHSA-jfh8-c2jp-5v3q",
+"published": "2021-12-10T00:40:56Z",
+"severity": "critical",
+"summary": "Remote code injection in Log4j",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+},
+"CVE-2021-44906": {
+"aliases": [
+"CVE-2021-44906"
+],
+"cvss": 9.8,
+"id": "GHSA-xvch-5gv4-984h",
+"published": "2022-03-18T00:01:09Z",
+"severity": "critical",
+"summary": "Prototype Pollution in minimist",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"CVE-2022-22965": {
+"aliases": [
+"CVE-2022-22965"
+],
+"cvss": 9.8,
+"id": "GHSA-36p3-wjmg-h94x",
+"published": "2022-03-31T18:30:50Z",
+"severity": "critical",
+"summary": "Remote Code Execution in Spring Framework",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:H"
+},
+"CVE-2022-3602": {
+"aliases": [],
+"cvss": 7.5,
+"id": "UBUNTU-CVE-2022-3602",
+"published": "2022-11-01T00:00:00Z",
+"severity": "high",
+"summary": null,
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+},
+"CVE-2022-42889": {
+"aliases": [
+"CVE-2022-42889"
+],
+"cvss": 9.8,
+"id": "GHSA-599f-7c49-w659",
+"published": "2022-10-13T19:00:17Z",
+"severity": "critical",
+"summary": "Arbitrary code execution in Apache Commons Text",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
+"CVE-2023-32681": {
+"aliases": [
+"CVE-2023-32681",
+"PYSEC-2023-74"
+],
+"cvss": 6.1,
+"id": "GHSA-j8r2-6x86-q33q",
+"published": "2023-05-22T20:36:32Z",
+"severity": "medium",
+"summary": "Unintended leak of Proxy-Authorization header in requests",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+},
+"CVE-2023-43804": {
+"aliases": [
+"CVE-2023-43804",
+"PYSEC-2023-192"
+],
+"cvss": 5.9,
+"id": "GHSA-v845-jxx5-vc9f",
+"published": "2023-10-02T23:27:05Z",
+"severity": "high",
+"summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
+"vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
+},
+"CVE-2023-44487": {
+"aliases": [
+"BIT-apisix-2023-44487",
+"BIT-aspnet-core-2023-44487",
+"BIT-contour-2023-44487",
+"BIT-dotnet-2023-44487",
+"BIT-dotnet-sdk-2023-44487",
+"BIT-envoy-2023-44487",
+"BIT-golang-2023-44487",
+"BIT-jenkins-2023-44487",
+"BIT-kong-2023-44487",
+"BIT-nginx-2023-44487",
+"BIT-nginx-gateway-2023-44487",
+"BIT-node-2023-44487",
+"BIT-node-min-2023-44487",
+"BIT-solr-2023-44487",
+"BIT-tomcat-2023-44487",
+"BIT-varnish-2023-44487",
+"CVE-2023-44487"
+],
+"cvss": 5.3,
+"id": "GHSA-qppj-fm5r-hxr3",
+"published": "2023-10-10T21:28:24Z",
+"severity": "medium",
+"summary": "HTTP/2 Stream Cancellation Attack",
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:H"
+},
+"CVE-2024-3094": {
+"aliases": [],
+"cvss": 10.0,
+"id": "UBUNTU-CVE-2024-3094",
+"published": "2024-03-29T17:15:00Z",
+"severity": "critical",
+"summary": null,
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+},
+"CVE-2024-39689": {
+"aliases": [
+"CVE-2024-39689",
+"GHSA-248v-346w-9cwc"
+],
+"cvss": 7.5,
+"id": "PYSEC-2024-230",
+"published": "2024-07-05T19:15:10Z",
+"severity": "high",
+"summary": null,
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+},
+"CVE-2026-31900": {
+"aliases": [
+"CVE-2026-31900",
+"GHSA-v53h-f6m7-xcgm"
+],
+"cvss": 9.8,
+"id": "PYSEC-2026-2120",
+"published": "2026-03-11T20:16:15.960Z",
+"severity": "critical",
+"summary": null,
+"vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+},
 "GHSA-22hg-r758-rrw9": {
 "aliases": [
 "BIT-pillow-2026-112390",
@@ -378,7 +560,7 @@
 "id": "GHSA-45hq-cxwh-f6vc",
 "published": "2026-07-20T21:13:18Z",
 "severity": "high",
-"summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading",
+"summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via font loading",
 "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
 },
 "GHSA-462x-pgg6-55fp": {
@@ -1029,7 +1211,7 @@
 "id": "GHSA-8v84-f9pq-wr9x",
 "published": "2026-07-20T21:08:27Z",
 "severity": "high",
-"summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading",
+"summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via PCF font loading",
 "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
 },
 "GHSA-8x88-c5mf-7j5w": {
@@ -1306,7 +1488,7 @@
 "id": "GHSA-f2ff-p2ww-7p4p",
 "published": "2026-08-17T17:21:00Z",
 "severity": "high",
-"summary": "sqlparse: Quadratic O(n²) DoS in group_comments",
+"summary": "sqlparse: Quadratic O(n\u00b2) DoS in group_comments",
 "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
 },
 "GHSA-f2g6-542v-9j58": {

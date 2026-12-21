@@ -199,15 +199,18 @@
  "imports": [
   {
    "file": "export-trivy.json",
-   "source": "trivy"
+   "source": "trivy",
+   "days_ago": 6
   },
   {
    "file": "export-snyk.json",
-   "source": "snyk"
+   "source": "snyk",
+   "days_ago": 6
   },
   {
    "file": "export-dependabot.json",
-   "source": "dependabot"
+   "source": "dependabot",
+   "days_ago": 2
   },
   {
    "file": "ebpf-tetragon.jsonl",

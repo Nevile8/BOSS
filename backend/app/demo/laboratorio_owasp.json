@@ -96,12 +96,14 @@
    "file": "npm-audit-juiceshop.json",
    "source": "npm-audit",
    "app": "juice-shop",
-   "lockfile": "juiceshop-package-lock.json"
+   "lockfile": "juiceshop-package-lock.json",
+   "days_ago": 20
   },
   {
    "file": "pip-audit-pygoat.json",
    "source": "pip-audit",
-   "app": "pygoat"
+   "app": "pygoat",
+   "days_ago": 3
   },
   {
    "file": "ebpf-tetragon.jsonl",

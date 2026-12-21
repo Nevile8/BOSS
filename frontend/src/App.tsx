@@ -7,6 +7,7 @@ import { Account, Audit, Demo, Users } from './pages/Admin'
 import Apps from './pages/Apps'
 import Findings from './pages/Findings'
 import Imports from './pages/Imports'
+import Priority from './pages/Priority'
 import Runtime from './pages/Runtime'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -34,6 +35,7 @@ export default function App() {
               <Route path="servicios" element={<Services />} />
               <Route path="hallazgos" element={<Findings />} />
               <Route path="ejecucion" element={<Runtime />} />
+              <Route path="priorizacion" element={<Priority />} />
               <Route path="importar" element={<Imports />} />
               <Route path="cuenta" element={<Account />} />
               <Route path="usuarios" element={<Protected roles={['admin']}><Users /></Protected>} />

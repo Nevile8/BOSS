@@ -160,6 +160,48 @@ export interface Advisory {
   cvss_vector: string | null
   url: string | null
   enriched_from: string | null
+  kev: boolean
+  kev_added: string | null
+  kev_due: string | null
+  kev_ransomware: boolean
+  kev_name: string | null
+  epss: number | null
+  epss_percentile: number | null
+  epss_date: string | null
+}
+
+export type Action = 'act' | 'attend' | 'track_star' | 'track'
+export type SlaState = 'a_tiempo' | 'por_vencer' | 'vencido' | 'atendido' | 'cumplido' | 'fuera_de_plazo'
+export type FindingStatus = 'nuevo' | 'investigando' | 'mitigado' | 'riesgo_aceptado' | 'parchado' | 'cerrado' | 'reabierto'
+
+export interface Assessment {
+  score: number
+  action: Action
+  action_label: string
+  ssvc_action: Action
+  exploitation: 'active' | 'public poc' | 'none'
+  automatable: 'yes' | 'no'
+  technical_impact: 'total' | 'partial'
+  mission: 'high' | 'medium' | 'low'
+  vector_estimated: boolean
+  adjusted: string | null
+  sla_days: number
+  due_at: string
+  sla_state: SlaState
+  remaining_hours: number | null
+  factors: { severidad: number; amenaza: number; alcanzabilidad: number; activo: number; cvss: number | null; epss: number | null; epss_percentil: number | null; kev: boolean }
+  reasons: string[]
+}
+
+export interface FindingEvent {
+  id: number
+  ts: string
+  kind: 'detectado' | 'estado' | 'reescaneo'
+  from_status: FindingStatus | null
+  to_status: FindingStatus | null
+  actor: string
+  import_id: number | null
+  note: string | null
 }
 
 export interface Finding {
@@ -176,6 +218,11 @@ export interface Finding {
   runtime_note: string | null
   runtime_first_seen: string | null
   runtime_count: number
+  status: FindingStatus
+  status_changed_at: string
+  resolved_at: string | null
+  active_sources: string[]
+  assessment: Assessment
 }
 
 export interface AlertRecord {
@@ -196,6 +243,8 @@ export interface FindingDetail extends Finding {
   runtime_path: string | null
   runtime_event: Record<string, unknown> | null
   alerts: AlertRecord[]
+  events: FindingEvent[]
+  allowed_status: FindingStatus[]
 }
 
 export interface FindingStats {
@@ -206,6 +255,36 @@ export interface FindingStats {
   by_runtime: Record<RuntimeStatus, number>
   loaded_in_essential: number
   by_source: Record<string, number>
+  by_status: Record<FindingStatus, number>
+  by_action: Record<Action, number>
+  by_sla: Record<string, number>
+  kev_open: number
+}
+
+export interface Policy {
+  sla_days: Record<Action, number>
+  track_not_loaded_days: number
+  due_soon_fraction: number
+  epss_poc_threshold: number
+  reachability_adjust: boolean
+  kev_min_action: Action
+  weights: {
+    runtime: Record<RuntimeStatus, number>
+    essential: { si: number; no: number }
+    internet: { si: number; no: number }
+    environment: Record<Environment, number>
+    threat: { kev: number; epss_base: number; sin_epss: number }
+  }
+}
+
+export interface Feeds {
+  kev_version: string | null
+  kev_count: number
+  epss_cache_date: string | null
+  epss_date?: string | null
+  epss_online?: boolean
+  kev_updated_online?: boolean
+  checked_at?: string
 }
 
 export interface RuntimeApp {
@@ -225,4 +304,26 @@ export const SEV_LABEL: Record<Severity, string> = {
 }
 export const RT_LABEL: Record<RuntimeStatus, string> = {
   cargado: 'Cargado en memoria', no_cargado: 'No cargado', sin_dato: 'Sin dato',
+}
+
+export const ACTION_LABEL: Record<Action, string> = { act: 'Act', attend: 'Attend', track_star: 'Track*', track: 'Track' }
+export const ACTION_HINT: Record<Action, string> = {
+  act: 'Actuar ya: corregir o mitigar con máxima urgencia',
+  attend: 'Atender pronto, antes del ciclo normal',
+  track_star: 'Seguir de cerca y corregir en el ciclo normal',
+  track: 'Seguimiento: corregir en el ciclo normal de actualización',
+}
+export const ACTIONS: Action[] = ['act', 'attend', 'track_star', 'track']
+export const SLA_LABEL: Record<SlaState, string> = {
+  a_tiempo: 'A tiempo', por_vencer: 'Por vencer', vencido: 'Vencido', atendido: 'Atendido',
+  cumplido: 'Cerrado a tiempo', fuera_de_plazo: 'Cerrado fuera de plazo',
+}
+export const STATUS_LABEL: Record<FindingStatus, string> = {
+  nuevo: 'Nuevo', investigando: 'En investigación', mitigado: 'Mitigado', riesgo_aceptado: 'Riesgo aceptado',
+  parchado: 'Parchado', cerrado: 'Cerrado', reabierto: 'Reabierto',
+}
+export const STATUS_NEEDS_NOTE: FindingStatus[] = ['riesgo_aceptado', 'cerrado', 'reabierto']
+export const SSVC_LABEL: Record<string, string> = {
+  active: 'Activa (CISA KEV)', 'public poc': 'Exploit probable (EPSS)', none: 'Sin explotación conocida',
+  yes: 'Sí', no: 'No', total: 'Total', partial: 'Parcial', high: 'Alto', medium: 'Medio', low: 'Bajo',
 }
