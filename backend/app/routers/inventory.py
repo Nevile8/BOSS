@@ -16,7 +16,7 @@ editor = require_roles(Role.admin, Role.analista)
 
 MAX_CSV_BYTES = 1_000_000
 CSV_COLUMNS = ["nombre", "servicio", "servicio_esencial", "dueno_correo", "equipo", "ambiente", "lenguaje",
-               "version", "repositorio", "namespace", "expuesta_internet", "descripcion"]
+               "version", "repositorio", "namespace", "workload", "imagen", "expuesta_internet", "descripcion"]
 TRUE_WORDS = {"si", "sí", "s", "yes", "y", "true", "1", "x"}
 
 
@@ -129,7 +129,8 @@ def export_apps(db: Session = Depends(get_db), user: User = Depends(get_current_
     for a in db.scalars(_apps_query().join(Service).order_by(Service.name, App.name)):
         w.writerow([a.name, a.service.name, "si" if a.service.essential else "no", a.owner.email if a.owner else "",
                     a.team or "", a.environment, a.language or "", a.version or "", a.repository or "",
-                    a.k8s_namespace or "", "si" if a.internet_facing else "no", a.description or ""])
+                    a.k8s_namespace or "", a.k8s_workload or "", a.image_repository or "",
+                    "si" if a.internet_facing else "no", a.description or ""])
     return StreamingResponse(iter(["\ufeff" + buf.getvalue()]), media_type="text/csv; charset=utf-8",
                              headers={"Content-Disposition": 'attachment; filename="inventario-apps.csv"'})
 
@@ -237,6 +238,7 @@ def import_apps_csv(db: Session, text: str) -> CsvImportResult:
                          description=row.get("descripcion") or None, team=row.get("equipo") or None,
                          language=row.get("lenguaje") or None, version=row.get("version") or None,
                          repository=row.get("repositorio") or None, k8s_namespace=row.get("namespace") or None,
+                         k8s_workload=row.get("workload") or None, image_repository=row.get("imagen") or None,
                          internet_facing=_truthy(row.get("expuesta_internet")))
         except ValueError as e:
             msg = e.errors()[0]["msg"] if hasattr(e, "errors") else str(e)

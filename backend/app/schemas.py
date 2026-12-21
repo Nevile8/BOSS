@@ -101,6 +101,8 @@ class AppIn(BaseModel):
     version: str | None = Field(default=None, max_length=60)
     repository: str | None = Field(default=None, max_length=300)
     k8s_namespace: str | None = Field(default=None, max_length=120)
+    k8s_workload: str | None = Field(default=None, max_length=120)
+    image_repository: str | None = Field(default=None, max_length=300)
     internet_facing: bool = False
 
     @field_validator("name")
@@ -124,6 +126,8 @@ class AppOut(Orm):
     version: str | None
     repository: str | None
     k8s_namespace: str | None
+    k8s_workload: str | None
+    image_repository: str | None
     internet_facing: bool
     essential: bool
     updated_at: datetime
@@ -164,3 +168,108 @@ class Summary(BaseModel):
     apps_without_owner: int
     users: int
     dataset: str | None
+
+
+# ---------- paso 2: importaciones y hallazgos ----------
+class ImportOut(BaseModel):
+    id: int
+    kind: str
+    source: str
+    source_label: str
+    filename: str
+    sha256: str
+    size_bytes: int
+    app: str | None
+    uploaded_by: str
+    created_at: datetime
+    stats: dict
+
+
+class AppRef(Orm):
+    id: int
+    name: str
+    essential: bool
+    service_name: str
+    owner_name: str | None
+
+
+class ComponentOut(Orm):
+    id: int
+    ecosystem: str
+    name: str
+    version: str
+    purl: str
+
+
+class AdvisoryOut(Orm):
+    id: str
+    aliases: list[str]
+    title: str | None
+    severity: str
+    cvss: float | None
+    cvss_vector: str | None
+    url: str | None
+    enriched_from: str | None
+
+
+class FindingOut(BaseModel):
+    id: int
+    app: AppRef
+    component: ComponentOut
+    advisory: AdvisoryOut
+    sources: list[str]
+    alert_count: int
+    fixed_version: str | None
+    first_seen_at: datetime
+    last_seen_at: datetime
+    runtime_status: str
+    runtime_note: str | None
+    runtime_first_seen: datetime | None
+    runtime_count: int
+
+
+class AlertOut(Orm):
+    id: int
+    import_id: int
+    source: str
+    source_id: str | None
+    reported_ids: list[str]
+    severity: str
+    cvss: float | None
+    fixed_version: str | None
+    path: str | None
+    created_at: datetime
+
+
+class FindingDetail(FindingOut):
+    paths: list[str]
+    runtime_path: str | None
+    runtime_event: dict | None
+    alerts: list[AlertOut]
+
+
+class FindingPage(BaseModel):
+    total: int
+    items: list[FindingOut]
+
+
+class FindingStats(BaseModel):
+    alerts: int
+    findings: int
+    advisories: int
+    by_severity: dict[str, int]
+    by_runtime: dict[str, int]
+    loaded_in_essential: int
+    by_source: dict[str, int]
+
+
+class RuntimeAppOut(BaseModel):
+    app: AppRef
+    start_at: datetime | None
+    end_at: datetime | None
+    events: int
+    pods: list[str]
+    import_id: int | None
+    cargado: int
+    no_cargado: int
+    sin_dato: int

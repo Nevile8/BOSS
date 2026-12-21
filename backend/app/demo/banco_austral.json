@@ -2,7 +2,7 @@
  "key": "banco-austral",
  "name": "Banco Austral (simulado)",
  "organization": "Banco Austral S.A. (ficticio)",
- "description": "El banco ficticio del prototipo: 4 servicios (2 esenciales), 8 apps y 9 personas con sus roles. Datos de la Entrega 3.",
+ "description": "El banco ficticio del prototipo: 4 servicios (2 esenciales), 8 apps y 9 personas, con exports simulados de Trivy, Snyk y Dependabot y un día de log eBPF (13-10-2026) que incluye un ataque tipo Log4Shell.",
  "users": [
   {
    "email": "daniela.vera@bancoaustral.example",
@@ -194,6 +194,24 @@
    "internet_facing": true,
    "description": "App de apertura de cuentas.",
    "repository": null
+  }
+ ],
+ "imports": [
+  {
+   "file": "export-trivy.json",
+   "source": "trivy"
+  },
+  {
+   "file": "export-snyk.json",
+   "source": "snyk"
+  },
+  {
+   "file": "export-dependabot.json",
+   "source": "dependabot"
+  },
+  {
+   "file": "ebpf-tetragon.jsonl",
+   "source": "tetragon"
   }
  ]
 }

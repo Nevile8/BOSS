@@ -1,7 +1,7 @@
 import enum
 from datetime import UTC, datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -84,6 +84,9 @@ class App(Base):
     repository: Mapped[str | None] = mapped_column(String(300))
     # Namespace de Kubernetes donde corre; sirve para cruzar eventos eBPF (paso 2).
     k8s_namespace: Mapped[str | None] = mapped_column(String(120))
+    # Cómo se reconoce la app en los eventos eBPF y en los escáneres (paso 2).
+    k8s_workload: Mapped[str | None] = mapped_column(String(120))
+    image_repository: Mapped[str | None] = mapped_column(String(300))
     internet_facing: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -117,3 +120,153 @@ class Meta(Base):
 
     key: Mapped[str] = mapped_column(String(60), primary_key=True)
     value: Mapped[str] = mapped_column(Text)
+
+
+# ---------------------------------------------------------------- paso 2: datos de escáneres y eBPF
+class Severity(enum.StrEnum):
+    critical = "critical"
+    high = "high"
+    medium = "medium"
+    low = "low"
+    unknown = "unknown"
+
+
+SEVERITY_ORDER = {"critical": 4, "high": 3, "medium": 2, "low": 1, "unknown": 0}
+
+
+class RuntimeStatus(enum.StrEnum):
+    cargado = "cargado"
+    no_cargado = "no_cargado"
+    sin_dato = "sin_dato"
+
+
+class DataImport(Base):
+    """Un archivo subido: export de escáner o log eBPF. Se guarda el original comprimido como evidencia."""
+
+    __tablename__ = "data_imports"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10))  # scan | runtime
+    source: Mapped[str] = mapped_column(String(20), index=True)  # trivy, snyk, dependabot, npm-audit, pip-audit…
+    filename: Mapped[str] = mapped_column(String(255))
+    sha256: Mapped[str] = mapped_column(String(64))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    app_id: Mapped[int | None] = mapped_column(ForeignKey("apps.id", ondelete="SET NULL"))
+    uploaded_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    uploaded_by_name: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    stats: Mapped[dict] = mapped_column(JSON, default=dict)
+    raw_gz: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+
+    app: Mapped["App | None"] = relationship()
+
+
+class Advisory(Base):
+    """Vulnerabilidad publicada. `id` es el identificador canónico: CVE si existe, si no GHSA u otro."""
+
+    __tablename__ = "advisories"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    aliases: Mapped[list] = mapped_column(JSON, default=list)
+    title: Mapped[str | None] = mapped_column(Text)
+    severity: Mapped[str] = mapped_column(String(10), default=Severity.unknown.value)
+    cvss: Mapped[float | None] = mapped_column(Float)
+    cvss_vector: Mapped[str | None] = mapped_column(String(200))
+    url: Mapped[str | None] = mapped_column(String(300))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    enriched_from: Mapped[str | None] = mapped_column(String(40))
+    enriched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AdvisoryAlias(Base):
+    __tablename__ = "advisory_aliases"
+
+    alias: Mapped[str] = mapped_column(String(80), primary_key=True)
+    advisory_id: Mapped[str] = mapped_column(ForeignKey("advisories.id", ondelete="CASCADE"), index=True)
+
+
+class Component(Base):
+    __tablename__ = "components"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ecosystem: Mapped[str] = mapped_column(String(20))
+    name: Mapped[str] = mapped_column(String(255))
+    version: Mapped[str] = mapped_column(String(120), default="")
+    purl: Mapped[str] = mapped_column(String(500), unique=True, index=True)
+
+
+class Finding(Base):
+    """Hallazgo único: una vulnerabilidad en un componente de una app, sin importar cuántos escáneres la reporten."""
+
+    __tablename__ = "findings"
+    __table_args__ = (UniqueConstraint("app_id", "component_id", "advisory_id", name="uq_finding"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    app_id: Mapped[int] = mapped_column(ForeignKey("apps.id", ondelete="CASCADE"), index=True)
+    component_id: Mapped[int] = mapped_column(ForeignKey("components.id", ondelete="RESTRICT"))
+    advisory_id: Mapped[str] = mapped_column(ForeignKey("advisories.id", ondelete="RESTRICT"), index=True)
+    sources: Mapped[list] = mapped_column(JSON, default=list)
+    alert_count: Mapped[int] = mapped_column(Integer, default=0)
+    fixed_version: Mapped[str | None] = mapped_column(String(200))
+    paths: Mapped[list] = mapped_column(JSON, default=list)
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_import_id: Mapped[int | None] = mapped_column(ForeignKey("data_imports.id", ondelete="SET NULL"))
+    # Evidencia de ejecución (eBPF), recalculada en cada importación.
+    runtime_status: Mapped[str] = mapped_column(String(12), default=RuntimeStatus.sin_dato.value, index=True)
+    runtime_note: Mapped[str | None] = mapped_column(String(300))
+    runtime_first_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    runtime_count: Mapped[int] = mapped_column(Integer, default=0)
+    runtime_path: Mapped[str | None] = mapped_column(String(500))
+    runtime_event: Mapped[dict | None] = mapped_column(JSON)
+    runtime_import_id: Mapped[int | None] = mapped_column(ForeignKey("data_imports.id", ondelete="SET NULL"))
+
+    app: Mapped["App"] = relationship()
+    component: Mapped[Component] = relationship()
+    advisory: Mapped[Advisory] = relationship()
+
+
+class Alert(Base):
+    """Alerta cruda de un escáner, ya normalizada. Varias alertas forman un hallazgo."""
+
+    __tablename__ = "alerts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    import_id: Mapped[int] = mapped_column(ForeignKey("data_imports.id", ondelete="CASCADE"), index=True)
+    finding_id: Mapped[int] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), index=True)
+    source: Mapped[str] = mapped_column(String(20))
+    source_id: Mapped[str | None] = mapped_column(String(120))
+    reported_ids: Mapped[list] = mapped_column(JSON, default=list)
+    severity: Mapped[str] = mapped_column(String(10), default=Severity.unknown.value)
+    cvss: Mapped[float | None] = mapped_column(Float)
+    fixed_version: Mapped[str | None] = mapped_column(String(200))
+    path: Mapped[str | None] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class RuntimeWindow(Base):
+    """Qué cubrió un log eBPF para una app: desde cuándo hasta cuándo y cuántos eventos."""
+
+    __tablename__ = "runtime_windows"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    import_id: Mapped[int] = mapped_column(ForeignKey("data_imports.id", ondelete="CASCADE"), index=True)
+    app_id: Mapped[int] = mapped_column(ForeignKey("apps.id", ondelete="CASCADE"), index=True)
+    start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    end_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    events: Mapped[int] = mapped_column(Integer)
+    pods: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class RuntimeFileOpen(Base):
+    """Archivo abierto (o ejecutado) por los procesos de una app durante una ventana de eBPF."""
+
+    __tablename__ = "runtime_file_opens"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    window_id: Mapped[int] = mapped_column(ForeignKey("runtime_windows.id", ondelete="CASCADE"), index=True)
+    path: Mapped[str] = mapped_column(String(500))
+    first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    count: Mapped[int] = mapped_column(Integer)
+    pods: Mapped[list] = mapped_column(JSON, default=list)
+    sample_event: Mapped[dict] = mapped_column(JSON)

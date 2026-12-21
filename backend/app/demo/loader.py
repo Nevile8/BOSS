@@ -7,10 +7,27 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import App, Meta, Role, Service, User
+from app.ingest.enrich import enrich_advisories
+from app.ingest.store import import_runtime, import_scan
+from app.models import (
+    Advisory,
+    AdvisoryAlias,
+    Alert,
+    App,
+    Component,
+    DataImport,
+    Finding,
+    Meta,
+    Role,
+    RuntimeFileOpen,
+    RuntimeWindow,
+    Service,
+    User,
+)
 from app.security import hash_password
 
 DATA_DIR = Path(__file__).parent
+FILES_DIR = DATA_DIR / "files"
 DATASETS = {
     "banco-austral": DATA_DIR / "banco_austral.json",
     "laboratorio-owasp": DATA_DIR / "laboratorio_owasp.json",
@@ -50,7 +67,9 @@ def ensure_admin(db: Session) -> None:
 
 
 def clear_inventory(db: Session) -> None:
-    """Borra apps, servicios y usuarios no administradores. El registro de auditoría se conserva."""
+    """Borra datos, apps, servicios y usuarios no administradores. El registro de auditoría se conserva."""
+    for model in (Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport, AdvisoryAlias, Advisory, Component):
+        db.execute(delete(model))
     db.execute(delete(App))
     db.execute(delete(Service))
     db.execute(delete(User).where(User.role != Role.admin.value))
@@ -80,8 +99,28 @@ def load_dataset(db: Session, key: str) -> dict:
                    team=a.get("team"), environment=a.get("environment", "produccion"), language=a.get("language"),
                    version=a.get("version"), k8s_namespace=a.get("k8s_namespace"),
                    internet_facing=a.get("internet_facing", False), description=a.get("description"),
-                   repository=a.get("repository")))
+                   repository=a.get("repository"), k8s_workload=a.get("k8s_workload"),
+                   image_repository=a.get("image_repository")))
     db.merge(Meta(key="dataset", value=key))
     db.merge(Meta(key="organization", value=data["organization"]))
     db.flush()
-    return {"users": len(data["users"]), "services": len(data["services"]), "apps": len(data["apps"])}
+    imported = load_files(db, key, data.get("imports", []))
+    return {"users": len(data["users"]), "services": len(data["services"]), "apps": len(data["apps"]), **imported}
+
+
+def load_files(db: Session, key: str, imports: list[dict]) -> dict:
+    """Importa los exports y el log eBPF del conjunto, como lo haría una persona desde la pantalla Importar."""
+    findings = 0
+    for item in imports:
+        path = FILES_DIR / key / item["file"]
+        raw = path.read_bytes()
+        if item["source"] == "tetragon":
+            import_runtime(db, path.name, raw, raw.decode("utf-8"), None)
+            continue
+        app = db.scalar(select(App).where(App.name == item["app"])) if item.get("app") else None
+        lock = (FILES_DIR / key / item["lockfile"]).read_text("utf-8") if item.get("lockfile") else None
+        imp = import_scan(db, item["source"], path.name, raw, raw.decode("utf-8"), None, app, lock)
+        findings += imp.stats.get("findings_new", 0)
+    if imports:
+        enrich_advisories(db, online=False)
+    return {"imports": len(imports), "findings": findings}

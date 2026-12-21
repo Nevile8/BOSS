@@ -6,7 +6,6 @@ import { ROLE_LABEL, type Info } from '../types'
 import { useLoad } from './ui'
 
 const SOON = [
-  ['Hallazgos', 'Paso 2'],
   ['¿Estuvimos expuestos?', 'Paso 4'],
   ['Bitácora de decisiones', 'Paso 4'],
   ['Incidentes', 'Paso 5'],
@@ -28,6 +27,9 @@ export default function Layout() {
           <NavLink to="/apps">Aplicaciones</NavLink>
           <NavLink to="/servicios">Servicios</NavLink>
           <div className="section">Vulnerabilidades</div>
+          <NavLink to="/hallazgos">Hallazgos</NavLink>
+          <NavLink to="/ejecucion">Ejecución (eBPF)</NavLink>
+          <NavLink to="/importar">Importar datos</NavLink>
           {SOON.map(([name, step]) => (
             <a key={name} className="soon" aria-disabled="true" title={`Llega en el ${step.toLowerCase()}`}>
               {name}<span className="tag">{step}</span>
