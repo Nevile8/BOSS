@@ -1,0 +1,3 @@
+nombre;servicio;servicio_esencial;dueno_correo;equipo;ambiente;lenguaje;version;repositorio;namespace;expuesta_internet;descripcion
+pagos-api;Pagos;si;camila.rojas@bancoaustral.example;Equipo Pagos;produccion;java;3.4.1;;pagos;si;API de pagos
+tesoreria-batch;Tesorería;no;;Equipo Tesorería;produccion;python;1.2.0;;tesoreria;no;Conciliación nocturna

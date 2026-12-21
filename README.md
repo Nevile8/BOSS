@@ -1,0 +1,111 @@
+# BOSS · Bitácora Open Source Software
+
+> Cada vulnerabilidad, una decisión con evidencia.
+
+BOSS cruza las alertas de los escáneres de dependencias (Trivy, Snyk, Dependabot, npm audit, pip-audit) con lo que
+realmente se ejecuta en producción (eBPF) y registra cada decisión con quién la tomó, por qué y con qué evidencia, en
+una bitácora con cadena de hashes lista para la ANCI y la auditoría (Ley 21.663).
+
+Este repositorio es la versión de software real del prototipo HTML de la Entrega 3. Se construye por pasos:
+
+| Paso | Contenido | Estado |
+| --- | --- | --- |
+| 1 · Base | Usuarios, login y roles; inventario de apps y servicios con CSV; registro de auditoría; datos de demostración | Listo |
+| 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar y agrupar | Pendiente |
+| 3 · Ciclo | Hallazgos, prioridad, plazos y cierre por re-escaneo | Pendiente |
+| 4 · Evidencia | Decisiones con aprobación, cadena de hashes en el servidor, exportes PDF y JSON | Pendiente |
+| 5 · Incidentes | Eventos sospechosos, plazos Ley 21.663, alerta temprana | Pendiente |
+
+## Levantar con Docker (recomendado)
+
+```bash
+cp .env.example .env      # opcional: cambia contraseñas y clave secreta
+docker compose up --build
+```
+
+Abre <http://localhost:8080> y entra con el administrador inicial:
+
+- Correo: `admin@boss.local`
+- Contraseña: `boss-admin-2026` (cámbiala en **Mi cuenta** o con `BOSS_ADMIN_PASSWORD`)
+
+Luego, en **Datos de demostración**, carga uno de los conjuntos:
+
+- **Banco Austral (simulado)**: el banco ficticio del prototipo, con 4 servicios (2 esenciales), 8 apps y 9 personas.
+- **Laboratorio OWASP (datos reales)**: OWASP Juice Shop y OWASP PyGoat, cuyos exports reales se importan en el paso 2.
+
+Con datos demo cargados, la pantalla de login lista a las personas de demostración (contraseña `boss-demo-2026`) para
+entrar con cada rol en un clic.
+
+## Roles
+
+| Rol | Puede |
+| --- | --- |
+| Administración | Todo, incluidos usuarios, datos demo y registro de auditoría |
+| Analista de seguridad | Editar el inventario (apps, servicios, CSV) |
+| Dueño de aplicación | Ver el inventario; en pasos siguientes, responder por los hallazgos de sus apps |
+| Aprobador | Ver el inventario; en el paso 4, aprobar o rechazar decisiones |
+| Auditor | Solo lectura, incluido el registro de auditoría |
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  B[Navegador] -->|HTTP :8080| W[web: nginx + React]
+  W -->|/api| A[api: FastAPI]
+  A --> D[(db: PostgreSQL 16)]
+```
+
+| Carpeta | Qué es |
+| --- | --- |
+| `backend/` | API en Python 3.13 con FastAPI, SQLAlchemy 2 y Alembic. Documentación interactiva en `/docs` (OpenAPI). |
+| `backend/app/demo/` | Conjuntos de datos de demostración en JSON y su cargador |
+| `frontend/` | React 19 + TypeScript (Vite), servido por nginx en producción |
+| `docs/ejemplo-apps.csv` | Ejemplo para importar apps |
+
+### Seguridad de la base
+
+- Contraseñas con Argon2; mínimo 10 caracteres.
+- Sesión en cookie `httponly` y `SameSite=Strict`; protección CSRF de doble envío en toda escritura.
+- Límite de 5 intentos de login fallidos por IP y correo cada 5 minutos; mismo mensaje si el correo no existe.
+- Registro de auditoría de logins, cambios de inventario, usuarios y cargas de datos.
+- Encabezados de seguridad y Content-Security-Policy en nginx; contenedores sin usuario root.
+
+## Desarrollo local sin Docker
+
+Requiere Python 3.13, Node 22 y PostgreSQL 16 con una base `boss` (usuario y clave `boss`).
+
+```bash
+# API
+cd backend
+pip install -r requirements-dev.txt
+alembic upgrade head
+uvicorn app.main:app --reload          # http://localhost:8000/docs
+
+# Frontend (otra terminal)
+cd frontend
+npm install
+npm run dev                            # http://localhost:5173 (envía /api al puerto 8000)
+```
+
+Pruebas y lint:
+
+```bash
+cd backend && ruff check . && pytest -q          # SQLite por defecto; BOSS_TEST_DATABASE_URL para PostgreSQL
+cd frontend && npx oxlint src && npm run build
+```
+
+La CI de GitHub Actions corre lo mismo contra PostgreSQL y verifica que las migraciones estén al día con los modelos.
+
+## Variables de entorno
+
+| Variable | Por defecto | Uso |
+| --- | --- | --- |
+| `BOSS_DATABASE_URL` | `postgresql+psycopg://boss:boss@localhost:5432/boss` | Conexión a la base |
+| `BOSS_SECRET_KEY` | clave de ejemplo | Firma de sesiones. **Cámbiala** fuera de tu computador |
+| `BOSS_ADMIN_EMAIL` / `BOSS_ADMIN_PASSWORD` | `admin@boss.local` / `boss-admin-2026` | Administrador que se crea si no hay usuarios |
+| `BOSS_DEMO_MODE` | `true` | Habilita la carga de datos demo y muestra los usuarios demo en el login |
+| `BOSS_COOKIE_SECURE` | `false` | `true` cuando BOSS se sirve por HTTPS |
+| `BOSS_TOKEN_MINUTES` | `480` | Duración de la sesión |
+
+Todos los datos de demostración son ficticios (personas, banco y apps). Los dominios `.example` están reservados y no
+envían correo.

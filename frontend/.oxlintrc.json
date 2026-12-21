@@ -1,0 +1,6 @@
+{
+  "rules": {
+    "react/only-export-components": "off",
+    "react-hooks/exhaustive-deps": "off"
+  }
+}

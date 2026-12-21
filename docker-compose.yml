@@ -1,0 +1,39 @@
+# BOSS: levanta base de datos, API y frontend con `docker compose up --build`.
+# Abre http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: boss
+      POSTGRES_USER: boss
+      POSTGRES_PASSWORD: ${BOSS_DB_PASSWORD:-boss}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boss -d boss"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      BOSS_DATABASE_URL: postgresql+psycopg://boss:${BOSS_DB_PASSWORD:-boss}@db:5432/boss
+      BOSS_SECRET_KEY: ${BOSS_SECRET_KEY:-cambia-esta-clave-larga-antes-de-usar-boss-en-produccion}
+      BOSS_ADMIN_EMAIL: ${BOSS_ADMIN_EMAIL:-admin@boss.local}
+      BOSS_ADMIN_PASSWORD: ${BOSS_ADMIN_PASSWORD:-boss-admin-2026}
+      BOSS_DEMO_MODE: ${BOSS_DEMO_MODE:-true}
+      BOSS_COOKIE_SECURE: ${BOSS_COOKIE_SECURE:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
