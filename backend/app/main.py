@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.db import SessionLocal
 from app.demo.loader import ensure_admin
-from app.routers import auth, findings, imports, inventory, system, users
+from app.routers import auth, findings, imports, inventory, priority, system, users
 
 
 @asynccontextmanager
@@ -46,5 +46,6 @@ async def validation_handler(_: Request, exc: RequestValidationError) -> JSONRes
     return JSONResponse(status_code=422, content={"detail": detail, "errors": listed})
 
 
-for r in (auth.router, users.router, inventory.router, imports.router, findings.router, system.router):
+for r in (auth.router, users.router, inventory.router, imports.router, findings.router, priority.router,
+          system.router):
     app.include_router(r)

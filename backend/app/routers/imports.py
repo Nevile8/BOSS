@@ -10,6 +10,7 @@ from app.deps import audit, get_current_user, require_roles
 from app.ingest.enrich import enrich_advisories
 from app.ingest.parsers import NEEDS_APP, SOURCES, ParseError, detect
 from app.ingest.store import import_runtime, import_scan
+from app.ingest.threat import enrich_threat
 from app.models import App, DataImport, Role, User
 from app.schemas import ImportOut
 
@@ -19,8 +20,10 @@ MAX_BYTES = 25_000_000
 
 
 def run_enrichment() -> None:
+    """Tras importar: OSV (severidad, CVSS) y luego KEV/EPSS en internet, si está habilitado."""
     with SessionLocal() as db:
         enrich_advisories(db)
+        enrich_threat(db)
         db.commit()
 
 
@@ -79,6 +82,8 @@ async def upload(
         else:
             lock_text = (await _read(lockfile))[1] if lockfile and lockfile.filename else None
             imp = import_scan(db, src, file.filename or "export.json", raw, text, user, app, lock_text)
+            # Señales locales (copia de KEV y caché EPSS) al instante; la consulta en internet va en segundo plano.
+            enrich_threat(db, online=False)
     except ParseError as e:
         db.rollback()
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from None
@@ -121,7 +126,9 @@ def download_original(import_id: int, request: Request, db: Session = Depends(ge
 
 @router.post("/enrich")
 def enrich_now(request: Request, db: Session = Depends(get_db), user: User = Depends(editor)) -> dict:
+    """Actualiza OSV, CISA KEV y EPSS para todas las vulnerabilidades con hallazgos."""
     res = enrich_advisories(db)
+    res["amenaza"] = enrich_threat(db)
     audit(db, "vulnerabilidades_enriquecidas", user, request, **res)
     db.commit()
     return res

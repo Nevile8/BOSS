@@ -1,5 +1,5 @@
-import type { RuntimeStatus, Severity } from '../types'
-import { RT_LABEL, SEV_LABEL } from '../types'
+import type { Action, FindingStatus, RuntimeStatus, Severity, SlaState } from '../types'
+import { ACTION_LABEL, RT_LABEL, SEV_LABEL, SLA_LABEL, STATUS_LABEL } from '../types'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 export function Modal({ title, onClose, children, footer }: {
@@ -122,3 +122,34 @@ export function RtBadge({ s }: { s: RuntimeStatus }) {
 }
 
 export const fmtBytes = (n: number) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`)
+
+export function ActionBadge({ a, score }: { a: Action; score?: number }) {
+  return (
+    <span className={`actb ${a}`} title="Acción SSVC">
+      {ACTION_LABEL[a]}{score !== undefined && <small>{score}</small>}
+    </span>
+  )
+}
+
+export function fmtRemaining(h: number | null) {
+  if (h === null) return ''
+  const abs = Math.abs(h)
+  const txt = abs < 48 ? `${Math.round(abs)} h` : `${Math.round(abs / 24)} días`
+  return h < 0 ? `venció hace ${txt}` : `quedan ${txt}`
+}
+
+export function SlaBadge({ s, h }: { s: SlaState; h?: number | null }) {
+  return (
+    <span className={`sla ${s}`}>
+      {SLA_LABEL[s]}{h !== undefined && h !== null && <small>{fmtRemaining(h)}</small>}
+    </span>
+  )
+}
+
+export function StatusBadge({ s }: { s: FindingStatus }) {
+  return <span className={`st ${s}`}>{STATUS_LABEL[s]}</span>
+}
+
+export function KevBadge() {
+  return <span className="badge red" title="En el catálogo CISA KEV: explotación confirmada">KEV</span>
+}

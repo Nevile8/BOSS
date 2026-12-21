@@ -210,6 +210,33 @@ class AdvisoryOut(Orm):
     cvss_vector: str | None
     url: str | None
     enriched_from: str | None
+    kev: bool = False
+    kev_added: str | None = None
+    kev_due: str | None = None
+    kev_ransomware: bool = False
+    kev_name: str | None = None
+    epss: float | None = None
+    epss_percentile: float | None = None
+    epss_date: str | None = None
+
+
+class AssessmentOut(BaseModel):
+    score: int
+    action: str
+    action_label: str
+    ssvc_action: str
+    exploitation: str
+    automatable: str
+    technical_impact: str
+    mission: str
+    vector_estimated: bool
+    adjusted: str | None
+    sla_days: int
+    due_at: datetime
+    sla_state: str
+    remaining_hours: float | None
+    factors: dict
+    reasons: list[str]
 
 
 class FindingOut(BaseModel):
@@ -226,6 +253,27 @@ class FindingOut(BaseModel):
     runtime_note: str | None
     runtime_first_seen: datetime | None
     runtime_count: int
+    status: str
+    status_changed_at: datetime
+    resolved_at: datetime | None
+    active_sources: list[str]
+    assessment: AssessmentOut
+
+
+class FindingEventOut(Orm):
+    id: int
+    ts: datetime
+    kind: str
+    from_status: str | None
+    to_status: str | None
+    actor: str
+    import_id: int | None
+    note: str | None
+
+
+class StatusChangeIn(BaseModel):
+    status: str = Field(pattern="^(nuevo|investigando|mitigado|riesgo_aceptado|parchado|cerrado|reabierto)$")
+    note: str | None = Field(default=None, max_length=2000)
 
 
 class AlertOut(Orm):
@@ -246,6 +294,8 @@ class FindingDetail(FindingOut):
     runtime_path: str | None
     runtime_event: dict | None
     alerts: list[AlertOut]
+    events: list[FindingEventOut]
+    allowed_status: list[str]
 
 
 class FindingPage(BaseModel):
@@ -261,6 +311,10 @@ class FindingStats(BaseModel):
     by_runtime: dict[str, int]
     loaded_in_essential: int
     by_source: dict[str, int]
+    by_status: dict[str, int]
+    by_action: dict[str, int]
+    by_sla: dict[str, int]
+    kev_open: int
 
 
 class RuntimeAppOut(BaseModel):

@@ -176,6 +176,16 @@ class Advisory(Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     enriched_from: Mapped[str | None] = mapped_column(String(40))
     enriched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Paso 3: señales de amenaza. KEV = catálogo CISA de vulnerabilidades explotadas; EPSS = probabilidad FIRST.
+    kev: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    kev_added: Mapped[str | None] = mapped_column(String(10))
+    kev_due: Mapped[str | None] = mapped_column(String(10))
+    kev_ransomware: Mapped[bool] = mapped_column(Boolean, default=False)
+    kev_name: Mapped[str | None] = mapped_column(String(300))
+    epss: Mapped[float | None] = mapped_column(Float)
+    epss_percentile: Mapped[float | None] = mapped_column(Float)
+    epss_date: Mapped[str | None] = mapped_column(String(10))
+    threat_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class AdvisoryAlias(Base):
@@ -193,6 +203,21 @@ class Component(Base):
     name: Mapped[str] = mapped_column(String(255))
     version: Mapped[str] = mapped_column(String(120), default="")
     purl: Mapped[str] = mapped_column(String(500), unique=True, index=True)
+
+
+class FindingStatus(enum.StrEnum):
+    nuevo = "nuevo"
+    investigando = "investigando"
+    mitigado = "mitigado"
+    riesgo_aceptado = "riesgo_aceptado"
+    parchado = "parchado"
+    cerrado = "cerrado"
+    reabierto = "reabierto"
+
+
+OPEN_STATUSES = {"nuevo", "investigando", "reabierto"}
+ADDRESSED_STATUSES = {"mitigado", "riesgo_aceptado"}
+CLOSED_STATUSES = {"parchado", "cerrado"}
 
 
 class Finding(Base):
@@ -220,10 +245,33 @@ class Finding(Base):
     runtime_path: Mapped[str | None] = mapped_column(String(500))
     runtime_event: Mapped[dict | None] = mapped_column(JSON)
     runtime_import_id: Mapped[int | None] = mapped_column(ForeignKey("data_imports.id", ondelete="SET NULL"))
+    # Paso 3: ciclo de vida. `active_sources` son los escáneres que lo reportaron en su último export.
+    status: Mapped[str] = mapped_column(String(20), default=FindingStatus.nuevo.value, index=True)
+    status_changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sla_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    active_sources: Mapped[list] = mapped_column(JSON, default=list)
 
     app: Mapped["App"] = relationship()
     component: Mapped[Component] = relationship()
     advisory: Mapped[Advisory] = relationship()
+
+
+class FindingEvent(Base):
+    """Historia de un hallazgo: detección, cambios de estado, cierres y reaperturas por re-escaneo."""
+
+    __tablename__ = "finding_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    finding_id: Mapped[int] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    kind: Mapped[str] = mapped_column(String(20))  # detectado | estado | reescaneo
+    from_status: Mapped[str | None] = mapped_column(String(20))
+    to_status: Mapped[str | None] = mapped_column(String(20))
+    actor: Mapped[str] = mapped_column(String(120))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    import_id: Mapped[int | None] = mapped_column(ForeignKey("data_imports.id", ondelete="SET NULL"))
+    note: Mapped[str | None] = mapped_column(Text)
 
 
 class Alert(Base):

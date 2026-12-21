@@ -62,6 +62,8 @@ function summary(i: ImportRecord) {
   }
   const parts = [`${s.alerts ?? 0} alertas`, `${s.findings_new ?? 0} hallazgos nuevos`]
   if (s.findings_seen) parts.push(`${s.findings_seen} ya conocidos`)
+  if (s.findings_closed) parts.push(`${s.findings_closed} cerrados por re-escaneo`)
+  if (s.findings_reopened) parts.push(`${s.findings_reopened} reabiertos`)
   if (s.skipped) parts.push(`${s.skipped} sin app`)
   return parts.join(' · ')
 }
@@ -169,6 +171,9 @@ function ImportDetail({ imp, onClose }: { imp: ImportRecord; onClose: () => void
           <>
             <dt>Alertas leídas</dt><dd>{s.alerts}</dd>
             <dt>Hallazgos</dt><dd>{s.findings_new} nuevos y {s.findings_seen} que ya existían ({s.findings_total} en total)</dd>
+            {(s.findings_closed > 0 || s.findings_reopened > 0) && (
+              <><dt>Re-escaneo</dt><dd>{s.findings_closed ?? 0} cerrados porque ya no aparecen · {s.findings_reopened ?? 0} reabiertos porque volvieron</dd></>
+            )}
             <dt>Apps</dt><dd>{(s.apps ?? []).join(', ') || '—'}</dd>
           </>
         ) : (

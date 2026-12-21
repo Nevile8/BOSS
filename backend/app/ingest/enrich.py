@@ -122,7 +122,7 @@ def enrich_advisories(db: Session, only_missing: bool = True, limit: int = 400, 
     online = get_settings().enrich_online if online is None else online
     q = select(Advisory).where(Advisory.enriched_from.is_(None))
     if only_missing:
-        q = q.where((Advisory.severity == "unknown") | (Advisory.cvss.is_(None)))
+        q = q.where((Advisory.severity == "unknown") | (Advisory.cvss.is_(None)) | (Advisory.cvss_vector.is_(None)))
     done = tried = 0
     for adv in db.scalars(q.limit(limit)):
         eco = db.scalar(select(Component.ecosystem).join(Finding, Finding.component_id == Component.id)
@@ -131,12 +131,14 @@ def enrich_advisories(db: Session, only_missing: bool = True, limit: int = 400, 
         rec = lookup(eco or "", adv.aliases or [adv.id], online)
         if not rec:
             continue
-        if rec.get("severity") and rec["severity"] != "unknown":
+        # Si el escáner ya traía CVSS, se respeta; de OSV se toma el vector (lo usa la priorización SSVC).
+        scanner_scored = adv.cvss is not None and adv.severity != "unknown"
+        if rec.get("severity") and rec["severity"] != "unknown" and not scanner_scored:
             adv.severity = rec["severity"]
-        if rec.get("cvss"):
+        if rec.get("cvss") and not scanner_scored:
             adv.cvss = rec["cvss"]
         adv.cvss_vector = adv.cvss_vector or rec.get("vector")
-        if rec.get("summary"):
+        if rec.get("summary") and (not scanner_scored or not adv.title):
             adv.title = rec["summary"][:1000]
         extra = [a for a in [rec.get("id"), *rec.get("aliases", [])] if a and a not in adv.aliases]
         if extra:

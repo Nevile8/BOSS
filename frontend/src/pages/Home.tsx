@@ -7,7 +7,7 @@ import type { FindingStats, Summary } from '../types'
 const STEPS = [
   ['Paso 1 · Base', 'Usuarios, roles, inventario de apps y servicios, datos demo', true],
   ['Paso 2 · Datos', 'Importar escáneres y logs eBPF, normalizar y agrupar', true],
-  ['Paso 3 · Ciclo', 'Hallazgos, prioridad, plazos y cierre por re-escaneo', false],
+  ['Paso 3 · Ciclo', 'Prioridad SSVC con KEV, EPSS y eBPF, plazos, ciclo de vida y re-escaneo', true],
   ['Paso 4 · Evidencia', 'Decisiones, aprobación, cadena de hashes y exportes', false],
   ['Paso 5 · Incidentes', 'Eventos sospechosos, plazos Ley 21.663, alerta temprana', false],
 ] as const
@@ -48,9 +48,11 @@ export default function Home() {
           {fs && fs.findings > 0 && (
             <div className="cards">
               <Stat label="Hallazgos únicos" value={fs.findings} note={`de ${fs.alerts} alertas de escáneres`} />
-              <Stat label="Críticos" value={fs.by_severity.critical} note={`${fs.by_severity.high} altos`} />
-              <Stat label="Cargados en memoria" value={fs.by_runtime.cargado} note="según eBPF" />
-              <Stat label="Cargados en servicio esencial" value={fs.loaded_in_essential} note="atender primero" tone="warn" />
+              <Stat label="Acción: Act" value={fs.by_action.act} note={`${fs.by_action.attend} en Attend`} tone="hot" />
+              <Stat label="Plazo vencido" value={fs.by_sla.vencido ?? 0} note={`${fs.by_sla.por_vencer ?? 0} por vencer`}
+                tone={fs.by_sla.vencido ? 'warn' : undefined} />
+              <Stat label="En CISA KEV" value={fs.kev_open} note="explotación confirmada" />
+              <Stat label="Cargados en servicio esencial" value={fs.loaded_in_essential} note="según eBPF" />
               <div className="stat" style={{ alignContent: 'center' }}><Link className="btn primary" to="/hallazgos">Ver hallazgos</Link></div>
             </div>
           )}

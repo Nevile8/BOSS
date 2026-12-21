@@ -1,6 +1,7 @@
 """Conjuntos de datos de demostración y arranque inicial."""
 
 import json
+from datetime import timedelta
 from pathlib import Path
 
 from sqlalchemy import delete, select
@@ -9,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.ingest.enrich import enrich_advisories
 from app.ingest.store import import_runtime, import_scan
+from app.ingest.threat import enrich_threat
 from app.models import (
     Advisory,
     AdvisoryAlias,
@@ -17,12 +19,14 @@ from app.models import (
     Component,
     DataImport,
     Finding,
+    FindingEvent,
     Meta,
     Role,
     RuntimeFileOpen,
     RuntimeWindow,
     Service,
     User,
+    utcnow,
 )
 from app.security import hash_password
 
@@ -68,7 +72,8 @@ def ensure_admin(db: Session) -> None:
 
 def clear_inventory(db: Session) -> None:
     """Borra datos, apps, servicios y usuarios no administradores. El registro de auditoría se conserva."""
-    for model in (Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport, AdvisoryAlias, Advisory, Component):
+    for model in (FindingEvent, Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport, AdvisoryAlias, Advisory,
+                  Component):
         db.execute(delete(model))
     db.execute(delete(App))
     db.execute(delete(Service))
@@ -109,8 +114,12 @@ def load_dataset(db: Session, key: str) -> dict:
 
 
 def load_files(db: Session, key: str, imports: list[dict]) -> dict:
-    """Importa los exports y el log eBPF del conjunto, como lo haría una persona desde la pantalla Importar."""
+    """Importa los exports y el log eBPF del conjunto, como lo haría una persona desde la pantalla Importar.
+
+    `days_ago` fecha cada export en el pasado, para que la demo muestre plazos a tiempo, por vencer y vencidos.
+    """
     findings = 0
+    now = utcnow()
     for item in imports:
         path = FILES_DIR / key / item["file"]
         raw = path.read_bytes()
@@ -119,8 +128,10 @@ def load_files(db: Session, key: str, imports: list[dict]) -> dict:
             continue
         app = db.scalar(select(App).where(App.name == item["app"])) if item.get("app") else None
         lock = (FILES_DIR / key / item["lockfile"]).read_text("utf-8") if item.get("lockfile") else None
-        imp = import_scan(db, item["source"], path.name, raw, raw.decode("utf-8"), None, app, lock)
+        at = now - timedelta(days=item.get("days_ago", 0), hours=item.get("hours_ago", 0))
+        imp = import_scan(db, item["source"], path.name, raw, raw.decode("utf-8"), None, app, lock, at)
         findings += imp.stats.get("findings_new", 0)
     if imports:
         enrich_advisories(db, online=False)
+        enrich_threat(db, online=False)
     return {"imports": len(imports), "findings": findings}

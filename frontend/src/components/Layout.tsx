@@ -29,6 +29,7 @@ export default function Layout() {
           <div className="section">Vulnerabilidades</div>
           <NavLink to="/hallazgos">Hallazgos</NavLink>
           <NavLink to="/ejecucion">Ejecución (eBPF)</NavLink>
+          <NavLink to="/priorizacion">Priorización</NavLink>
           <NavLink to="/importar">Importar datos</NavLink>
           {SOON.map(([name, step]) => (
             <a key={name} className="soon" aria-disabled="true" title={`Llega en el ${step.toLowerCase()}`}>

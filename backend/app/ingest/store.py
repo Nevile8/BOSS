@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.ingest.parsers import SOURCES, RawAlert, canonical_id, make_purl, parse_scan
 from app.ingest.runtime import AppResolver, match_patterns, parse_tetragon, path_matches
 from app.models import (
+    CLOSED_STATUSES,
     SEVERITY_ORDER,
     Advisory,
     AdvisoryAlias,
@@ -19,6 +20,8 @@ from app.models import (
     Component,
     DataImport,
     Finding,
+    FindingEvent,
+    FindingStatus,
     RuntimeFileOpen,
     RuntimeStatus,
     RuntimeWindow,
@@ -30,10 +33,11 @@ MAX_ERRORS_LISTED = 30
 
 
 def _new_import(db: Session, kind: str, source: str, filename: str, raw: bytes, user: User | None,
-                app: App | None) -> DataImport:
+                app: App | None, at: datetime | None = None) -> DataImport:
     imp = DataImport(kind=kind, source=source, filename=filename[:255], sha256=hashlib.sha256(raw).hexdigest(),
                      size_bytes=len(raw), app_id=app.id if app else None, uploaded_by_id=user.id if user else None,
-                     uploaded_by_name=user.name if user else "Sistema", raw_gz=gzip.compress(raw, 6))
+                     uploaded_by_name=user.name if user else "Sistema", raw_gz=gzip.compress(raw, 6),
+                     created_at=at or utcnow())
     db.add(imp)
     db.flush()
     return imp
@@ -117,13 +121,15 @@ class _Resolver:
 
 
 def import_scan(db: Session, source: str, filename: str, raw: bytes, text: str, user: User | None,
-                app: App | None = None, lockfile_text: str | None = None) -> DataImport:
+                app: App | None = None, lockfile_text: str | None = None, at: datetime | None = None) -> DataImport:
+    """Importa un export de escáner. `at` permite fechar la importación (solo la usa la demo)."""
     alerts = parse_scan(source, text, lockfile_text)
-    imp = _new_import(db, "scan", source, filename, raw, user, app)
+    imp = _new_import(db, "scan", source, filename, raw, user, app, at)
     res = _Resolver(db)
-    now = imp.created_at or utcnow()
+    now = imp.created_at
     unmatched: dict[str, int] = defaultdict(int)
-    new_findings = seen_findings = skipped = 0
+    new_findings = seen_findings = skipped = reopened = 0
+    actor = user.name if user else "Sistema"
     touched_apps: set[int] = set()
     touched_findings: set[int] = set()
     errors: list[str] = []
@@ -145,20 +151,29 @@ def import_scan(db: Session, source: str, filename: str, raw: bytes, text: str, 
         key = (target.id, comp.id, adv.id)
         f = res.findings.get(key) or db.scalar(select(Finding).where(
             Finding.app_id == target.id, Finding.component_id == comp.id, Finding.advisory_id == adv.id))
+        label = SOURCES[source]
         if f is None:
             f = Finding(app_id=target.id, component_id=comp.id, advisory_id=adv.id, sources=[], alert_count=0,
-                        paths=[], first_seen_at=now, last_seen_at=now)
+                        paths=[], first_seen_at=now, last_seen_at=now, status=FindingStatus.nuevo.value,
+                        status_changed_at=now, sla_start_at=now, active_sources=[])
             f.component = comp
             db.add(f)
             db.flush()
+            db.add(FindingEvent(finding_id=f.id, ts=now, kind="detectado", to_status=f.status, actor=actor,
+                                user_id=user.id if user else None, import_id=imp.id,
+                                note=f"Detectado por {label} en {filename[:120]}"))
             new_findings += 1
         elif f.id not in touched_findings:
             seen_findings += 1
+            if f.status in CLOSED_STATUSES:
+                _reopen(db, f, now, actor, user, imp, f"Volvió a aparecer en {label} ({filename[:120]})")
+                reopened += 1
         res.findings[key] = f
         touched_findings.add(f.id)
-        label = SOURCES[source]
         if label not in f.sources:
             f.sources = f.sources + [label]
+        if label not in (f.active_sources or []):
+            f.active_sources = (f.active_sources or []) + [label]
         if r.path and r.path not in f.paths and len(f.paths) < 20:
             f.paths = f.paths + [r.path[:500]]
         f.alert_count += 1
@@ -169,15 +184,50 @@ def import_scan(db: Session, source: str, filename: str, raw: bytes, text: str, 
                      path=(r.path or "")[:500] or None))
         touched_apps.add(target.id)
     db.flush()
+    scope = touched_apps | ({app.id} if app else set())
+    closed = _reconcile(db, SOURCES[source], scope, touched_findings, now, actor, user, imp)
     for app_id in touched_apps:
         refresh_runtime(db, app_id)
     imp.stats = {
         "alerts": len(alerts), "imported": len(alerts) - skipped, "skipped": skipped,
         "findings_new": new_findings, "findings_seen": seen_findings, "findings_total": len(touched_findings),
+        "findings_closed": closed, "findings_reopened": reopened,
         "apps": sorted(a.name for a in res.apps if a.id in touched_apps),
         "unmatched": dict(sorted(unmatched.items())), "errors": errors[:MAX_ERRORS_LISTED],
     }
     return imp
+
+
+def _reopen(db: Session, f: Finding, now: datetime, actor: str, user: User | None, imp: DataImport | None,
+            note: str) -> None:
+    db.add(FindingEvent(finding_id=f.id, ts=now, kind="reescaneo", from_status=f.status,
+                        to_status=FindingStatus.reabierto.value, actor=actor, user_id=user.id if user else None,
+                        import_id=imp.id if imp else None, note=note))
+    # El plazo vuelve a correr desde la reapertura.
+    f.status, f.status_changed_at, f.resolved_at, f.sla_start_at = FindingStatus.reabierto.value, now, None, now
+
+
+def _reconcile(db: Session, label: str, app_ids: set[int], touched: set[int], now: datetime, actor: str,
+               user: User | None, imp: DataImport) -> int:
+    """Re-escaneo: lo que este escáner reportaba antes en estas apps y ya no aparece deja de estar activo.
+
+    Si ningún escáner lo sigue reportando, el hallazgo se cierra y queda registrado por qué.
+    """
+    if not app_ids:
+        return 0
+    closed = 0
+    for f in db.scalars(select(Finding).where(Finding.app_id.in_(app_ids))):
+        if f.id in touched or label not in (f.active_sources or []):
+            continue
+        f.active_sources = [s for s in f.active_sources if s != label]
+        if f.active_sources or f.status in CLOSED_STATUSES:
+            continue
+        db.add(FindingEvent(finding_id=f.id, ts=now, kind="reescaneo", from_status=f.status,
+                            to_status=FindingStatus.cerrado.value, actor=actor, user_id=user.id if user else None,
+                            import_id=imp.id, note=f"Cerrado por re-escaneo: {label} ya no lo reporta"))
+        f.status, f.status_changed_at, f.resolved_at = FindingStatus.cerrado.value, now, now
+        closed += 1
+    return closed
 
 
 def import_runtime(db: Session, filename: str, raw: bytes, text: str, user: User | None) -> DataImport:
