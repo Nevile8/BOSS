@@ -14,7 +14,7 @@ Este repositorio es la versión de software real del prototipo HTML de la Entreg
 | 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar, agrupar y cruzar con ejecución | Listo |
 | 3 · Ciclo | Prioridad SSVC con CISA KEV, EPSS, CVSS y eBPF; plazos editables; ciclo de vida; cierre por re-escaneo | Listo |
 | 4 · Evidencia | Decisiones con aprobación y separación de funciones, bitácora con cadena de hashes en el servidor, vencimientos, exportes PDF y JSON, "¿Estuvimos expuestos?" | Listo |
-| 5 · Incidentes | Eventos sospechosos, plazos Ley 21.663, alerta temprana | Pendiente |
+| 5 · Incidentes | Eventos sospechosos de eBPF vinculados al componente vulnerable, incidentes con plazos Ley 21.663, borrador de alerta temprana para ANCI, panel de inicio | Listo |
 
 ## Levantar con Docker (recomendado)
 
@@ -163,9 +163,9 @@ Guía de uso completa: [docs/guia-de-uso.md](docs/guia-de-uso.md).
 | Rol | Puede |
 | --- | --- |
 | Administración | Todo, incluidos usuarios, datos demo y registro de auditoría |
-| Analista de seguridad | Editar el inventario (apps, servicios, CSV) e importar datos |
-| Dueño de aplicación | Ver el inventario; en pasos siguientes, responder por los hallazgos de sus apps |
-| Aprobador | Ver el inventario; en el paso 4, aprobar o rechazar decisiones |
+| Analista de seguridad | Editar el inventario, importar datos, cambiar estados, proponer decisiones, declarar y llevar incidentes |
+| Dueño de aplicación | Proponer decisiones y marcar investigando o parchado, solo en sus apps |
+| Aprobador | Aprobar o rechazar mitigaciones y aceptaciones de riesgo donde fue elegido |
 | Auditor | Solo lectura, incluido el registro de auditoría |
 
 ## Arquitectura
@@ -229,6 +229,7 @@ La CI de GitHub Actions corre lo mismo contra PostgreSQL y verifica que las migr
 | `BOSS_COOKIE_SECURE` | `false` | `true` cuando BOSS se sirve por HTTPS |
 | `BOSS_TOKEN_MINUTES` | `480` | Duración de la sesión |
 | `BOSS_ENRICH_ONLINE` | `true` | Consultar OSV.dev (severidad y CVSS), CISA KEV y FIRST EPSS en internet |
+| `BOSS_TIMEZONE` | `America/Santiago` | Zona horaria de las horas en los borradores para ANCI y la CMF |
 
 Todos los datos de demostración son ficticios (personas, banco y apps). Los dominios `.example` están reservados y no
 envían correo.
