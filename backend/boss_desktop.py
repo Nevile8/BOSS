@@ -84,6 +84,10 @@ def migrate() -> None:
 
 
 def main() -> int:
+    # Una consola de Windows con otra página de códigos no debe botar BOSS por un acento.
+    for stream in (sys.stdout, sys.stderr):
+        if stream and hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(prog=APP_NAME, description="BOSS · Bitácora Open Source Software")
     ap.add_argument("--port", type=int, default=DEFAULT_PORT)
     ap.add_argument("--no-browser", action="store_true")
