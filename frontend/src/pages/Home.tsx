@@ -8,7 +8,7 @@ const STEPS = [
   ['Paso 1 · Base', 'Usuarios, roles, inventario de apps y servicios, datos demo', true],
   ['Paso 2 · Datos', 'Importar escáneres y logs eBPF, normalizar y agrupar', true],
   ['Paso 3 · Ciclo', 'Prioridad SSVC con KEV, EPSS y eBPF, plazos, ciclo de vida y re-escaneo', true],
-  ['Paso 4 · Evidencia', 'Decisiones, aprobación, cadena de hashes y exportes', false],
+  ['Paso 4 · Evidencia', 'Decisiones con aprobación, cadena de hashes, vencimientos, exportes y exposición', true],
   ['Paso 5 · Incidentes', 'Eventos sospechosos, plazos Ley 21.663, alerta temprana', false],
 ] as const
 

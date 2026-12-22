@@ -13,7 +13,7 @@ Este repositorio es la versión de software real del prototipo HTML de la Entreg
 | 1 · Base | Usuarios, login y roles; inventario de apps y servicios con CSV; registro de auditoría; datos de demostración | Listo |
 | 2 · Datos | Importar escáneres y logs eBPF (Tetragon), normalizar, agrupar y cruzar con ejecución | Listo |
 | 3 · Ciclo | Prioridad SSVC con CISA KEV, EPSS, CVSS y eBPF; plazos editables; ciclo de vida; cierre por re-escaneo | Listo |
-| 4 · Evidencia | Decisiones con aprobación, cadena de hashes en el servidor, exportes PDF y JSON | Pendiente |
+| 4 · Evidencia | Decisiones con aprobación y separación de funciones, bitácora con cadena de hashes en el servidor, vencimientos, exportes PDF y JSON, "¿Estuvimos expuestos?" | Listo |
 | 5 · Incidentes | Eventos sospechosos, plazos Ley 21.663, alerta temprana | Pendiente |
 
 ## Levantar con Docker (recomendado)
@@ -107,6 +107,30 @@ o parchado. Aceptar riesgo, cerrar y reabrir piden motivo. Cada cambio queda en 
 **Re-escaneo**: al importar un export, lo que ese escáner reportaba antes en esas apps y ya no aparece deja de estar
 activo; si ningún escáner lo sigue reportando, se cierra con el motivo. Lo cerrado que vuelve a aparecer se reabre y
 su plazo vuelve a correr.
+
+## Decisiones y evidencia (paso 4)
+
+- **Decisiones** desde el detalle de un hallazgo: investigar, parchar, mitigar o aceptar el riesgo, con motivo (mínimo
+  15 caracteres), apps cubiertas, responsable y aprobador elegidos entre usuarios reales, y fecha de revisión. Se guarda
+  una copia de la evidencia del momento: estado eBPF con el SHA-256 del evento y del log, prioridad y escáneres.
+- **Aprobación**: mitigar y aceptar el riesgo quedan pendientes hasta que el aprobador elegido (rol aprobador) las
+  apruebe o rechace. Quien propone no puede aprobar. Investigar y parchar se aplican al tiro.
+- **Vencimientos**: en la fecha de revisión, el hallazgo se reabre, su plazo vuelve a correr y se avisa al dueño, al
+  responsable y al aprobador (revisión al iniciar y cada 10 minutos).
+- **Bitácora de solo agregar**: cada propuesta, aprobación, rechazo, vencimiento y cambio de estado entra a
+  `ledger_entries` con hora del servidor y hash SHA-256 encadenado al anterior. Un trigger en PostgreSQL (y en SQLite)
+  rechaza cualquier `UPDATE` o `DELETE`. **Verificar integridad** recalcula la cadena y marca la primera entrada rota.
+  En modo demo, **Simular alteración** cambia una entrada saltándose el trigger (como alguien con acceso a la base) para
+  mostrar la detección, y **Restaurar** la deja como estaba.
+- **Paquete de evidencia** en PDF o JSON, filtrado por CVE, app o periodo: decisiones con su evidencia, entradas con sus
+  hashes, cabeza de la cadena y cómo verificarla (incluye un script en Python).
+- **¿Estuvimos expuestos?**: por CVE, GHSA o paquete, responde por servicio con las apps afectadas, si eBPF vio el
+  componente cargado, la ventana de exposición y la última decisión. Cada consulta queda en la auditoría.
+- **Avisos** dentro de la app: pedidos de aprobación, decisiones resueltas y vencimientos.
+
+La demo Banco Austral trae una aceptación de riesgo aprobada (minimist), una mitigación pendiente de Daniela Vera
+(HTTP/2 rapid reset), una aceptación ya vencida que reabrió liblzma5 y un parche de axios que el re-escaneo reabre.
+Entra como `daniela.vera@bancoaustral.example` para aprobar.
 
 ## Roles
 

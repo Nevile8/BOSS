@@ -78,8 +78,9 @@ def test_filters_by_action_sla_and_kev(demo):
     overdue = _all(demo, sla="vencido")
     assert all(f["assessment"]["sla_state"] == "vencido" for f in overdue)
     stats = demo.get("/api/findings/stats").json()
-    assert sum(stats["by_action"].values()) == 22 and stats["kev_open"] == 5
-    assert stats["by_status"]["nuevo"] == 22
+    # La demo trae decisiones: axios en api-bff quedó parchado (fuera de los activos).
+    assert sum(stats["by_action"].values()) == 21 and stats["kev_open"] == 5
+    assert stats["by_status"]["nuevo"] == 19 and stats["by_status"]["parchado"] == 1
 
 
 def test_lifecycle_transitions_and_history(demo, client):
@@ -88,9 +89,10 @@ def test_lifecycle_transitions_and_history(demo, client):
     client.login(ANALYST)
     r = client.post(f"/api/findings/{fid}/status", json={"status": "investigando"})
     assert r.status_code == 200 and r.json()["status"] == "investigando"
-    assert client.post(f"/api/findings/{fid}/status", json={"status": "riesgo_aceptado"}).status_code == 422
+    # Aceptar el riesgo ya no es un cambio directo: necesita una decisión con aprobación.
     r = client.post(f"/api/findings/{fid}/status", json={"status": "riesgo_aceptado", "note": "Solo uso interno"})
-    assert r.json()["assessment"]["sla_state"] == "atendido"
+    assert r.status_code == 409
+    assert client.post(f"/api/findings/{fid}/status", json={"status": "cerrado"}).status_code == 422
     r = client.post(f"/api/findings/{fid}/status", json={"status": "parchado"})
     body = r.json()
     assert body["resolved_at"] and body["assessment"]["sla_state"] in ("cumplido", "fuera_de_plazo")
@@ -106,8 +108,8 @@ def test_lifecycle_permissions(demo, client):
     other = _find(items, "CVE-2021-44228", "credito-core")["id"]
     client.cookies.clear()
     client.login(OWNER_PAGOS)
-    assert client.get(f"/api/findings/{own}").json()["allowed_status"] == ["investigando", "mitigado", "parchado"]
-    assert client.post(f"/api/findings/{own}/status", json={"status": "mitigado"}).status_code == 200
+    assert client.get(f"/api/findings/{own}").json()["allowed_status"] == ["investigando", "parchado"]
+    assert client.post(f"/api/findings/{own}/status", json={"status": "investigando"}).status_code == 200
     assert client.post(f"/api/findings/{other}/status", json={"status": "investigando"}).status_code == 403
     client.cookies.clear()
     client.login(AUDITOR)
@@ -122,7 +124,8 @@ def test_rescan_closes_reopens_and_detects_new(demo):
     assert r.status_code == 201, r.text
     st = r.json()["stats"]
     # libssl3 solo lo reportaba Trivy en pagos-api y transferencias-worker: se cierran.
-    assert st["findings_new"] == 1 and st["findings_closed"] == 2 and st["findings_reopened"] == 1
+    # Se reabren Log4Shell (recién marcado parchado) y axios en api-bff (la demo lo trae parchado).
+    assert st["findings_new"] == 1 and st["findings_closed"] == 2 and st["findings_reopened"] == 2
     items = _all(demo)
     ssl = _find(items, "CVE-2022-3602", "pagos-api")
     assert ssl["status"] == "cerrado" and ssl["active_sources"] == []

@@ -1,5 +1,5 @@
 import re
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -327,3 +327,74 @@ class RuntimeAppOut(BaseModel):
     cargado: int
     no_cargado: int
     sin_dato: int
+
+
+# ---------- paso 4: decisiones, bitácora, exposición y avisos ----------
+class DecisionIn(BaseModel):
+    kind: str = Field(pattern="^(investigar|parchar|mitigar|aceptar_riesgo)$")
+    finding_ids: list[int] = Field(min_length=1, max_length=200)
+    reason: str = Field(min_length=1, max_length=4000)
+    responsible_id: int | None = None
+    approver_id: int | None = None
+    review_date: date | None = None
+
+
+class DecisionResolveIn(BaseModel):
+    note: str | None = Field(default=None, max_length=2000)
+
+
+class PersonOut(Orm):
+    id: int
+    name: str
+    role: str
+    title: str | None
+    team: str | None
+
+
+class DecisionOut(BaseModel):
+    id: int
+    kind: str
+    advisory_id: str
+    advisory_title: str | None
+    reason: str
+    review_date: date | None
+    status: str
+    proposed_by_id: int | None
+    proposed_by_name: str
+    responsible: PersonOut | None
+    approver: PersonOut | None
+    created_at: datetime
+    decided_at: datetime | None
+    decided_by_name: str | None
+    decision_note: str | None
+    apps: list[str]
+    finding_ids: list[int]
+    evidence: dict
+    can_resolve: bool
+
+
+class LedgerOut(Orm):
+    seq: int
+    ts: str
+    kind: str
+    actor: str
+    decision_id: int | None
+    subject: str | None
+    payload: dict
+    prev_hash: str
+    hash: str
+
+
+class LedgerPage(BaseModel):
+    total: int
+    items: list[LedgerOut]
+    head: str | None
+
+
+class NotificationOut(Orm):
+    id: int
+    ts: datetime
+    kind: str
+    text: str
+    link: str | None
+    read_at: datetime | None

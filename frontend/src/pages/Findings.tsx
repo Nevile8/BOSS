@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, qs } from '../api'
+import { useAuth } from '../auth'
+import { DecisionCard, DecisionForm } from '../components/Decisions'
 import {
   ActionBadge, KevBadge, Modal, RtBadge, SevBadge, SlaBadge, StatusBadge, fmtDate, useLoad, useToast,
 } from '../components/ui'
 import {
   ACTIONS, ACTION_HINT, ACTION_LABEL, RT_LABEL, SEV_LABEL, SLA_LABEL, SSVC_LABEL, STATUS_LABEL, STATUS_NEEDS_NOTE,
-  type App, type Finding, type FindingDetail, type FindingStats, type FindingStatus,
+  type App, type Decision, type Finding, type FindingDetail, type FindingStats, type FindingStatus,
 } from '../types'
 
 const PAGE = 50
@@ -167,9 +169,14 @@ export default function Findings() {
 }
 
 function FindingModal({ id, onClose, onChanged }: { id: number; onClose: () => void; onChanged: () => void }) {
-  const { data, error } = useLoad(() => api.get<FindingDetail>(`/api/findings/${id}`), [id])
+  const { user } = useAuth()
+  const { data, error, reload } = useLoad(() => api.get<FindingDetail>(`/api/findings/${id}`), [id])
+  const decisions = useLoad(() => api.get<Decision[]>(`/api/decisions?finding_id=${id}`), [id])
   const [updated, setUpdated] = useState<FindingDetail | null>(null)
   const f = updated && updated.id === id ? updated : data
+  const refresh = () => { setUpdated(null); reload(); decisions.reload(); onChanged() }
+  const canDecide = !!f && !!user && (user.role === 'admin' || user.role === 'analista' ||
+    (user.role === 'dueno_app' && f.app.owner_name === user.name)) && !['parchado', 'cerrado'].includes(f.status)
   return (
     <Modal title={f ? f.advisory.id : 'Hallazgo'} onClose={onClose}>
       {error && <div className="error">{error}</div>}
@@ -184,7 +191,13 @@ function FindingModal({ id, onClose, onChanged }: { id: number; onClose: () => v
           </div>
           {f.advisory.title && <p><b>{f.advisory.title}</b></p>}
           <Why f={f} />
-          <Lifecycle f={f} onChange={(d) => { setUpdated(d); onChanged() }} />
+          <section className="stack">
+            <h3>Decisiones</h3>
+            {decisions.data?.length === 0 && <p className="muted">Todavía no hay decisiones sobre este hallazgo.</p>}
+            {decisions.data?.map((d) => <DecisionCard key={d.id} d={d} showEvidence onChange={refresh} />)}
+            {canDecide && <DecisionForm f={f} onDone={refresh} />}
+          </section>
+          <Lifecycle f={f} onChange={(d) => { setUpdated(d); decisions.reload(); onChanged() }} />
           <dl className="kv">
             <dt>App</dt><dd>{f.app.name} · {f.app.service_name}{f.app.essential ? ' (servicio esencial)' : ''} · dueño {f.app.owner_name ?? 'sin asignar'}</dd>
             <dt>Componente</dt><dd className="mono">{f.component.purl}</dd>
@@ -321,6 +334,7 @@ function Lifecycle({ f, onChange }: { f: FindingDetail; onChange: (d: FindingDet
   return (
     <section className="stack">
       <h3>Cambiar estado</h3>
+      <p className="hint" style={{ margin: 0 }}>Mitigar o aceptar el riesgo se registran como decisión con aprobación.</p>
       <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
         {f.allowed_status.map((s) => (
           <button key={s} className={`btn small ${target === s ? 'primary' : ''}`} onClick={() => setTarget(target === s ? null : s)}>

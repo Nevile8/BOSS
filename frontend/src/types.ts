@@ -327,3 +327,68 @@ export const SSVC_LABEL: Record<string, string> = {
   active: 'Activa (CISA KEV)', 'public poc': 'Exploit probable (EPSS)', none: 'Sin explotación conocida',
   yes: 'Sí', no: 'No', total: 'Total', partial: 'Parcial', high: 'Alto', medium: 'Medio', low: 'Bajo',
 }
+
+export type DecisionKind = 'investigar' | 'parchar' | 'mitigar' | 'aceptar_riesgo'
+export type DecisionStatus = 'pendiente' | 'aprobada' | 'rechazada' | 'aplicada' | 'vencida'
+export interface Person { id: number; name: string; role: Role; title: string | null; team: string | null }
+export interface EvidenceFinding {
+  finding_id: number; app: string; service: string; essential: boolean; component: string; status: string
+  runtime: { status: RuntimeStatus; note: string | null; path: string | null; first_seen: string | null; count: number; event_sha256: string | null; log_file: string | null; log_sha256: string | null }
+  priority: { action: Action; score: number; sla_state: SlaState; due_at: string; kev: boolean; epss: number | null; cvss: number | null }
+  scanners: string[]
+}
+export interface Decision {
+  id: number
+  kind: DecisionKind
+  advisory_id: string
+  advisory_title: string | null
+  reason: string
+  review_date: string | null
+  status: DecisionStatus
+  proposed_by_id: number | null
+  proposed_by_name: string
+  responsible: Person | null
+  approver: Person | null
+  created_at: string
+  decided_at: string | null
+  decided_by_name: string | null
+  decision_note: string | null
+  apps: string[]
+  finding_ids: number[]
+  evidence: { captured_at?: string; findings?: EvidenceFinding[] }
+  can_resolve: boolean
+}
+export interface LedgerEntry {
+  seq: number; ts: string; kind: string; actor: string; decision_id: number | null; subject: string | null
+  payload: Record<string, unknown>; prev_hash: string; hash: string
+}
+export interface VerifyResult { ok: boolean; entries: number; head: string | null; broken_seq: number | null; reason: string | null; checked_at: string }
+export interface AppNotification { id: number; ts: string; kind: string; text: string; link: string | null; read_at: string | null }
+export interface ExposureApp {
+  finding_id: number; app: string; owner: string | null; advisory: string; title: string | null; kev: boolean; component: string
+  status: FindingStatus; runtime_status: RuntimeStatus; runtime_first_seen: string | null; runtime_path: string | null
+  detected_at: string; resolved_at: string | null; window_from: string; window_to: string | null
+  last_decision: { id: number; kind: DecisionKind; status: DecisionStatus; date: string } | null
+}
+export interface ExposureResult {
+  query: string; asked_at: string; asked_by: string; answer: string; exposed: boolean; advisories: string[]; findings: number
+  services: { service: string; essential: boolean; exposed: boolean; apps: ExposureApp[] }[]
+}
+
+export const KIND_LABEL: Record<DecisionKind, string> = {
+  investigar: 'Investigar', parchar: 'Parchar', mitigar: 'Mitigar', aceptar_riesgo: 'Aceptar el riesgo',
+}
+export const KIND_HINT: Record<DecisionKind, string> = {
+  investigar: 'Se analiza antes de decidir. Se aplica al tiro.',
+  parchar: 'Se actualizó a la versión corregida. El próximo re-escaneo lo confirma o lo reabre.',
+  mitigar: 'Control compensatorio mientras se corrige. Necesita aprobación y fecha de revisión.',
+  aceptar_riesgo: 'Se convive con el riesgo hasta la fecha de revisión. Necesita aprobación.',
+}
+export const NEEDS_APPROVAL: DecisionKind[] = ['mitigar', 'aceptar_riesgo']
+export const DSTATUS_LABEL: Record<DecisionStatus, string> = {
+  pendiente: 'Pendiente de aprobación', aprobada: 'Aprobada', rechazada: 'Rechazada', aplicada: 'Aplicada', vencida: 'Vencida',
+}
+export const LEDGER_KIND_LABEL: Record<string, string> = {
+  decision_propuesta: 'Decisión propuesta', decision_aprobada: 'Decisión aprobada', decision_rechazada: 'Decisión rechazada',
+  decision_vencida: 'Revisión vencida', estado_cambiado: 'Cambio de estado', demo_cargada: 'Datos demo cargados',
+}

@@ -216,5 +216,58 @@
    "file": "ebpf-tetragon.jsonl",
    "source": "tetragon"
   }
+ ],
+ "decisions": [
+  {
+   "kind": "aceptar_riesgo",
+   "cve": "CVE-2021-44906",
+   "apps": [
+    "portal-clientes"
+   ],
+   "proposed_by": "ignacio.reyes@bancoaustral.example",
+   "responsible": "valentina.soto@bancoaustral.example",
+   "approver": "rodrigo.pizarro@bancoaustral.example",
+   "review_in_days": 90,
+   "resolve": "aprobar",
+   "note": "Aprobado: sin carga en producción y reemplazo planificado en el sprint 14.",
+   "reason": "minimist solo lo usa la herramienta de build del frontend; el log eBPF confirma que ningún proceso de portal-clientes lo carga en producción."
+  },
+  {
+   "kind": "mitigar",
+   "cve": "CVE-2023-44487",
+   "apps": [
+    "tarjetas-gateway"
+   ],
+   "proposed_by": "ignacio.reyes@bancoaustral.example",
+   "responsible": "diego.fuentes@bancoaustral.example",
+   "approver": "daniela.vera@bancoaustral.example",
+   "review_in_days": 30,
+   "reason": "Límite de streams HTTP/2 por conexión en el balanceador y regla WAF contra rapid reset mientras se actualiza golang.org/x/net a 0.17.0."
+  },
+  {
+   "kind": "aceptar_riesgo",
+   "cve": "CVE-2024-3094",
+   "apps": [
+    "onboarding-app"
+   ],
+   "proposed_by": "ignacio.reyes@bancoaustral.example",
+   "responsible": "javiera.munoz@bancoaustral.example",
+   "approver": "daniela.vera@bancoaustral.example",
+   "proposed_days_ago": 5,
+   "review_in_days": 4,
+   "resolve": "aprobar",
+   "note": "Aprobado hasta que se reconstruya la imagen base.",
+   "reason": "liblzma5 viene en la imagen base pero sshd no corre en el contenedor y eBPF no muestra carga de la librería."
+  },
+  {
+   "kind": "parchar",
+   "cve": "CVE-2021-3749",
+   "apps": [
+    "api-bff"
+   ],
+   "proposed_by": "valentina.soto@bancoaustral.example",
+   "responsible": "valentina.soto@bancoaustral.example",
+   "reason": "axios actualizado a 0.21.2 en api-bff (release 2.8.4); queda por confirmar en el próximo re-escaneo."
+  }
  ]
 }

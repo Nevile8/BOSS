@@ -1,3 +1,6 @@
+import asyncio
+import contextlib
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -5,15 +8,39 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.db import SessionLocal
+from app.decisions import expire_due
 from app.demo.loader import ensure_admin
-from app.routers import auth, findings, imports, inventory, priority, system, users
+from app.routers import auth, decisions, exposure, findings, imports, inventory, priority, system, users
+
+log = logging.getLogger("boss")
+EXPIRY_EVERY_SECONDS = 600
+
+
+def _expire_once() -> None:
+    with SessionLocal() as db:
+        if expire_due(db):
+            db.commit()
+
+
+async def _expiry_loop() -> None:
+    """Revisa cada 10 minutos las decisiones cuya fecha de revisión llegó (riesgos aceptados y mitigaciones)."""
+    while True:
+        await asyncio.sleep(EXPIRY_EVERY_SECONDS)
+        try:
+            await asyncio.to_thread(_expire_once)
+        except Exception:
+            log.exception("Revisión de vencimientos")
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     with SessionLocal() as db:
         ensure_admin(db)
+    with contextlib.suppress(Exception):
+        _expire_once()
+    task = asyncio.create_task(_expiry_loop())
     yield
+    task.cancel()
 
 
 app = FastAPI(
@@ -47,5 +74,5 @@ async def validation_handler(_: Request, exc: RequestValidationError) -> JSONRes
 
 
 for r in (auth.router, users.router, inventory.router, imports.router, findings.router, priority.router,
-          system.router):
+          decisions.router, exposure.router, system.router):
     app.include_router(r)

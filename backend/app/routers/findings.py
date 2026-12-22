@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
+from app import ledger
 from app.db import get_db
 from app.deps import audit, get_current_user
 from app.ingest.parsers import SOURCES
@@ -52,17 +53,18 @@ SORTS = {
 }
 STATUS_GROUPS = {"activos": OPEN_STATUSES | ADDRESSED_STATUSES, "abiertos": OPEN_STATUSES,
                  "atendidos": ADDRESSED_STATUSES, "cerrados": CLOSED_STATUSES}
+# Mitigar y aceptar el riesgo no son cambios directos: pasan por una decisión con aprobación (paso 4).
 TRANSITIONS = {
-    "nuevo": {"investigando", "mitigado", "riesgo_aceptado", "parchado", "cerrado"},
-    "investigando": {"mitigado", "riesgo_aceptado", "parchado", "cerrado"},
-    "reabierto": {"investigando", "mitigado", "riesgo_aceptado", "parchado", "cerrado"},
+    "nuevo": {"investigando", "parchado", "cerrado"},
+    "investigando": {"parchado", "cerrado"},
+    "reabierto": {"investigando", "parchado", "cerrado"},
     "mitigado": {"investigando", "parchado", "cerrado", "reabierto"},
     "riesgo_aceptado": {"investigando", "parchado", "cerrado", "reabierto"},
     "parchado": {"reabierto"},
     "cerrado": {"reabierto"},
 }
-NOTE_REQUIRED = {"riesgo_aceptado", "cerrado", "reabierto"}
-OWNER_ALLOWED = {"investigando", "mitigado", "parchado"}
+NOTE_REQUIRED = {"cerrado", "reabierto"}
+OWNER_ALLOWED = {"investigando", "parchado"}
 
 
 def app_ref(a: App) -> AppRef:
@@ -230,6 +232,8 @@ def change_status(finding_id: int, body: StatusChangeIn, request: Request, db: S
         f.resolved_at = now
     elif body.status == FindingStatus.reabierto.value:
         f.resolved_at, f.sla_start_at = None, now
+    ledger.append(db, "estado_cambiado", {"finding_id": f.id, "app": f.app.name, "advisory": f.advisory_id,
+                                          "from": prev, "to": body.status, "note": note}, user, subject=f.advisory_id)
     audit(db, "hallazgo_estado", user, request, hallazgo=f.id, desde=prev, hacia=body.status)
     db.commit()
     db.refresh(f)

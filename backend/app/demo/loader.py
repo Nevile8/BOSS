@@ -7,7 +7,9 @@ from pathlib import Path
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app import ledger
 from app.config import get_settings
+from app.decisions import decide, expire_due, propose
 from app.ingest.enrich import enrich_advisories
 from app.ingest.store import import_runtime, import_scan
 from app.ingest.threat import enrich_threat
@@ -18,14 +20,17 @@ from app.models import (
     App,
     Component,
     DataImport,
+    Decision,
     Finding,
     FindingEvent,
     Meta,
+    Notification,
     Role,
     RuntimeFileOpen,
     RuntimeWindow,
     Service,
     User,
+    decision_findings,
     utcnow,
 )
 from app.security import hash_password
@@ -72,8 +77,9 @@ def ensure_admin(db: Session) -> None:
 
 def clear_inventory(db: Session) -> None:
     """Borra datos, apps, servicios y usuarios no administradores. El registro de auditoría se conserva."""
-    for model in (FindingEvent, Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport, AdvisoryAlias, Advisory,
-                  Component):
+    db.execute(delete(decision_findings))
+    for model in (Notification, Decision, FindingEvent, Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport,
+                  AdvisoryAlias, Advisory, Component):
         db.execute(delete(model))
     db.execute(delete(App))
     db.execute(delete(Service))
@@ -110,7 +116,33 @@ def load_dataset(db: Session, key: str) -> dict:
     db.merge(Meta(key="organization", value=data["organization"]))
     db.flush()
     imported = load_files(db, key, data.get("imports", []))
-    return {"users": len(data["users"]), "services": len(data["services"]), "apps": len(data["apps"]), **imported}
+    ledger.append(db, "demo_cargada", {"dataset": key, "organization": data["organization"]}, actor="Sistema")
+    n_dec = load_decisions(db, data.get("decisions", []))
+    return {"users": len(data["users"]), "services": len(data["services"]), "apps": len(data["apps"]),
+            "decisions": n_dec, **imported}
+
+
+def load_decisions(db: Session, items: list[dict]) -> int:
+    """Decisiones de ejemplo, pasando por las mismas reglas que en la pantalla (aprobación, bitácora, avisos)."""
+    by_email = {u.email: u for u in db.scalars(select(User))}
+    today = utcnow().date()
+    for it in items:
+        apps = set(it["apps"])
+        findings = [f for f in db.scalars(select(Finding).where(Finding.advisory_id == it["cve"]))
+                    if f.app.name in apps]
+        # Una decisión ya vencida se propone "en el pasado" para que su fecha de revisión haya pasado.
+        offset = timedelta(days=it.get("proposed_days_ago", 0))
+        review = today - offset + timedelta(days=it["review_in_days"]) if it.get("review_in_days") else None
+        approver = by_email.get(it.get("approver", ""))
+        responsible = by_email.get(it.get("responsible", ""))
+        d = propose(db, by_email[it["proposed_by"]], it["kind"], [f.id for f in findings], it["reason"],
+                    responsible.id if responsible else None, approver.id if approver else None, review,
+                    today=today - offset)
+        if it.get("resolve") and approver:
+            decide(db, d, approver, it["resolve"] == "aprobar", it.get("note"))
+    expire_due(db, today)
+    db.flush()
+    return len(items)
 
 
 def load_files(db: Session, key: str, imports: list[dict]) -> dict:

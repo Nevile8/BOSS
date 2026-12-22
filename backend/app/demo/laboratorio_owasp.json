@@ -109,5 +109,19 @@
    "file": "ebpf-tetragon.jsonl",
    "source": "tetragon"
   }
+ ],
+ "decisions": [
+  {
+   "kind": "aceptar_riesgo",
+   "cve": "CVE-2020-14343",
+   "apps": [
+    "pygoat"
+   ],
+   "proposed_by": "ignacio.reyes@lab.example",
+   "responsible": "fernanda.lagos@lab.example",
+   "approver": "daniela.vera@lab.example",
+   "review_in_days": 60,
+   "reason": "PyGoat es una plataforma de capacitación vulnerable a propósito y corre en staging, sin datos reales."
+  }
  ]
 }
