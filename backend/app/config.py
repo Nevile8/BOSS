@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     login_window_seconds: int = 300
     # Zona horaria para las horas que se muestran en los reportes a ANCI y la CMF.
     timezone: str = "America/Santiago"
+    # Carpeta con el frontend ya compilado (versión de escritorio): la API también sirve las pantallas.
+    static_dir: str | None = None
 
 
 @lru_cache

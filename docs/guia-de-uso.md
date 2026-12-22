@@ -37,6 +37,17 @@ npm install
 npm run dev                            # web app on http://localhost:5173
 ```
 
+### Windows executable (BOSS.exe)
+
+For demos and single-user use there is a single `BOSS.exe` that needs no Docker, PostgreSQL or Python. It contains the API, the screens and a local SQLite database.
+
+1. Download `BOSS.exe` from the GitHub release, or from the `BOSS-windows` artifact of the latest «Ejecutable de escritorio» run in the repository's Actions tab.
+2. Double-click it. The first time, Windows SmartScreen warns that the program is not signed: choose «Más información» (More info) and then «Ejecutar de todas formas» (Run anyway).
+3. A console window shows the address (http://127.0.0.1:8765 by default) and BOSS opens in the browser. Sign in as administrator and load a demo dataset.
+4. To stop BOSS, close the console window.
+
+Data lives in `%LOCALAPPDATA%\BOSS` (`boss.db` and the session key); deleting that folder resets BOSS. Options: `BOSS.exe --port 9000`, `--data <folder>`, `--no-browser`. Pushing a tag such as `v1.0.0` publishes a GitHub release with `BOSS.exe` attached.
+
 ### Load demo data
 
 As administrator, open «Datos de demostración» in the sidebar and click the button of a dataset twice (the second click confirms). Loading replaces the inventory, findings, decisions and incidents. The ledger and the audit log are kept, because they are append-only.

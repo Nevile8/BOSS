@@ -1,0 +1,74 @@
+name: Ejecutable de escritorio
+
+# Arma BOSS.exe en Windows, lo prueba y lo deja como artefacto descargable.
+# Con una etiqueta v* (por ejemplo v1.0.0) además lo adjunta a un release de GitHub.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Compilar el frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Instalar dependencias
+        working-directory: backend
+        run: pip install -r requirements.txt -r requirements-desktop.txt
+      - name: Empaquetar BOSS.exe
+        working-directory: backend
+        run: pyinstaller desktop/boss.spec --noconfirm
+      - name: Probar el ejecutable
+        working-directory: backend
+        shell: pwsh
+        run: |
+          $data = Join-Path $env:RUNNER_TEMP "boss-data"
+          $p = Start-Process -FilePath dist\BOSS.exe -ArgumentList "--no-browser", "--port", "8765", "--data", $data -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 90; $i++) {
+            try { if ((Invoke-WebRequest http://127.0.0.1:8765/api/health -UseBasicParsing).StatusCode -eq 200) { $ok = $true; break } } catch {}
+            Start-Sleep -Seconds 1
+          }
+          if (-not $ok) { throw "BOSS.exe no respondió en 90 segundos" }
+          python desktop/smoke.py http://127.0.0.1:8765
+          Stop-Process -Id $p.Id -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BOSS-windows
+          path: backend/dist/BOSS.exe
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BOSS-windows
+      - name: Publicar el release con BOSS.exe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" BOSS.exe --repo "$GITHUB_REPOSITORY" --title "BOSS $GITHUB_REF_NAME" --generate-notes

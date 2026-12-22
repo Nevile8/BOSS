@@ -158,6 +158,32 @@ queda sin revisar para declararla en vivo.
 
 Guía de uso completa: [docs/guia-de-uso.md](docs/guia-de-uso.md).
 
+## Versión de escritorio (BOSS.exe)
+
+Para demos y uso individual en Windows hay un ejecutable que no necesita Docker, PostgreSQL ni Python: trae la API, las
+pantallas y una base SQLite local.
+
+1. Descarga `BOSS.exe` desde los releases de GitHub, o desde el artefacto **BOSS-windows** de la última ejecución de
+   **Ejecutable de escritorio** en la pestaña Actions.
+2. Ábrelo con doble clic. La primera vez Windows SmartScreen avisa que el programa no está firmado: elige
+   **Más información** y luego **Ejecutar de todas formas**.
+3. Se abre una ventana con la dirección (por defecto <http://127.0.0.1:8765>) y BOSS se abre en el navegador. Entra con
+   `admin@boss.local` / `boss-admin-2026` y carga un conjunto en **Datos de demostración**.
+4. Para cerrar BOSS, cierra esa ventana.
+
+Los datos quedan en `%LOCALAPPDATA%\BOSS` (`boss.db` y la clave de sesión); borrar esa carpeta deja BOSS como nuevo.
+Opciones: `BOSS.exe --port 9000`, `--data <carpeta>`, `--no-browser`.
+
+Para armarlo a mano en Windows (también funciona en Linux y macOS para ese sistema):
+
+```bash
+cd frontend && npm ci && npm run build
+cd ../backend && pip install -r requirements.txt -r requirements-desktop.txt
+pyinstaller desktop/boss.spec --noconfirm        # queda en backend/dist/
+```
+
+Una etiqueta `v*` (por ejemplo `git tag v1.0.0 && git push origin v1.0.0`) publica un release con `BOSS.exe` adjunto.
+
 ## Roles
 
 | Rol | Puede |
