@@ -2,11 +2,14 @@ import asyncio
 import contextlib
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
+from app.config import get_settings
 from app.db import SessionLocal
 from app.decisions import expire_due
 from app.demo.loader import ensure_admin
@@ -86,6 +89,32 @@ async def validation_handler(_: Request, exc: RequestValidationError) -> JSONRes
     return JSONResponse(status_code=422, content={"detail": detail, "errors": listed})
 
 
+_STATIC_CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+               "connect-src 'self'; frame-ancestors 'none'")
+
+
+def _mount_frontend(static_dir: str) -> None:
+    """Versión de escritorio: sirve el frontend compilado desde la misma API (sin nginx)."""
+    root = Path(static_dir).resolve()
+    index = root / "index.html"
+    if not index.is_file():
+        log.warning("BOSS_STATIC_DIR no tiene index.html: %s", root)
+        return
+    app.mount("/assets", StaticFiles(directory=root / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def spa(path: str) -> FileResponse:
+        if path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="No encontrado")
+        target = (root / path).resolve()
+        if path and target.is_file() and target.is_relative_to(root):
+            return FileResponse(target, headers={"Cache-Control": "public, max-age=3600"})
+        return FileResponse(index, headers={"Content-Security-Policy": _STATIC_CSP})
+
+
 for r in (auth.router, users.router, inventory.router, imports.router, findings.router, priority.router,
           decisions.router, exposure.router, incidents.router, system.router):
     app.include_router(r)
+
+if get_settings().static_dir:
+    _mount_frontend(get_settings().static_dir)
