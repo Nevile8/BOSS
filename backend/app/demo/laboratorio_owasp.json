@@ -2,6 +2,13 @@
  "key": "laboratorio-owasp",
  "name": "Laboratorio OWASP (datos reales)",
  "organization": "Laboratorio BOSS",
+ "profile": {
+  "sector": "educacion",
+  "oiv": false,
+  "contact_name": "Ignacio Reyes",
+  "contact_email": "ignacio.reyes@lab.example",
+  "contact_phone": ""
+ },
  "description": "Dos apps vulnerables a propósito, OWASP Juice Shop y OWASP PyGoat, con los exports reales de npm audit y pip-audit de la Entrega 4 y un día de log eBPF simulado (15-12-2026).",
  "users": [
   {
@@ -123,5 +130,6 @@
    "review_in_days": 60,
    "reason": "PyGoat es una plataforma de capacitación vulnerable a propósito y corre en staging, sin datos reales."
   }
- ]
+ ],
+ "incidents": []
 }

@@ -132,6 +132,32 @@ La demo Banco Austral trae una aceptación de riesgo aprobada (minimist), una mi
 (HTTP/2 rapid reset), una aceptación ya vencida que reabrió liblzma5 y un parche de axios que el re-escaneo reabre.
 Entra como `daniela.vera@bancoaustral.example` para aprobar.
 
+## Incidentes y panel (paso 5)
+
+- **Eventos sospechosos en el log eBPF**: al importar un log de Tetragon, BOSS sigue la ascendencia de cada proceso y
+  marca una app que lanza una shell, herramientas de red (`nc`, `socat`), descargas desde una shell, conexiones LDAP o
+  RMI hacia Internet (inyección JNDI), puertos típicos de shell inversa y lecturas de archivos sensibles (`/etc/shadow`,
+  el token de la cuenta de servicio). Los pasos de una misma cadena se agrupan en una alerta con el SHA-256 de cada línea.
+- **Vínculo con el componente vulnerable**: firmas conocidas (la JVM abre LDAP → `log4j-core`), archivos que el mismo
+  proceso abrió justo antes (PyGoat abre `yaml/constructor.py` → `pyyaml`) y, si no hay nada de eso, los hallazgos
+  cargados de mayor prioridad de la app. Cada candidato trae su motivo y su nivel de confianza.
+- **Incidentes con plazos de la Ley 21.663** calculados en el servidor desde la toma de conocimiento: alerta temprana en
+  3 horas, segundo reporte en 72 horas (24 si es OIV y afecta un servicio esencial), plan de acción en 7 días (OIV) e
+  informe final 15 días después de la alerta temprana. Para bancos, aviso a la CMF en 30 minutos. Cada envío se
+  registra con hora y folio, entra a la bitácora y no se puede cerrar el incidente sin la alerta temprana y el segundo
+  reporte. Hay avisos cuando un plazo está por vencer y cuando vence (revisión cada minuto).
+- **Borrador de alerta temprana para ANCI** en Markdown, TXT o PDF: entidad y contacto, activos afectados, indicadores
+  de compromiso, línea de tiempo eBPF con hashes, CVE vinculadas, decisiones previas, plazos y cabeza de la bitácora.
+- **Perfil de la organización** (administración): sector, si es OIV y contacto para los reportes.
+- **Panel de inicio**: abiertos, plazo vencido, sin decisión, cargados en servicio esencial, KEV, MTTR, eventos eBPF sin
+  revisar, incidentes con cuenta regresiva y un bloque «Para ti» con lo asignado, lo por vencer y las aprobaciones.
+
+La demo Banco Austral trae el incidente INC-2026-001 (Log4Shell en pagos-api) declarado hace 80 minutos, con el aviso a
+la CMF ya enviado y la alerta temprana corriendo. En el Laboratorio OWASP la alerta de PyGoat (shell inversa con `nc`)
+queda sin revisar para declararla en vivo.
+
+Guía de uso completa: [docs/guia-de-uso.md](docs/guia-de-uso.md).
+
 ## Roles
 
 | Rol | Puede |

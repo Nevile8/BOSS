@@ -392,3 +392,167 @@ export const LEDGER_KIND_LABEL: Record<string, string> = {
   decision_propuesta: 'Decisión propuesta', decision_aprobada: 'Decisión aprobada', decision_rechazada: 'Decisión rechazada',
   decision_vencida: 'Revisión vencida', estado_cambiado: 'Cambio de estado', demo_cargada: 'Datos demo cargados',
 }
+
+// ---------------------------------------------------------------- paso 5: eventos sospechosos e incidentes
+export type AlertSeverity = 'critica' | 'alta' | 'media'
+export const ASEV_LABEL: Record<AlertSeverity, string> = { critica: 'Crítica', alta: 'Alta', media: 'Media' }
+
+export interface AlertStep {
+  rule: string
+  title: string
+  severity: AlertSeverity
+  detail: string
+  time: string
+  pod: string
+  binary: string
+  arguments: string
+  parent: string
+  daddr: string | null
+  dport: number | null
+  path: string | null
+  event_sha256: string
+  event?: Record<string, unknown>
+}
+
+export interface Candidate {
+  finding_id: number
+  advisory_id: string
+  component: string
+  version: string
+  runtime_status: RuntimeStatus
+  reason: string
+  confidence: 'alta' | 'media' | 'baja'
+}
+
+export interface Iocs { ips: string[]; ports: number[]; commands: string[]; files: string[]; event_sha256: string[] }
+
+export interface RuntimeAlert {
+  id: number
+  app_id: number
+  app: string
+  service: string
+  essential: boolean
+  pod: string
+  root_binary: string
+  started_at: string
+  ended_at: string
+  severity: AlertSeverity
+  title: string
+  rules: string[]
+  iocs: Iocs
+  candidates: Candidate[]
+  status: 'nueva' | 'incidente' | 'descartada'
+  incident_id: number | null
+  dismissed_by: string | null
+  dismissed_note: string | null
+  steps: AlertStep[]
+}
+
+export type ClockState = 'pendiente' | 'por_vencer' | 'vencido' | 'enviado' | 'enviado_tarde' | 'no_aplica'
+export const CLOCK_LABEL: Record<ClockState, string> = {
+  pendiente: 'Pendiente', por_vencer: 'Por vencer', vencido: 'Vencido', enviado: 'Enviado',
+  enviado_tarde: 'Enviado fuera de plazo', no_aplica: 'No aplica',
+}
+
+export interface Clock {
+  key: string
+  label: string
+  basis: string
+  applies: boolean
+  not_applicable_reason: string | null
+  hours: number
+  starts_at: string
+  due_at: string
+  sent_at: string | null
+  sent_by: string | null
+  ref: string | null
+  note: string | null
+  state: ClockState
+  remaining_seconds: number | null
+}
+
+export type IncidentStatus = 'abierto' | 'contenido' | 'cerrado'
+export const ISTATUS_LABEL: Record<IncidentStatus, string> = { abierto: 'Abierto', contenido: 'Contenido', cerrado: 'Cerrado' }
+
+export interface IncidentSummary {
+  id: number
+  code: string
+  title: string
+  severity: AlertSeverity
+  status: IncidentStatus
+  aware_at: string
+  declared_at: string
+  declared_by: string
+  essential_affected: boolean
+  oiv: boolean
+  sector: string
+  apps: string[]
+  next_clock: Clock | null
+  alerts: number
+  findings: number
+  closed_at: string | null
+}
+
+export interface IncidentDetail extends Omit<IncidentSummary, 'alerts' | 'findings'> {
+  server_now: string
+  description: string
+  iocs: Iocs
+  clocks: Clock[]
+  closing_note: string | null
+  profile: OrgProfile
+  alerts: RuntimeAlert[]
+  findings: {
+    id: number; advisory_id: string; title: string | null; app: string; component: string; version: string
+    status: FindingStatus; runtime_status: RuntimeStatus; kev: boolean; action: Action
+  }[]
+}
+
+export interface OrgProfile {
+  organization: string
+  sector: string
+  oiv: boolean
+  contact_name: string
+  contact_email: string
+  contact_phone: string
+  sectors?: Record<string, string>
+}
+
+export interface DashItem {
+  id: number
+  advisory_id: string
+  title: string | null
+  app: string
+  component: string
+  action: Action
+  score: number
+  sla_state: SlaState
+  due_at: string
+  remaining_hours: number | null
+  status: FindingStatus
+  runtime_status: RuntimeStatus
+  kev: boolean
+}
+
+export interface Dashboard {
+  server_now: string
+  kpis: {
+    open: number; addressed: number; overdue: number; due_soon: number; without_decision: number
+    loaded_in_essential: number; kev_open: number; mttr_days: number | null; resolved: number
+    alerts_new: number; incidents_open: number
+  }
+  by_action: Record<Action, number>
+  top: DashItem[]
+  essential_loaded: DashItem[]
+  incidents: IncidentSummary[]
+  for_you: {
+    role: Role
+    assigned: DashItem[]
+    assigned_total: number
+    due_soon: DashItem[]
+    due_soon_total: number
+    approvals: { id: number; kind: DecisionKind; advisory_id: string; apps: string[]; proposed_by: string; created_at: string }[]
+    reviews: { id: number; kind: DecisionKind; advisory_id: string; apps: string[]; review_date: string }[]
+    unread: number
+  }
+  services: { name: string; essential: boolean; open: number; act: number; loaded: number }[]
+}

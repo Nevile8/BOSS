@@ -10,20 +10,33 @@ from fastapi.responses import JSONResponse
 from app.db import SessionLocal
 from app.decisions import expire_due
 from app.demo.loader import ensure_admin
-from app.routers import auth, decisions, exposure, findings, imports, inventory, priority, system, users
+from app.incidents import check_clocks
+from app.routers import (
+    auth,
+    decisions,
+    exposure,
+    findings,
+    imports,
+    incidents,
+    inventory,
+    priority,
+    system,
+    users,
+)
 
 log = logging.getLogger("boss")
-EXPIRY_EVERY_SECONDS = 600
+# Cada minuto: los plazos de incidentes se miden en minutos (aviso CMF en 30, alerta temprana en 3 horas).
+EXPIRY_EVERY_SECONDS = 60
 
 
 def _expire_once() -> None:
     with SessionLocal() as db:
-        if expire_due(db):
+        if expire_due(db) + check_clocks(db):
             db.commit()
 
 
 async def _expiry_loop() -> None:
-    """Revisa cada 10 minutos las decisiones cuya fecha de revisión llegó (riesgos aceptados y mitigaciones)."""
+    """Revisa las decisiones cuya fecha de revisión llegó y los plazos de reporte de los incidentes abiertos."""
     while True:
         await asyncio.sleep(EXPIRY_EVERY_SECONDS)
         try:
@@ -74,5 +87,5 @@ async def validation_handler(_: Request, exc: RequestValidationError) -> JSONRes
 
 
 for r in (auth.router, users.router, inventory.router, imports.router, findings.router, priority.router,
-          decisions.router, exposure.router, system.router):
+          decisions.router, exposure.router, incidents.router, system.router):
     app.include_router(r)

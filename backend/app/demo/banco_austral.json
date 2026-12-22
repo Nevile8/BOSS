@@ -2,6 +2,13 @@
  "key": "banco-austral",
  "name": "Banco Austral (simulado)",
  "organization": "Banco Austral S.A. (ficticio)",
+ "profile": {
+  "sector": "financiero",
+  "oiv": true,
+  "contact_name": "Ignacio Reyes",
+  "contact_email": "ignacio.reyes@bancoaustral.example",
+  "contact_phone": "+56 2 2000 0000"
+ },
  "description": "El banco ficticio del prototipo: 4 servicios (2 esenciales), 8 apps y 9 personas, con exports simulados de Trivy, Snyk y Dependabot y un día de log eBPF (13-10-2026) que incluye un ataque tipo Log4Shell.",
  "users": [
   {
@@ -268,6 +275,24 @@
    "proposed_by": "valentina.soto@bancoaustral.example",
    "responsible": "valentina.soto@bancoaustral.example",
    "reason": "axios actualizado a 0.21.2 en api-bff (release 2.8.4); queda por confirmar en el próximo re-escaneo."
+  }
+ ],
+ "incidents": [
+  {
+   "app": "pagos-api",
+   "declared_by": "ignacio.reyes@bancoaustral.example",
+   "aware_minutes_ago": 80,
+   "title": "Explotación tipo Log4Shell en pagos-api",
+   "description": "El log eBPF de pagos-api muestra que la JVM abrió una conexión LDAP hacia 203.0.113.45:1389 y, menos de un segundo después, lanzó una shell que descargó un script con curl. El patrón coincide con la explotación de CVE-2021-44228 (Log4Shell) en log4j-core 2.14.1, que eBPF confirma cargado en memoria. Se aisló el pod afectado y se bloqueó la IP en el firewall perimetral.",
+   "sent": [
+    {
+     "milestone": "cmf",
+     "after_minutes": 22,
+     "by": "ignacio.reyes@bancoaustral.example",
+     "ref": "CMF-INC-2026-0412",
+     "note": "Aviso inicial por el canal de incidentes operacionales."
+    }
+   ]
   }
  ]
 }

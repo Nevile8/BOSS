@@ -231,6 +231,8 @@ def _reconcile(db: Session, label: str, app_ids: set[int], touched: set[int], no
 
 
 def import_runtime(db: Session, filename: str, raw: bytes, text: str, user: User | None) -> DataImport:
+    from app.incidents import save_alerts  # evita un import circular (incidents -> decisions -> priority)
+
     apps = list(db.scalars(select(App)))
     parsed = parse_tetragon(text, AppResolver(apps))
     imp = _new_import(db, "runtime", "tetragon", filename, raw, user, None)
@@ -248,12 +250,15 @@ def import_runtime(db: Session, filename: str, raw: bytes, text: str, user: User
                                    pods=sorted(agg.pods), sample_event=agg.sample_event))
         db.flush()
         counts = refresh_runtime(db, app_id)
-        per_app[names[app_id]] = {"events": ar.events, "pods": len(ar.pods), "files": len(ar.opens), **counts}
+        suspicious = save_alerts(db, imp, app_id, parsed.suspicious.get(app_id, []))
+        per_app[names[app_id]] = {"events": ar.events, "pods": len(ar.pods), "files": len(ar.opens),
+                                  "suspicious": suspicious, **counts}
     imp.stats = {
         "events": parsed.events, "bad_lines": parsed.bad_lines,
         "start": parsed.start.isoformat() if parsed.start else None,
         "end": parsed.end.isoformat() if parsed.end else None,
         "apps": dict(sorted(per_app.items())),
+        "suspicious": sum(v["suspicious"] for v in per_app.values()),
         "unmatched_pods": dict(sorted(parsed.unmatched_pods.items(), key=lambda kv: -kv[1])[:MAX_ERRORS_LISTED]),
     }
     return imp

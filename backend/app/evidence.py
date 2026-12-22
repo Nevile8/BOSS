@@ -78,15 +78,17 @@ def build_pack(db: Session, user: User, cve: str | None = None, app_id: int | No
 
 def _t(s) -> str:
     """Las fuentes base de PDF usan Latin-1: reemplaza lo que no cabe."""
-    return str(s if s is not None else "—").replace("—", "-").replace("→", "->").replace("·", "-") \
+    return str(s if s is not None else "—").replace("—", "-").replace("→", "->").replace("·", "-").replace("…", "...") \
         .encode("latin-1", "replace").decode("latin-1")
 
 
 class _Pdf(FPDF):
+    title_text = "BOSS - Bitácora Open Source Software - Paquete de evidencia"
+
     def header(self):
         self.set_font("Helvetica", "B", 9)
         self.set_text_color(31, 95, 168)
-        self.cell(0, 6, _t("BOSS - Bitácora Open Source Software - Paquete de evidencia"), new_x="LMARGIN",
+        self.cell(0, 6, _t(self.title_text), new_x="LMARGIN",
                   new_y="NEXT")
         self.set_text_color(21, 32, 43)
 
