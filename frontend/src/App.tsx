@@ -8,6 +8,7 @@ import Apps from './pages/Apps'
 import Findings from './pages/Findings'
 import Exposure from './pages/Exposure'
 import Imports from './pages/Imports'
+import Incidents, { IncidentPage } from './pages/Incidents'
 import Ledger from './pages/Ledger'
 import Priority from './pages/Priority'
 import Runtime from './pages/Runtime'
@@ -40,6 +41,8 @@ export default function App() {
               <Route path="priorizacion" element={<Priority />} />
               <Route path="bitacora" element={<Ledger />} />
               <Route path="expuestos" element={<Exposure />} />
+              <Route path="incidentes" element={<Incidents />} />
+              <Route path="incidentes/:id" element={<IncidentPage />} />
               <Route path="importar" element={<Imports />} />
               <Route path="cuenta" element={<Account />} />
               <Route path="usuarios" element={<Protected roles={['admin']}><Users /></Protected>} />

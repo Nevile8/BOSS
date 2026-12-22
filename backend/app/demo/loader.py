@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app import ledger
 from app.config import get_settings
 from app.decisions import decide, expire_due, propose
+from app.incidents import declare, mark_milestone, save_profile
 from app.ingest.enrich import enrich_advisories
 from app.ingest.store import import_runtime, import_scan
 from app.ingest.threat import enrich_threat
@@ -23,14 +24,17 @@ from app.models import (
     Decision,
     Finding,
     FindingEvent,
+    Incident,
     Meta,
     Notification,
     Role,
+    RuntimeAlert,
     RuntimeFileOpen,
     RuntimeWindow,
     Service,
     User,
     decision_findings,
+    incident_findings,
     utcnow,
 )
 from app.security import hash_password
@@ -78,6 +82,9 @@ def ensure_admin(db: Session) -> None:
 def clear_inventory(db: Session) -> None:
     """Borra datos, apps, servicios y usuarios no administradores. El registro de auditoría se conserva."""
     db.execute(delete(decision_findings))
+    db.execute(delete(incident_findings))
+    db.execute(delete(RuntimeAlert))
+    db.execute(delete(Incident))
     for model in (Notification, Decision, FindingEvent, Alert, Finding, RuntimeFileOpen, RuntimeWindow, DataImport,
                   AdvisoryAlias, Advisory, Component):
         db.execute(delete(model))
@@ -114,12 +121,14 @@ def load_dataset(db: Session, key: str) -> dict:
                    image_repository=a.get("image_repository")))
     db.merge(Meta(key="dataset", value=key))
     db.merge(Meta(key="organization", value=data["organization"]))
+    save_profile(db, {"organization": data["organization"], **data.get("profile", {})})
     db.flush()
     imported = load_files(db, key, data.get("imports", []))
     ledger.append(db, "demo_cargada", {"dataset": key, "organization": data["organization"]}, actor="Sistema")
     n_dec = load_decisions(db, data.get("decisions", []))
+    n_inc = load_incidents(db, data.get("incidents", []))
     return {"users": len(data["users"]), "services": len(data["services"]), "apps": len(data["apps"]),
-            "decisions": n_dec, **imported}
+            "decisions": n_dec, "incidents": n_inc, **imported}
 
 
 def load_decisions(db: Session, items: list[dict]) -> int:
@@ -141,6 +150,21 @@ def load_decisions(db: Session, items: list[dict]) -> int:
         if it.get("resolve") and approver:
             decide(db, d, approver, it["resolve"] == "aprobar", it.get("note"))
     expire_due(db, today)
+    db.flush()
+    return len(items)
+
+
+def load_incidents(db: Session, items: list[dict]) -> int:
+    """Incidentes de ejemplo declarados "hace un rato", para que la demo muestre los plazos corriendo."""
+    by_email = {u.email: u for u in db.scalars(select(User))}
+    now = utcnow()
+    for it in items:
+        alerts = list(db.scalars(select(RuntimeAlert).join(App).where(App.name == it["app"])))
+        inc = declare(db, by_email[it["declared_by"]], [a.id for a in alerts], it["title"], it["description"],
+                      now - timedelta(minutes=it["aware_minutes_ago"]), None, None, now=now)
+        for m in it.get("sent", []):
+            mark_milestone(db, by_email[m["by"]], inc, m["milestone"], m.get("ref"), m.get("note"),
+                           inc.aware_at + timedelta(minutes=m["after_minutes"]), now=now)
     db.flush()
     return len(items)
 

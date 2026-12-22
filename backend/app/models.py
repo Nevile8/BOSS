@@ -426,6 +426,74 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+
+# ---------------------------------------------------------------- paso 5: eventos sospechosos e incidentes
+class RuntimeAlert(Base):
+    """Secuencia sospechosa vista en el log eBPF de una app, con los hallazgos que podrían explicarla (N-27)."""
+
+    __tablename__ = "runtime_alerts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    import_id: Mapped[int | None] = mapped_column(ForeignKey("data_imports.id", ondelete="SET NULL"), index=True)
+    app_id: Mapped[int] = mapped_column(ForeignKey("apps.id", ondelete="CASCADE"), index=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), unique=True)
+    pod: Mapped[str] = mapped_column(String(200))
+    root_binary: Mapped[str] = mapped_column(String(300))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    ended_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    severity: Mapped[str] = mapped_column(String(10))  # critica | alta | media
+    title: Mapped[str] = mapped_column(String(300))
+    rules: Mapped[list] = mapped_column(JSON, default=list)
+    steps: Mapped[list] = mapped_column(JSON, default=list)
+    iocs: Mapped[dict] = mapped_column(JSON, default=dict)
+    candidates: Mapped[list] = mapped_column(JSON, default=list)
+    status: Mapped[str] = mapped_column(String(12), default="nueva", index=True)  # nueva | incidente | descartada
+    incident_id: Mapped[int | None] = mapped_column(ForeignKey("incidents.id", ondelete="SET NULL"), index=True)
+    dismissed_by_name: Mapped[str | None] = mapped_column(String(120))
+    dismissed_note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    app: Mapped[App] = relationship()
+
+
+incident_findings = Table(
+    "incident_findings",
+    Base.metadata,
+    Column("incident_id", ForeignKey("incidents.id", ondelete="CASCADE"), primary_key=True),
+    Column("finding_id", ForeignKey("findings.id", ondelete="CASCADE"), primary_key=True),
+)
+
+
+class Incident(Base):
+    """Incidente de ciberseguridad con los plazos de reporte de la Ley 21.663 calculados en el servidor (N-28)."""
+
+    __tablename__ = "incidents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(20), unique=True)
+    title: Mapped[str] = mapped_column(String(300))
+    description: Mapped[str] = mapped_column(Text)
+    severity: Mapped[str] = mapped_column(String(10))
+    status: Mapped[str] = mapped_column(String(12), default="abierto", index=True)  # abierto | contenido | cerrado
+    # Momento en que la organización tomó conocimiento: desde aquí corren los plazos.
+    aware_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    declared_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    declared_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    declared_by_name: Mapped[str] = mapped_column(String(120))
+    # Copia del perfil de la organización al declarar (OIV, sector) y si afecta un servicio esencial.
+    profile: Mapped[dict] = mapped_column(JSON, default=dict)
+    essential_affected: Mapped[bool] = mapped_column(Boolean, default=False)
+    app_ids: Mapped[list] = mapped_column(JSON, default=list)
+    iocs: Mapped[dict] = mapped_column(JSON, default=dict)
+    # hito -> {sent_at, sent_by, ref, note, warned, overdue_notified}
+    milestones: Mapped[dict] = mapped_column(JSON, default=dict)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    closing_note: Mapped[str | None] = mapped_column(Text)
+
+    findings: Mapped[list["Finding"]] = relationship(secondary=incident_findings)
+    alerts: Mapped[list[RuntimeAlert]] = relationship(foreign_keys=[RuntimeAlert.incident_id],
+                                                      order_by=RuntimeAlert.started_at)
+
 # La bitácora no admite cambios ni borrados, ni siquiera desde SQL directo.
 _LEDGER_GUARD_PG = DDL("""
 CREATE OR REPLACE FUNCTION boss_ledger_inmutable() RETURNS trigger AS $$

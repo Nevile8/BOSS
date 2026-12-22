@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     # Intentos de login fallidos permitidos por IP y correo en la ventana.
     login_max_attempts: int = 5
     login_window_seconds: int = 300
+    # Zona horaria para las horas que se muestran en los reportes a ANCI y la CMF.
+    timezone: str = "America/Santiago"
 
 
 @lru_cache

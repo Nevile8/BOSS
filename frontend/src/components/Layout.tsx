@@ -6,10 +6,6 @@ import { useAuth } from '../auth'
 import { ROLE_LABEL, type AppNotification, type Info } from '../types'
 import { fmtDate, useLoad } from './ui'
 
-const SOON = [
-  ['Incidentes', 'Paso 5'],
-]
-
 export default function Layout() {
   const { user, logout } = useAuth()
   const { data: info } = useLoad(() => api.get<Info>('/api/info'), [])
@@ -31,14 +27,11 @@ export default function Layout() {
           <NavLink to="/ejecucion">Ejecución (eBPF)</NavLink>
           <NavLink to="/priorizacion">Priorización</NavLink>
           <NavLink to="/importar">Importar datos</NavLink>
+          <div className="section">Respuesta</div>
+          <NavLink to="/incidentes">Incidentes</NavLink>
           <div className="section">Evidencia</div>
           <NavLink to="/bitacora">Bitácora de decisiones</NavLink>
           <NavLink to="/expuestos">¿Estuvimos expuestos?</NavLink>
-          {SOON.map(([name, step]) => (
-            <a key={name} className="soon" aria-disabled="true" title={`Llega en el ${step.toLowerCase()}`}>
-              {name}<span className="tag">{step}</span>
-            </a>
-          ))}
           {(isAdmin || user.role === 'auditor') && (
             <>
               <div className="section">Control</div>
